@@ -15,27 +15,151 @@
       "esquema": {
         "texto": "Primera centena",
         "hijos": [
-          { "texto": "Decenas y unidades", "hijos": [ { "texto": "47 = 4 D + 7 U" }, { "texto": "10 U = 1 D" } ] },
-          { "texto": "100 = 1 centena", "hijos": [ { "texto": "10 D = 1 C" } ] },
-          { "texto": "Comparar", "hijos": [ { "texto": "> mayor que" }, { "texto": "< menor que" }, { "texto": "= igual" } ] }
+          {
+            "texto": "Decenas y unidades",
+            "hijos": [
+              {
+                "texto": "47 = 4 D + 7 U"
+              },
+              {
+                "texto": "10 U = 1 D"
+              }
+            ]
+          },
+          {
+            "texto": "100 = 1 centena",
+            "hijos": [
+              {
+                "texto": "10 D = 1 C"
+              }
+            ]
+          },
+          {
+            "texto": "Comparar",
+            "hijos": [
+              {
+                "texto": "> mayor que"
+              },
+              {
+                "texto": "< menor que"
+              },
+              {
+                "texto": "= igual"
+              }
+            ]
+          }
         ]
       },
       "tarjetas": [
-        { "id": "ce-t1", "frente": "¿Cuántas unidades forman una decena?", "reverso": "10 unidades." },
-        { "id": "ce-t2", "frente": "¿Cuántas decenas forman una centena?", "reverso": "10 decenas = 100." },
-        { "id": "ce-t3", "frente": "¿Cuántas decenas y unidades tiene 63?", "reverso": "6 decenas y 3 unidades." },
-        { "id": "ce-t4", "frente": "¿Cómo se escribe «setenta y ocho»?", "reverso": "78" },
-        { "id": "ce-t5", "frente": "¿Qué significa el símbolo > ?", "reverso": "«Es mayor que»: 52 > 25." },
-        { "id": "ce-t6", "frente": "¿Qué número va justo después del 99?", "reverso": "El 100, ¡la primera centena!" }
+        {
+          "id": "ce-t1",
+          "frente": "¿Cuántas unidades forman una decena?",
+          "reverso": "10 unidades."
+        },
+        {
+          "id": "ce-t2",
+          "frente": "¿Cuántas decenas forman una centena?",
+          "reverso": "10 decenas = 100."
+        },
+        {
+          "id": "ce-t3",
+          "frente": "¿Cuántas decenas y unidades tiene 63?",
+          "reverso": "6 decenas y 3 unidades."
+        },
+        {
+          "id": "ce-t4",
+          "frente": "¿Cómo se escribe «setenta y ocho»?",
+          "reverso": "78"
+        },
+        {
+          "id": "ce-t5",
+          "frente": "¿Qué significa el símbolo > ?",
+          "reverso": "«Es mayor que»: 52 > 25."
+        },
+        {
+          "id": "ce-t6",
+          "frente": "¿Qué número va justo después del 99?",
+          "reverso": "El 100, ¡la primera centena!"
+        }
       ],
       "preguntas": [
-        { "id": "ce-q1", "tipo": "respuesta", "enunciado": "4 decenas y 7 unidades son el número…", "respuestas": ["47"], "explicacion": "40 + 7 = 47." },
-        { "id": "ce-q2", "tipo": "respuesta", "enunciado": "Escribe con cifras: noventa y dos.", "respuestas": ["92"], "explicacion": "9 decenas y 2 unidades: 92." },
-        { "id": "ce-q3", "tipo": "test", "enunciado": "¿Qué símbolo va en el hueco? 58 __ 85", "opciones": [">", "<", "="], "correcta": 1, "explicacion": "58 es menor que 85: 58 < 85." },
-        { "id": "ce-q4", "tipo": "test", "enunciado": "¿Qué símbolo va en el hueco? 70 __ 7 decenas", "opciones": [">", "<", "="], "correcta": 2, "explicacion": "7 decenas son 70: 70 = 70." },
-        { "id": "ce-q5", "tipo": "respuesta", "enunciado": "¿Cuántas decenas tiene el número 100?", "respuestas": ["10", "diez"], "explicacion": "100 = 10 decenas." },
-        { "id": "ce-q6", "tipo": "ordenar", "enunciado": "Ordena de menor a mayor.", "items": ["19", "36", "63", "81", "100"], "explicacion": "19 < 36 < 63 < 81 < 100." },
-        { "id": "ce-q7", "tipo": "test", "enunciado": "¿Qué número es «uno más» que 59?", "opciones": ["58", "60", "69"], "correcta": 1, "explicacion": "Después de 59 viene 60: cambiamos de decena." }
+        {
+          "id": "ce-q1",
+          "tipo": "respuesta",
+          "enunciado": "4 decenas y 7 unidades son el número…",
+          "respuestas": [
+            "47"
+          ],
+          "explicacion": "40 + 7 = 47."
+        },
+        {
+          "id": "ce-q2",
+          "tipo": "respuesta",
+          "enunciado": "Escribe con cifras: noventa y dos.",
+          "respuestas": [
+            "92"
+          ],
+          "explicacion": "9 decenas y 2 unidades: 92."
+        },
+        {
+          "id": "ce-q3",
+          "tipo": "test",
+          "enunciado": "¿Qué símbolo va en el hueco? 58 __ 85",
+          "opciones": [
+            ">",
+            "<",
+            "="
+          ],
+          "correcta": 1,
+          "explicacion": "58 es menor que 85: 58 < 85."
+        },
+        {
+          "id": "ce-q4",
+          "tipo": "test",
+          "enunciado": "¿Qué símbolo va en el hueco? 70 __ 7 decenas",
+          "opciones": [
+            ">",
+            "<",
+            "="
+          ],
+          "correcta": 2,
+          "explicacion": "7 decenas son 70: 70 = 70."
+        },
+        {
+          "id": "ce-q5",
+          "tipo": "respuesta",
+          "enunciado": "¿Cuántas decenas tiene el número 100?",
+          "respuestas": [
+            "10",
+            "diez"
+          ],
+          "explicacion": "100 = 10 decenas."
+        },
+        {
+          "id": "ce-q6",
+          "tipo": "ordenar",
+          "enunciado": "Ordena de menor a mayor.",
+          "items": [
+            "19",
+            "36",
+            "63",
+            "81",
+            "100"
+          ],
+          "explicacion": "19 < 36 < 63 < 81 < 100."
+        },
+        {
+          "id": "ce-q7",
+          "tipo": "test",
+          "enunciado": "¿Qué número es «uno más» que 59?",
+          "opciones": [
+            "58",
+            "60",
+            "69"
+          ],
+          "correcta": 1,
+          "explicacion": "Después de 59 viene 60: cambiamos de decena."
+        }
       ]
     },
     {
@@ -45,25 +169,121 @@
       "esquema": {
         "texto": "Series y operaciones",
         "hijos": [
-          { "texto": "Series", "hijos": [ { "texto": "+2, +5, +10" }, { "texto": "hacia atrás: −1" } ] },
-          { "texto": "Sumar y restar", "hijos": [ { "texto": "decenas con decenas" }, { "texto": "unidades con unidades" } ] }
+          {
+            "texto": "Series",
+            "hijos": [
+              {
+                "texto": "+2, +5, +10"
+              },
+              {
+                "texto": "hacia atrás: −1"
+              }
+            ]
+          },
+          {
+            "texto": "Sumar y restar",
+            "hijos": [
+              {
+                "texto": "decenas con decenas"
+              },
+              {
+                "texto": "unidades con unidades"
+              }
+            ]
+          }
         ]
       },
       "tarjetas": [
-        { "id": "se-t1", "frente": "Sigue la serie: 10, 12, 14, …", "reverso": "16 (de 2 en 2)." },
-        { "id": "se-t2", "frente": "Sigue la serie: 5, 10, 15, …", "reverso": "20 (de 5 en 5)." },
-        { "id": "se-t3", "frente": "Sigue la serie: 3, 13, 23, …", "reverso": "33 (de 10 en 10)." },
-        { "id": "se-t4", "frente": "34 + 25", "reverso": "59" },
-        { "id": "se-t5", "frente": "48 − 16", "reverso": "32" }
+        {
+          "id": "se-t1",
+          "frente": "Sigue la serie: 10, 12, 14, …",
+          "reverso": "16 (de 2 en 2)."
+        },
+        {
+          "id": "se-t2",
+          "frente": "Sigue la serie: 5, 10, 15, …",
+          "reverso": "20 (de 5 en 5)."
+        },
+        {
+          "id": "se-t3",
+          "frente": "Sigue la serie: 3, 13, 23, …",
+          "reverso": "33 (de 10 en 10)."
+        },
+        {
+          "id": "se-t4",
+          "frente": "34 + 25",
+          "reverso": "59"
+        },
+        {
+          "id": "se-t5",
+          "frente": "48 − 16",
+          "reverso": "32"
+        }
       ],
       "preguntas": [
-        { "id": "se-q1", "tipo": "respuesta", "enunciado": "Sigue la serie: 20, 22, 24, 26, …", "respuestas": ["28"], "explicacion": "Va de 2 en 2: 28." },
-        { "id": "se-q2", "tipo": "respuesta", "enunciado": "Sigue la serie: 15, 20, 25, …", "respuestas": ["30"], "explicacion": "Va de 5 en 5: 30." },
-        { "id": "se-q3", "tipo": "respuesta", "enunciado": "Sigue la serie hacia atrás: 60, 50, 40, …", "respuestas": ["30"], "explicacion": "Baja de 10 en 10: 30." },
-        { "id": "se-q4", "tipo": "respuesta", "enunciado": "23 + 45 =", "respuestas": ["68"], "explicacion": "20 + 40 = 60; 3 + 5 = 8 → 68." },
-        { "id": "se-q5", "tipo": "respuesta", "enunciado": "57 − 24 =", "respuestas": ["33"], "explicacion": "50 − 20 = 30; 7 − 4 = 3 → 33." },
-        { "id": "se-q6", "tipo": "respuesta", "enunciado": "Lucía tiene 32 cromos y le regalan 15. ¿Cuántos tiene ahora?", "respuestas": ["47"], "explicacion": "32 + 15 = 47 cromos." },
-        { "id": "se-q7", "tipo": "respuesta", "enunciado": "En el autobús van 46 niños. Se bajan 21. ¿Cuántos quedan?", "respuestas": ["25"], "explicacion": "46 − 21 = 25 niños." }
+        {
+          "id": "se-q1",
+          "tipo": "respuesta",
+          "enunciado": "Sigue la serie: 20, 22, 24, 26, …",
+          "respuestas": [
+            "28"
+          ],
+          "explicacion": "Va de 2 en 2: 28."
+        },
+        {
+          "id": "se-q2",
+          "tipo": "respuesta",
+          "enunciado": "Sigue la serie: 15, 20, 25, …",
+          "respuestas": [
+            "30"
+          ],
+          "explicacion": "Va de 5 en 5: 30."
+        },
+        {
+          "id": "se-q3",
+          "tipo": "respuesta",
+          "enunciado": "Sigue la serie hacia atrás: 60, 50, 40, …",
+          "respuestas": [
+            "30"
+          ],
+          "explicacion": "Baja de 10 en 10: 30."
+        },
+        {
+          "id": "se-q4",
+          "tipo": "respuesta",
+          "enunciado": "23 + 45 =",
+          "respuestas": [
+            "68"
+          ],
+          "explicacion": "20 + 40 = 60; 3 + 5 = 8 → 68."
+        },
+        {
+          "id": "se-q5",
+          "tipo": "respuesta",
+          "enunciado": "57 − 24 =",
+          "respuestas": [
+            "33"
+          ],
+          "explicacion": "50 − 20 = 30; 7 − 4 = 3 → 33."
+        },
+        {
+          "id": "se-q6",
+          "tipo": "respuesta",
+          "enunciado": "Lucía tiene 32 cromos y le regalan 15. ¿Cuántos tiene ahora?",
+          "respuestas": [
+            "47"
+          ],
+          "explicacion": "32 + 15 = 47 cromos."
+        },
+        {
+          "id": "se-q7",
+          "tipo": "respuesta",
+          "enunciado": "En el autobús van 46 niños. Se bajan 21. ¿Cuántos quedan?",
+          "respuestas": [
+            "25"
+          ],
+          "explicacion": "46 − 21 = 25 niños."
+        }
       ]
     },
     {
@@ -73,25 +293,103 @@
       "esquema": {
         "texto": "El reloj",
         "hijos": [
-          { "texto": "Aguja corta: la hora" },
-          { "texto": "Aguja larga: los minutos" },
-          { "texto": "En punto: larga en el 12" },
-          { "texto": "Y media: larga en el 6" }
+          {
+            "texto": "Aguja corta: la hora"
+          },
+          {
+            "texto": "Aguja larga: los minutos"
+          },
+          {
+            "texto": "En punto: larga en el 12"
+          },
+          {
+            "texto": "Y media: larga en el 6"
+          }
         ]
       },
       "tarjetas": [
-        { "id": "ho-t1", "frente": "¿Qué marca la aguja corta?", "reverso": "La hora." },
-        { "id": "ho-t2", "frente": "¿Qué marca la aguja larga?", "reverso": "Los minutos." },
-        { "id": "ho-t3", "frente": "Si es «en punto», ¿dónde está la aguja larga?", "reverso": "En el 12." },
-        { "id": "ho-t4", "frente": "Si es «y media», ¿dónde está la aguja larga?", "reverso": "En el 6." },
-        { "id": "ho-t5", "frente": "Aguja corta entre el 7 y el 8, aguja larga en el 6. ¿Qué hora es?", "reverso": "Las 7 y media." }
+        {
+          "id": "ho-t1",
+          "frente": "¿Qué marca la aguja corta?",
+          "reverso": "La hora."
+        },
+        {
+          "id": "ho-t2",
+          "frente": "¿Qué marca la aguja larga?",
+          "reverso": "Los minutos."
+        },
+        {
+          "id": "ho-t3",
+          "frente": "Si es «en punto», ¿dónde está la aguja larga?",
+          "reverso": "En el 12."
+        },
+        {
+          "id": "ho-t4",
+          "frente": "Si es «y media», ¿dónde está la aguja larga?",
+          "reverso": "En el 6."
+        },
+        {
+          "id": "ho-t5",
+          "frente": "Aguja corta entre el 7 y el 8, aguja larga en el 6. ¿Qué hora es?",
+          "reverso": "Las 7 y media."
+        }
       ],
       "preguntas": [
-        { "id": "ho-q1", "tipo": "test", "enunciado": "La aguja corta apunta al 9 y la larga al 12. ¿Qué hora es?", "opciones": ["Las 9 en punto", "Las 12 en punto", "Las 9 y media"], "correcta": 0, "explicacion": "Larga en el 12 = en punto; corta en el 9 = las 9." },
-        { "id": "ho-q2", "tipo": "test", "enunciado": "La aguja corta está entre el 2 y el 3, y la larga en el 6. ¿Qué hora es?", "opciones": ["Las 3 y media", "Las 2 y media", "Las 6 en punto"], "correcta": 1, "explicacion": "Larga en el 6 = y media; la corta ya pasó el 2." },
-        { "id": "ho-q3", "tipo": "vf", "enunciado": "La aguja larga marca la hora.", "correcta": false, "explicacion": "La larga marca los minutos; la corta, la hora." },
-        { "id": "ho-q4", "tipo": "test", "enunciado": "Son las 5 en punto. ¿Dónde está la aguja larga?", "opciones": ["En el 5", "En el 12", "En el 6"], "correcta": 1, "explicacion": "En punto, la aguja larga siempre está en el 12." },
-        { "id": "ho-q5", "tipo": "test", "enunciado": "La clase empieza a las 9 en punto y dura media hora. ¿A qué hora acaba?", "opciones": ["A las 9 y media", "A las 10", "A las 9 en punto"], "correcta": 0, "explicacion": "9 en punto + media hora = 9 y media." }
+        {
+          "id": "ho-q1",
+          "tipo": "test",
+          "enunciado": "La aguja corta apunta al 9 y la larga al 12. ¿Qué hora es?",
+          "opciones": [
+            "Las 9 en punto",
+            "Las 12 en punto",
+            "Las 9 y media"
+          ],
+          "correcta": 0,
+          "explicacion": "Larga en el 12 = en punto; corta en el 9 = las 9."
+        },
+        {
+          "id": "ho-q2",
+          "tipo": "test",
+          "enunciado": "La aguja corta está entre el 2 y el 3, y la larga en el 6. ¿Qué hora es?",
+          "opciones": [
+            "Las 3 y media",
+            "Las 2 y media",
+            "Las 6 en punto"
+          ],
+          "correcta": 1,
+          "explicacion": "Larga en el 6 = y media; la corta ya pasó el 2."
+        },
+        {
+          "id": "ho-q3",
+          "tipo": "vf",
+          "enunciado": "La aguja larga marca la hora.",
+          "correcta": false,
+          "explicacion": "La larga marca los minutos; la corta, la hora."
+        },
+        {
+          "id": "ho-q4",
+          "tipo": "test",
+          "enunciado": "Son las 5 en punto. ¿Dónde está la aguja larga?",
+          "opciones": [
+            "En el 5",
+            "En el 12",
+            "En el 6"
+          ],
+          "correcta": 1,
+          "explicacion": "En punto, la aguja larga siempre está en el 12."
+        },
+        {
+          "id": "ho-q5",
+          "tipo": "test",
+          "enunciado": "La clase empieza a las 9 en punto y dura media hora. ¿A qué hora acaba?",
+          "opciones": [
+            "A las 9 y media",
+            "A las 10",
+            "A las 9 en punto"
+          ],
+          "correcta": 0,
+          "explicacion": "9 en punto + media hora = 9 y media."
+        }
       ]
     },
     {
@@ -101,29 +399,131 @@
       "esquema": {
         "texto": "Líneas",
         "hijos": [
-          { "texto": "Según su forma", "hijos": [ { "texto": "Recta" }, { "texto": "Curva" }, { "texto": "Diagonal" } ] },
-          { "texto": "Según sus extremos", "hijos": [ { "texto": "Abierta: no se juntan" }, { "texto": "Cerrada: se juntan" } ] }
+          {
+            "texto": "Según su forma",
+            "hijos": [
+              {
+                "texto": "Recta"
+              },
+              {
+                "texto": "Curva"
+              },
+              {
+                "texto": "Diagonal"
+              }
+            ]
+          },
+          {
+            "texto": "Según sus extremos",
+            "hijos": [
+              {
+                "texto": "Abierta: no se juntan"
+              },
+              {
+                "texto": "Cerrada: se juntan"
+              }
+            ]
+          }
         ]
       },
       "tarjetas": [
-        { "id": "li-t1", "frente": "¿Qué es una línea cerrada?", "reverso": "La que empieza y termina en el mismo punto, como un círculo." },
-        { "id": "li-t2", "frente": "¿Qué es una línea abierta?", "reverso": "La que tiene sus extremos separados." },
-        { "id": "li-t3", "frente": "¿Cómo es una línea diagonal?", "reverso": "Una recta inclinada: ni tumbada ni de pie." },
-        { "id": "li-t4", "frente": "Un círculo es una línea…", "reverso": "Curva y cerrada." }
+        {
+          "id": "li-t1",
+          "frente": "¿Qué es una línea cerrada?",
+          "reverso": "La que empieza y termina en el mismo punto, como un círculo."
+        },
+        {
+          "id": "li-t2",
+          "frente": "¿Qué es una línea abierta?",
+          "reverso": "La que tiene sus extremos separados."
+        },
+        {
+          "id": "li-t3",
+          "frente": "¿Cómo es una línea diagonal?",
+          "reverso": "Una recta inclinada: ni tumbada ni de pie."
+        },
+        {
+          "id": "li-t4",
+          "frente": "Un círculo es una línea…",
+          "reverso": "Curva y cerrada."
+        }
       ],
       "preguntas": [
-        { "id": "li-q1", "tipo": "test", "enunciado": "El borde de una pizza redonda es una línea…", "opciones": ["curva y cerrada", "recta y abierta", "diagonal"], "correcta": 0, "explicacion": "Es redonda (curva) y empieza y termina en el mismo punto (cerrada)." },
-        { "id": "li-q2", "tipo": "vf", "enunciado": "Un cuadrado está hecho con líneas rectas y es una figura cerrada.", "correcta": true, "explicacion": "Tiene 4 lados rectos que se juntan." },
-        { "id": "li-q3", "tipo": "test", "enunciado": "La letra «C» es una línea…", "opciones": ["cerrada", "curva y abierta", "recta"], "correcta": 1, "explicacion": "Es curva y sus extremos no se juntan." },
-        { "id": "li-q4", "tipo": "test", "enunciado": "Un tobogán visto de lado parece una línea…", "opciones": ["diagonal", "cerrada", "curva y cerrada"], "correcta": 0, "explicacion": "Está inclinado: diagonal." },
-        { "id": "li-q5", "tipo": "vf", "enunciado": "Una línea puede ser curva y abierta a la vez.", "correcta": true, "explicacion": "Por ejemplo, la letra C o un arco iris." }
+        {
+          "id": "li-q1",
+          "tipo": "test",
+          "enunciado": "El borde de una pizza redonda es una línea…",
+          "opciones": [
+            "curva y cerrada",
+            "recta y abierta",
+            "diagonal"
+          ],
+          "correcta": 0,
+          "explicacion": "Es redonda (curva) y empieza y termina en el mismo punto (cerrada)."
+        },
+        {
+          "id": "li-q2",
+          "tipo": "vf",
+          "enunciado": "Un cuadrado está hecho con líneas rectas y es una figura cerrada.",
+          "correcta": true,
+          "explicacion": "Tiene 4 lados rectos que se juntan."
+        },
+        {
+          "id": "li-q3",
+          "tipo": "test",
+          "enunciado": "La letra «C» es una línea…",
+          "opciones": [
+            "cerrada",
+            "curva y abierta",
+            "recta"
+          ],
+          "correcta": 1,
+          "explicacion": "Es curva y sus extremos no se juntan."
+        },
+        {
+          "id": "li-q4",
+          "tipo": "test",
+          "enunciado": "Un tobogán visto de lado parece una línea…",
+          "opciones": [
+            "diagonal",
+            "cerrada",
+            "curva y cerrada"
+          ],
+          "correcta": 0,
+          "explicacion": "Está inclinado: diagonal."
+        },
+        {
+          "id": "li-q5",
+          "tipo": "vf",
+          "enunciado": "Una línea puede ser curva y abierta a la vez.",
+          "correcta": true,
+          "explicacion": "Por ejemplo, la letra C o un arco iris."
+        }
       ]
     }
   ],
   "retos": [
-    { "id": "mat2-r1", "titulo": "El número misterioso", "enunciado": "Soy un número de dos cifras. Tengo 7 decenas. Mis unidades son la mitad de 8. ¿Quién soy? Inventa tú otro número misterioso.", "pista": "¿Cuál es la mitad de 8?", "solucion": "74 (7 decenas y 4 unidades). El número inventado es libre." },
-    { "id": "mat2-r2", "titulo": "Serie secreta", "enunciado": "Descubre la regla y sigue: 1, 2, 4, 7, 11, … ¿Qué número viene después? Explica la regla.", "pista": "Fíjate en cuánto sumas cada vez.", "solucion": "16. Se suma 1, luego 2, luego 3, luego 4… y ahora 5: 11 + 5 = 16." },
-    { "id": "mat2-r3", "titulo": "Dibujo con líneas", "enunciado": "Dibuja un animal usando solo: 2 líneas rectas, 2 curvas abiertas y 1 línea cerrada. Después explica qué línea es cada parte.", "pista": "Una línea cerrada puede ser la cabeza o el cuerpo.", "solucion": "Respuesta libre. Ejemplo: cuerpo = línea cerrada; patas = rectas; orejas = curvas abiertas." }
+    {
+      "id": "mat2-r1",
+      "titulo": "El número misterioso",
+      "enunciado": "Soy un número de dos cifras. Tengo 7 decenas. Mis unidades son la mitad de 8. ¿Quién soy? Inventa tú otro número misterioso.",
+      "pista": "¿Cuál es la mitad de 8?",
+      "solucion": "74 (7 decenas y 4 unidades). El número inventado es libre."
+    },
+    {
+      "id": "mat2-r2",
+      "titulo": "Serie secreta",
+      "enunciado": "Descubre la regla y sigue: 1, 2, 4, 7, 11, … ¿Qué número viene después? Explica la regla.",
+      "pista": "Fíjate en cuánto sumas cada vez.",
+      "solucion": "16. Se suma 1, luego 2, luego 3, luego 4… y ahora 5: 11 + 5 = 16."
+    },
+    {
+      "id": "mat2-r3",
+      "titulo": "Dibujo con líneas",
+      "enunciado": "Dibuja un animal usando solo: 2 líneas rectas, 2 curvas abiertas y 1 línea cerrada. Después explica qué línea es cada parte.",
+      "pista": "Una línea cerrada puede ser la cabeza o el cuerpo.",
+      "solucion": "Respuesta libre. Ejemplo: cuerpo = línea cerrada; patas = rectas; orejas = curvas abiertas."
+    }
   ],
   "mision": {
     "titulo": "Detective del tiempo",
@@ -138,12 +538,40 @@
       "Prepara tu producto final."
     ],
     "fuentes": [
-      { "nombre": "Los relojes de casa" },
-      { "nombre": "Entrevista a la familia" }
+      {
+        "nombre": "Los relojes de casa"
+      },
+      {
+        "nombre": "Entrevista a la familia"
+      }
     ],
     "bulos": [
       "Comprueba la hora en dos relojes distintos: a veces uno va mal."
     ],
-    "productos": ["Horario ilustrado de la familia", "Reloj de cartón con agujas", "Explicación a la familia"]
-  }
+    "productos": [
+      "Horario ilustrado de la familia",
+      "Reloj de cartón con agujas",
+      "Explicación a la familia"
+    ]
+  },
+  "papel": [
+    {
+      "id": "p-reloj",
+      "titulo": "Mi reloj de cartón",
+      "enunciado": "Con un plato de cartón, dos tiras de cartulina y un encuadernador, fabrica tu reloj (con un adulto). Después alguien de la familia te dice 5 horas (en punto o y media) y tú las pones con las agujas.",
+      "solucion": "Comprobad que la aguja larga va al 12 en las horas en punto y al 6 en las y media, y que la corta marca la hora."
+    },
+    {
+      "id": "p-lineas",
+      "titulo": "Caza de líneas",
+      "enunciado": "Busca por casa 3 cosas con líneas rectas, 3 con líneas curvas y 2 que sean figuras cerradas. Dibújalas en tu cuaderno y escribe debajo qué tipo de línea es cada una.",
+      "solucion": "Ejemplos: rectas (mesa, puerta, libro), curvas (taza, plato, pelota), cerradas (marco de un cuadro, rueda)."
+    },
+    {
+      "id": "p-tienda",
+      "titulo": "La tienda de casa",
+      "enunciado": "Monta una tienda con 5 juguetes y ponles precios de menos de 50 €. Un adulto compra dos cosas: tú sumas lo que cuesta en papel. Luego te paga con un billete de 100 € de juguete y calculas la vuelta.",
+      "solucion": "Revisad cada suma y la resta de la vuelta (100 − total)."
+    }
+  ]
 }

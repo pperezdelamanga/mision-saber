@@ -15,25 +15,127 @@
       "esquema": {
         "texto": "Sonido /k/",
         "hijos": [
-          { "texto": "c + a, o, u", "hijos": [ { "texto": "casa, coche, cuna" } ] },
-          { "texto": "qu + e, i", "hijos": [ { "texto": "queso, quince" }, { "texto": "la u no suena" } ] },
-          { "texto": "k (pocas palabras)", "hijos": [ { "texto": "kiwi, koala, kilo" } ] }
+          {
+            "texto": "c + a, o, u",
+            "hijos": [
+              {
+                "texto": "casa, coche, cuna"
+              }
+            ]
+          },
+          {
+            "texto": "qu + e, i",
+            "hijos": [
+              {
+                "texto": "queso, quince"
+              },
+              {
+                "texto": "la u no suena"
+              }
+            ]
+          },
+          {
+            "texto": "k (pocas palabras)",
+            "hijos": [
+              {
+                "texto": "kiwi, koala, kilo"
+              }
+            ]
+          }
         ]
       },
       "tarjetas": [
-        { "id": "k-t1", "frente": "¿Cuándo se escribe c para el sonido /k/?", "reverso": "Delante de a, o, u: casa, cometa, cuna." },
-        { "id": "k-t2", "frente": "¿Cuándo se escribe qu?", "reverso": "Delante de e, i: queso, quince. La u no suena." },
-        { "id": "k-t3", "frente": "Di tres palabras con k.", "reverso": "Kiwi, koala, kilo (también kárate)." },
-        { "id": "k-t4", "frente": "¿Cómo se escribe: «_eso»?", "reverso": "queso" },
-        { "id": "k-t5", "frente": "¿Cómo se escribe: «_ometa»?", "reverso": "cometa" }
+        {
+          "id": "k-t1",
+          "frente": "¿Cuándo se escribe c para el sonido /k/?",
+          "reverso": "Delante de a, o, u: casa, cometa, cuna."
+        },
+        {
+          "id": "k-t2",
+          "frente": "¿Cuándo se escribe qu?",
+          "reverso": "Delante de e, i: queso, quince. La u no suena."
+        },
+        {
+          "id": "k-t3",
+          "frente": "Di tres palabras con k.",
+          "reverso": "Kiwi, koala, kilo (también kárate)."
+        },
+        {
+          "id": "k-t4",
+          "frente": "¿Cómo se escribe: «_eso»?",
+          "reverso": "queso"
+        },
+        {
+          "id": "k-t5",
+          "frente": "¿Cómo se escribe: «_ometa»?",
+          "reverso": "cometa"
+        }
       ],
       "preguntas": [
-        { "id": "k-q1", "tipo": "test", "enunciado": "¿Qué palabra está bien escrita?", "opciones": ["queso", "keso", "ceso"], "correcta": 0, "explicacion": "Delante de e se escribe qu: queso." },
-        { "id": "k-q2", "tipo": "test", "enunciado": "¿Qué palabra está bien escrita?", "opciones": ["kuchara", "cuchara", "quchara"], "correcta": 1, "explicacion": "Delante de u se escribe c: cuchara." },
-        { "id": "k-q3", "tipo": "test", "enunciado": "¿Qué palabra está bien escrita?", "opciones": ["mantequilla", "manteckilla", "mantekilla"], "correcta": 0, "explicacion": "Delante de i se escribe qu: mantequilla." },
-        { "id": "k-q4", "tipo": "vf", "enunciado": "En «queso» la letra u suena.", "correcta": false, "explicacion": "En que y qui la u no suena." },
-        { "id": "k-q5", "tipo": "test", "enunciado": "¿Cuál de estas palabras se escribe con k?", "opciones": ["koala", "kasa", "kosa"], "correcta": 0, "explicacion": "Koala es una de las pocas palabras con k." },
-        { "id": "k-q6", "tipo": "respuesta", "enunciado": "Completa: pa_ete (un paquete de regalo). Escribe las letras que faltan.", "respuestas": ["qu"], "explicacion": "Delante de e se escribe qu: paquete." }
+        {
+          "id": "k-q1",
+          "tipo": "test",
+          "enunciado": "¿Qué palabra está bien escrita?",
+          "opciones": [
+            "queso",
+            "keso",
+            "ceso"
+          ],
+          "correcta": 0,
+          "explicacion": "Delante de e se escribe qu: queso."
+        },
+        {
+          "id": "k-q2",
+          "tipo": "test",
+          "enunciado": "¿Qué palabra está bien escrita?",
+          "opciones": [
+            "kuchara",
+            "cuchara",
+            "quchara"
+          ],
+          "correcta": 1,
+          "explicacion": "Delante de u se escribe c: cuchara."
+        },
+        {
+          "id": "k-q3",
+          "tipo": "test",
+          "enunciado": "¿Qué palabra está bien escrita?",
+          "opciones": [
+            "mantequilla",
+            "manteckilla",
+            "mantekilla"
+          ],
+          "correcta": 0,
+          "explicacion": "Delante de i se escribe qu: mantequilla."
+        },
+        {
+          "id": "k-q4",
+          "tipo": "vf",
+          "enunciado": "En «queso» la letra u suena.",
+          "correcta": false,
+          "explicacion": "En que y qui la u no suena."
+        },
+        {
+          "id": "k-q5",
+          "tipo": "test",
+          "enunciado": "¿Cuál de estas palabras se escribe con k?",
+          "opciones": [
+            "koala",
+            "kasa",
+            "kosa"
+          ],
+          "correcta": 0,
+          "explicacion": "Koala es una de las pocas palabras con k."
+        },
+        {
+          "id": "k-q6",
+          "tipo": "respuesta",
+          "enunciado": "Completa: pa_ete (un paquete de regalo). Escribe las letras que faltan.",
+          "respuestas": [
+            "qu"
+          ],
+          "explicacion": "Delante de e se escribe qu: paquete."
+        }
       ]
     },
     {
@@ -43,26 +145,136 @@
       "esquema": {
         "texto": "Sustantivos",
         "hijos": [
-          { "texto": "Comunes y propios", "hijos": [ { "texto": "Común: perro" }, { "texto": "Propio: Toby (mayúscula)" } ] },
-          { "texto": "Individuales y colectivos", "hijos": [ { "texto": "abeja → enjambre" }, { "texto": "oveja → rebaño" }, { "texto": "árbol → bosque" }, { "texto": "pájaro → bandada" } ] }
+          {
+            "texto": "Comunes y propios",
+            "hijos": [
+              {
+                "texto": "Común: perro"
+              },
+              {
+                "texto": "Propio: Toby (mayúscula)"
+              }
+            ]
+          },
+          {
+            "texto": "Individuales y colectivos",
+            "hijos": [
+              {
+                "texto": "abeja → enjambre"
+              },
+              {
+                "texto": "oveja → rebaño"
+              },
+              {
+                "texto": "árbol → bosque"
+              },
+              {
+                "texto": "pájaro → bandada"
+              }
+            ]
+          }
         ]
       },
       "tarjetas": [
-        { "id": "s-t1", "frente": "¿Qué es un sustantivo?", "reverso": "Una palabra que nombra personas, animales, cosas o lugares." },
-        { "id": "s-t2", "frente": "¿Cómo se escriben los nombres propios?", "reverso": "Con mayúscula: Hugo, Madrid." },
-        { "id": "s-t3", "frente": "Muchas abejas juntas son un…", "reverso": "enjambre" },
-        { "id": "s-t4", "frente": "Muchas ovejas juntas son un…", "reverso": "rebaño" },
-        { "id": "s-t5", "frente": "Muchos árboles juntos son un…", "reverso": "bosque" },
-        { "id": "s-t6", "frente": "Muchos pájaros volando juntos son una…", "reverso": "bandada" },
-        { "id": "s-t7", "frente": "Muchos peces juntos son un…", "reverso": "banco" }
+        {
+          "id": "s-t1",
+          "frente": "¿Qué es un sustantivo?",
+          "reverso": "Una palabra que nombra personas, animales, cosas o lugares."
+        },
+        {
+          "id": "s-t2",
+          "frente": "¿Cómo se escriben los nombres propios?",
+          "reverso": "Con mayúscula: Hugo, Madrid."
+        },
+        {
+          "id": "s-t3",
+          "frente": "Muchas abejas juntas son un…",
+          "reverso": "enjambre"
+        },
+        {
+          "id": "s-t4",
+          "frente": "Muchas ovejas juntas son un…",
+          "reverso": "rebaño"
+        },
+        {
+          "id": "s-t5",
+          "frente": "Muchos árboles juntos son un…",
+          "reverso": "bosque"
+        },
+        {
+          "id": "s-t6",
+          "frente": "Muchos pájaros volando juntos son una…",
+          "reverso": "bandada"
+        },
+        {
+          "id": "s-t7",
+          "frente": "Muchos peces juntos son un…",
+          "reverso": "banco"
+        }
       ],
       "preguntas": [
-        { "id": "s-q1", "tipo": "test", "enunciado": "¿Cuál es un nombre propio?", "opciones": ["ciudad", "Madrid", "perro"], "correcta": 1, "explicacion": "Madrid es el nombre de una ciudad concreta: va con mayúscula." },
-        { "id": "s-q2", "tipo": "test", "enunciado": "¿Cuál es un sustantivo colectivo?", "opciones": ["oveja", "rebaño", "lobo"], "correcta": 1, "explicacion": "Rebaño nombra un grupo de ovejas." },
-        { "id": "s-q3", "tipo": "vf", "enunciado": "«Árbol» es un sustantivo individual.", "correcta": true, "explicacion": "Nombra un solo árbol. Muchos árboles forman un bosque." },
-        { "id": "s-q4", "tipo": "test", "enunciado": "Muchos músicos tocando juntos forman una…", "opciones": ["orquesta", "bandada", "enjambre"], "correcta": 0, "explicacion": "Orquesta es el colectivo de músicos." },
-        { "id": "s-q5", "tipo": "vf", "enunciado": "«hugo» está bien escrito si hablamos de tu hermano.", "correcta": false, "explicacion": "Es un nombre propio: se escribe Hugo, con mayúscula." },
-        { "id": "s-q6", "tipo": "test", "enunciado": "Muchas uvas juntas forman un…", "opciones": ["ramo", "racimo", "rebaño"], "correcta": 1, "explicacion": "Un racimo de uvas. Un ramo es de flores." }
+        {
+          "id": "s-q1",
+          "tipo": "test",
+          "enunciado": "¿Cuál es un nombre propio?",
+          "opciones": [
+            "ciudad",
+            "Madrid",
+            "perro"
+          ],
+          "correcta": 1,
+          "explicacion": "Madrid es el nombre de una ciudad concreta: va con mayúscula."
+        },
+        {
+          "id": "s-q2",
+          "tipo": "test",
+          "enunciado": "¿Cuál es un sustantivo colectivo?",
+          "opciones": [
+            "oveja",
+            "rebaño",
+            "lobo"
+          ],
+          "correcta": 1,
+          "explicacion": "Rebaño nombra un grupo de ovejas."
+        },
+        {
+          "id": "s-q3",
+          "tipo": "vf",
+          "enunciado": "«Árbol» es un sustantivo individual.",
+          "correcta": true,
+          "explicacion": "Nombra un solo árbol. Muchos árboles forman un bosque."
+        },
+        {
+          "id": "s-q4",
+          "tipo": "test",
+          "enunciado": "Muchos músicos tocando juntos forman una…",
+          "opciones": [
+            "orquesta",
+            "bandada",
+            "enjambre"
+          ],
+          "correcta": 0,
+          "explicacion": "Orquesta es el colectivo de músicos."
+        },
+        {
+          "id": "s-q5",
+          "tipo": "vf",
+          "enunciado": "«hugo» está bien escrito si hablamos de tu hermano.",
+          "correcta": false,
+          "explicacion": "Es un nombre propio: se escribe Hugo, con mayúscula."
+        },
+        {
+          "id": "s-q6",
+          "tipo": "test",
+          "enunciado": "Muchas uvas juntas forman un…",
+          "opciones": [
+            "ramo",
+            "racimo",
+            "rebaño"
+          ],
+          "correcta": 1,
+          "explicacion": "Un racimo de uvas. Un ramo es de flores."
+        }
       ]
     },
     {
@@ -72,25 +284,126 @@
       "esquema": {
         "texto": "Palabras amigas y contrarias",
         "hijos": [
-          { "texto": "Sinónimos: lo mismo", "hijos": [ { "texto": "contento = alegre" }, { "texto": "rápido = veloz" } ] },
-          { "texto": "Antónimos: lo contrario", "hijos": [ { "texto": "alto ↔ bajo" }, { "texto": "día ↔ noche" } ] }
+          {
+            "texto": "Sinónimos: lo mismo",
+            "hijos": [
+              {
+                "texto": "contento = alegre"
+              },
+              {
+                "texto": "rápido = veloz"
+              }
+            ]
+          },
+          {
+            "texto": "Antónimos: lo contrario",
+            "hijos": [
+              {
+                "texto": "alto ↔ bajo"
+              },
+              {
+                "texto": "día ↔ noche"
+              }
+            ]
+          }
         ]
       },
       "tarjetas": [
-        { "id": "si-t1", "frente": "¿Qué son los sinónimos?", "reverso": "Palabras que significan lo mismo: contento y alegre." },
-        { "id": "si-t2", "frente": "¿Qué son los antónimos?", "reverso": "Palabras que significan lo contrario: alto y bajo." },
-        { "id": "si-t3", "frente": "Sinónimo de «rápido»", "reverso": "veloz" },
-        { "id": "si-t4", "frente": "Antónimo de «abrir»", "reverso": "cerrar" },
-        { "id": "si-t5", "frente": "Sinónimo de «empezar»", "reverso": "comenzar" },
-        { "id": "si-t6", "frente": "Antónimo de «limpio»", "reverso": "sucio" }
+        {
+          "id": "si-t1",
+          "frente": "¿Qué son los sinónimos?",
+          "reverso": "Palabras que significan lo mismo: contento y alegre."
+        },
+        {
+          "id": "si-t2",
+          "frente": "¿Qué son los antónimos?",
+          "reverso": "Palabras que significan lo contrario: alto y bajo."
+        },
+        {
+          "id": "si-t3",
+          "frente": "Sinónimo de «rápido»",
+          "reverso": "veloz"
+        },
+        {
+          "id": "si-t4",
+          "frente": "Antónimo de «abrir»",
+          "reverso": "cerrar"
+        },
+        {
+          "id": "si-t5",
+          "frente": "Sinónimo de «empezar»",
+          "reverso": "comenzar"
+        },
+        {
+          "id": "si-t6",
+          "frente": "Antónimo de «limpio»",
+          "reverso": "sucio"
+        }
       ],
       "preguntas": [
-        { "id": "si-q1", "tipo": "test", "enunciado": "¿Cuál es un sinónimo de «contento»?", "opciones": ["triste", "alegre", "enfadado"], "correcta": 1, "explicacion": "Contento y alegre significan lo mismo." },
-        { "id": "si-q2", "tipo": "test", "enunciado": "¿Cuál es el antónimo de «día»?", "opciones": ["sol", "noche", "mañana"], "correcta": 1, "explicacion": "Día y noche son contrarios." },
-        { "id": "si-q3", "tipo": "vf", "enunciado": "«Bonito» y «precioso» son antónimos.", "correcta": false, "explicacion": "Significan casi lo mismo: son sinónimos." },
-        { "id": "si-q4", "tipo": "respuesta", "enunciado": "Escribe el antónimo de «alto».", "respuestas": ["bajo"], "explicacion": "Lo contrario de alto es bajo." },
-        { "id": "si-q5", "tipo": "test", "enunciado": "¿Qué pareja son sinónimos?", "opciones": ["frío y caliente", "rápido y veloz", "subir y bajar"], "correcta": 1, "explicacion": "Rápido y veloz significan lo mismo." },
-        { "id": "si-q6", "tipo": "respuesta", "enunciado": "Escribe el antónimo de «grande».", "respuestas": ["pequeño", "pequeno", "chico"], "explicacion": "Lo contrario de grande es pequeño." }
+        {
+          "id": "si-q1",
+          "tipo": "test",
+          "enunciado": "¿Cuál es un sinónimo de «contento»?",
+          "opciones": [
+            "triste",
+            "alegre",
+            "enfadado"
+          ],
+          "correcta": 1,
+          "explicacion": "Contento y alegre significan lo mismo."
+        },
+        {
+          "id": "si-q2",
+          "tipo": "test",
+          "enunciado": "¿Cuál es el antónimo de «día»?",
+          "opciones": [
+            "sol",
+            "noche",
+            "mañana"
+          ],
+          "correcta": 1,
+          "explicacion": "Día y noche son contrarios."
+        },
+        {
+          "id": "si-q3",
+          "tipo": "vf",
+          "enunciado": "«Bonito» y «precioso» son antónimos.",
+          "correcta": false,
+          "explicacion": "Significan casi lo mismo: son sinónimos."
+        },
+        {
+          "id": "si-q4",
+          "tipo": "respuesta",
+          "enunciado": "Escribe el antónimo de «alto».",
+          "respuestas": [
+            "bajo"
+          ],
+          "explicacion": "Lo contrario de alto es bajo."
+        },
+        {
+          "id": "si-q5",
+          "tipo": "test",
+          "enunciado": "¿Qué pareja son sinónimos?",
+          "opciones": [
+            "frío y caliente",
+            "rápido y veloz",
+            "subir y bajar"
+          ],
+          "correcta": 1,
+          "explicacion": "Rápido y veloz significan lo mismo."
+        },
+        {
+          "id": "si-q6",
+          "tipo": "respuesta",
+          "enunciado": "Escribe el antónimo de «grande».",
+          "respuestas": [
+            "pequeño",
+            "pequeno",
+            "chico"
+          ],
+          "explicacion": "Lo contrario de grande es pequeño."
+        }
       ]
     },
     {
@@ -98,23 +411,123 @@
       "titulo": "Comprensión lectora",
       "resumen": "### Kiko y la cometa\nKiko es un koala muy curioso. Un domingo, su amiga Paquita le regaló una cometa roja con una cola larga.\n\nLos dos subieron a la colina que hay cerca del bosque. Hacía mucho viento. Kiko corrió rápido, muy rápido, y la cometa subió hasta las nubes. Una bandada de pájaros pasó a su lado.\n\nDe repente, el viento paró y la cometa cayó encima de un árbol. Kiko estaba triste, pero Paquita tuvo una idea: «¡Vamos a pedir ayuda a la jirafa Quica!». Quica estiró su cuello y bajó la cometa.\n\nAquella tarde, los tres merendaron queso y kiwis juntos. Kiko pensó que el mejor regalo no era la cometa, sino tener buenos amigos.\n\n**Lee el cuento dos veces antes de hacer el desafío.**",
       "tarjetas": [
-        { "id": "le-t1", "frente": "Para entender bien un texto…", "reverso": "Léelo dos veces y fíjate en quién, dónde, qué pasa y cómo acaba." }
+        {
+          "id": "le-t1",
+          "frente": "Para entender bien un texto…",
+          "reverso": "Léelo dos veces y fíjate en quién, dónde, qué pasa y cómo acaba."
+        }
       ],
       "preguntas": [
-        { "id": "le-q1", "tipo": "test", "enunciado": "¿Qué animal es Kiko?", "opciones": ["Un canguro", "Un koala", "Un pájaro"], "correcta": 1, "explicacion": "Kiko es un koala muy curioso." },
-        { "id": "le-q2", "tipo": "test", "enunciado": "¿De qué color era la cometa?", "opciones": ["Azul", "Roja", "Verde"], "correcta": 1, "explicacion": "Era una cometa roja con una cola larga." },
-        { "id": "le-q3", "tipo": "test", "enunciado": "¿Dónde cayó la cometa?", "opciones": ["En el río", "Encima de un árbol", "En una casa"], "correcta": 1, "explicacion": "Cuando paró el viento, cayó encima de un árbol." },
-        { "id": "le-q4", "tipo": "test", "enunciado": "¿Quién bajó la cometa?", "opciones": ["Paquita", "La jirafa Quica", "Los pájaros"], "correcta": 1, "explicacion": "Quica estiró su cuello y la bajó." },
-        { "id": "le-q5", "tipo": "ordenar", "enunciado": "Ordena lo que pasó en el cuento.", "items": ["Paquita regala una cometa a Kiko", "La cometa sube hasta las nubes", "La cometa cae en un árbol", "Quica baja la cometa", "Meriendan juntos"], "explicacion": "Así ocurre el cuento, de principio a fin." },
-        { "id": "le-q6", "tipo": "test", "enunciado": "En el cuento aparece «una bandada de pájaros». ¿Qué tipo de sustantivo es «bandada»?", "opciones": ["Colectivo", "Propio", "Individual"], "correcta": 0, "explicacion": "Bandada nombra un grupo de pájaros: es colectivo." },
-        { "id": "le-q7", "tipo": "test", "enunciado": "¿Qué aprendió Kiko?", "opciones": ["Que las cometas son aburridas", "Que lo mejor es tener buenos amigos", "Que no hay que correr"], "correcta": 1, "explicacion": "Pensó que el mejor regalo era tener buenos amigos." }
+        {
+          "id": "le-q1",
+          "tipo": "test",
+          "enunciado": "¿Qué animal es Kiko?",
+          "opciones": [
+            "Un canguro",
+            "Un koala",
+            "Un pájaro"
+          ],
+          "correcta": 1,
+          "explicacion": "Kiko es un koala muy curioso."
+        },
+        {
+          "id": "le-q2",
+          "tipo": "test",
+          "enunciado": "¿De qué color era la cometa?",
+          "opciones": [
+            "Azul",
+            "Roja",
+            "Verde"
+          ],
+          "correcta": 1,
+          "explicacion": "Era una cometa roja con una cola larga."
+        },
+        {
+          "id": "le-q3",
+          "tipo": "test",
+          "enunciado": "¿Dónde cayó la cometa?",
+          "opciones": [
+            "En el río",
+            "Encima de un árbol",
+            "En una casa"
+          ],
+          "correcta": 1,
+          "explicacion": "Cuando paró el viento, cayó encima de un árbol."
+        },
+        {
+          "id": "le-q4",
+          "tipo": "test",
+          "enunciado": "¿Quién bajó la cometa?",
+          "opciones": [
+            "Paquita",
+            "La jirafa Quica",
+            "Los pájaros"
+          ],
+          "correcta": 1,
+          "explicacion": "Quica estiró su cuello y la bajó."
+        },
+        {
+          "id": "le-q5",
+          "tipo": "ordenar",
+          "enunciado": "Ordena lo que pasó en el cuento.",
+          "items": [
+            "Paquita regala una cometa a Kiko",
+            "La cometa sube hasta las nubes",
+            "La cometa cae en un árbol",
+            "Quica baja la cometa",
+            "Meriendan juntos"
+          ],
+          "explicacion": "Así ocurre el cuento, de principio a fin."
+        },
+        {
+          "id": "le-q6",
+          "tipo": "test",
+          "enunciado": "En el cuento aparece «una bandada de pájaros». ¿Qué tipo de sustantivo es «bandada»?",
+          "opciones": [
+            "Colectivo",
+            "Propio",
+            "Individual"
+          ],
+          "correcta": 0,
+          "explicacion": "Bandada nombra un grupo de pájaros: es colectivo."
+        },
+        {
+          "id": "le-q7",
+          "tipo": "test",
+          "enunciado": "¿Qué aprendió Kiko?",
+          "opciones": [
+            "Que las cometas son aburridas",
+            "Que lo mejor es tener buenos amigos",
+            "Que no hay que correr"
+          ],
+          "correcta": 1,
+          "explicacion": "Pensó que el mejor regalo era tener buenos amigos."
+        }
       ]
     }
   ],
   "retos": [
-    { "id": "len2-r1", "titulo": "Cazador de /k/", "enunciado": "Busca en el cuento de Kiko todas las palabras con el sonido /k/. ¿Cuántas encuentras con c, con qu y con k?", "pista": "Mira bien los nombres de los personajes.", "solucion": "Algunas: Kiko, koala, curioso, Paquita, cometa, cola, colina, cerca, corrió, cayó, encima, Quica, cuello, queso, kiwis. Con k: Kiko, koala, kiwis. Con qu: Paquita, Quica, queso. El resto con c." },
-    { "id": "len2-r2", "titulo": "Inventa colectivos", "enunciado": "Si muchas abejas son un enjambre, inventa tú un nombre colectivo para: muchos dinosaurios, muchos robots y muchos helados. Explica por qué lo has elegido.", "pista": "¡Aquí no hay respuesta incorrecta si lo explicas bien!", "solucion": "Respuesta libre. Ejemplo: un «rugido» de dinosaurios, una «chatarrera» de robots, una «nevera» de helados." },
-    { "id": "len2-r3", "titulo": "Cambia el cuento", "enunciado": "Vuelve a contar el final del cuento de Kiko cambiando cinco palabras por sus antónimos. ¿Qué pasa?", "pista": "Prueba con: triste, mejor, buenos, tarde, juntos.", "solucion": "Respuesta libre. Ejemplo: «Aquella mañana los tres merendaron separados. Kiko pensó que el peor regalo…». El cuento cambia totalmente de sentido." }
+    {
+      "id": "len2-r1",
+      "titulo": "Cazador de /k/",
+      "enunciado": "Busca en el cuento de Kiko todas las palabras con el sonido /k/. ¿Cuántas encuentras con c, con qu y con k?",
+      "pista": "Mira bien los nombres de los personajes.",
+      "solucion": "Algunas: Kiko, koala, curioso, Paquita, cometa, cola, colina, cerca, corrió, cayó, encima, Quica, cuello, queso, kiwis. Con k: Kiko, koala, kiwis. Con qu: Paquita, Quica, queso. El resto con c."
+    },
+    {
+      "id": "len2-r2",
+      "titulo": "Inventa colectivos",
+      "enunciado": "Si muchas abejas son un enjambre, inventa tú un nombre colectivo para: muchos dinosaurios, muchos robots y muchos helados. Explica por qué lo has elegido.",
+      "pista": "¡Aquí no hay respuesta incorrecta si lo explicas bien!",
+      "solucion": "Respuesta libre. Ejemplo: un «rugido» de dinosaurios, una «chatarrera» de robots, una «nevera» de helados."
+    },
+    {
+      "id": "len2-r3",
+      "titulo": "Cambia el cuento",
+      "enunciado": "Vuelve a contar el final del cuento de Kiko cambiando cinco palabras por sus antónimos. ¿Qué pasa?",
+      "pista": "Prueba con: triste, mejor, buenos, tarde, juntos.",
+      "solucion": "Respuesta libre. Ejemplo: «Aquella mañana los tres merendaron separados. Kiko pensó que el peor regalo…». El cuento cambia totalmente de sentido."
+    }
   ],
   "mision": {
     "titulo": "Detective de palabras",
@@ -129,14 +542,44 @@
       "Prepara tu producto final."
     ],
     "fuentes": [
-      { "nombre": "Etiquetas y envases de la cocina" },
-      { "nombre": "Tus cuentos y tu libro de Lengua" },
-      { "nombre": "Preguntar a la familia" }
+      {
+        "nombre": "Etiquetas y envases de la cocina"
+      },
+      {
+        "nombre": "Tus cuentos y tu libro de Lengua"
+      },
+      {
+        "nombre": "Preguntar a la familia"
+      }
     ],
     "bulos": [
       "Si una palabra te suena rara, comprueba cómo se escribe en el diccionario.",
       "Pregunta a un adulto si dudas."
     ],
-    "productos": ["Mural de palabras", "Mini diccionario con dibujos", "Adivinanzas para la familia"]
-  }
+    "productos": [
+      "Mural de palabras",
+      "Mini diccionario con dibujos",
+      "Adivinanzas para la familia"
+    ]
+  },
+  "papel": [
+    {
+      "id": "p-dictado",
+      "titulo": "Dictado entre hermanos",
+      "enunciado": "Pide a tu hermano (o a alguien de casa) que te dicte 8 palabras con el sonido /k/. Escríbelas en tu cuaderno con tu mejor letra. Después comprobad juntos si las has escrito bien.",
+      "solucion": "Palabras para dictar: casa, queso, koala, cometa, quince, kiwi, cuchara, paquete."
+    },
+    {
+      "id": "p-cuento",
+      "titulo": "Mi cuento con /k/",
+      "enunciado": "Escribe un cuento corto de 4 frases que tenga al menos 5 palabras con el sonido /k/. Rodea esas palabras con un color y haz un dibujo del cuento.",
+      "solucion": "Comprobad que hay 5 palabras con /k/ bien escritas (c delante de a, o, u; qu delante de e, i)."
+    },
+    {
+      "id": "p-colectivos",
+      "titulo": "Dibuja colectivos",
+      "enunciado": "Dobla un folio en 4 partes. En cada parte dibuja un grupo y escribe debajo su nombre colectivo: un rebaño, un enjambre, un bosque y una bandada.",
+      "solucion": "Rebaño de ovejas, enjambre de abejas, bosque de árboles, bandada de pájaros."
+    }
+  ]
 }

@@ -25,7 +25,8 @@ También se puede importar un paquete suelto desde el Panel de padres.
   "idioma": "en-GB",                   // opcional: voz para leer en alto (por defecto es-ES)
   "niveles": [ Nivel, ... ],           // de 3 a 7, en el orden del libro
   "retos": [ Reto, ... ],              // preguntas abiertas para pensar (altas capacidades)
-  "mision": Mision                     // opcional: misión de investigación
+  "mision": Mision,                    // opcional: misión de investigación
+  "papel": [ RetoPapel, ... ]          // opcional: retos sin pantalla propios del tema
 }
 ```
 
@@ -81,3 +82,13 @@ El niño escribe su respuesta, luego ve la respuesta modelo y se autoevalúa.
   "productos": ["Póster", "Vídeo de 1 minuto", "Explicación a la familia"]
 }
 ```
+
+### Reto sin pantalla (RetoPapel)
+
+```json
+{ "id": "p-pulso", "titulo": "Científico del pulso", "enunciado": "Lo que hay que hacer en papel o con las manos.", "solucion": "Qué debe comprobar el adulto al revisarlo (opcional)." }
+```
+
+Además de los del paquete, la app añade a todos los temas 5 retos genéricos (esquema de memoria, profe por un día,
+fábrica de tarjetas, cómic del tema y preguntas para tu hermano). El niño pulsa «¡Hecho!» y el reto queda pendiente
+hasta que un adulto lo aprueba en el Panel de padres.

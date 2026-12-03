@@ -36,8 +36,11 @@ También puedes importarlo sin GitHub desde **Panel de padres → Importar** (so
 - **Tarjetas con repaso espaciado (Leitner):** si la sabe, vuelve en 1, 2, 4, 8 y 16 días; si no, vuelve hoy.
 - **Retos para pensar:** respuesta abierta → respuesta modelo → autoevaluación.
 - **Misión de investigación:** pasos, fuentes, detector de bulos, notas y producto final.
-- **XP, rangos, racha y 9 insignias.** Un día cuenta para la racha a partir de 20 XP.
+- **XP, rangos, racha y 10 insignias.** Un día cuenta para la racha a partir de 20 XP.
 - **Plan de estudio:** si pones fecha de examen en el panel de padres, la app reparte los niveles pendientes por días.
+- **Sin pantalla ✏️:** retos en papel o con las manos (5 genéricos + los del tema). El niño pulsa «¡Hecho!» y tú lo apruebas en el panel; incluye juegos en familia con las tarjetas impresas.
+- **Reto sin pantalla del día** en el inicio; el plan de estudio alterna días de pantalla y días de papel, y al terminar una sesión de estudio se propone un reto sin pantalla.
+- **Imprimir (panel de padres):** ficha de repaso, tarjetas recortables (doblar por la mitad) y soluciones, eligiendo los niveles.
 - **Sesión de estudio:** temporizador de 20 o 15 minutos con 5 de descanso y pautas de estudio.
 
 ## Jugadores

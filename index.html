@@ -139,6 +139,21 @@ body.peque .card h3{font-size:21px}
 .quien button{border:0;background:var(--card);border-radius:24px;padding:28px 16px;box-shadow:var(--shadow);font-weight:800;font-size:22px;color:var(--ink)}
 .quien button:hover{transform:translateY(-3px)}
 .quien .av{font-size:64px;display:block}
+.hoja{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:28px 32px;color:#111}
+.hoja h2{font-size:18px;border-bottom:2px solid #ddd;padding-bottom:4px;margin-top:22px}
+.hoja.grande{font-size:19px}.hoja.grande h2{font-size:21px}
+.imp-cab{display:flex;justify-content:space-between;gap:20px;margin-bottom:8px;font-size:15px;flex-wrap:wrap}
+.imp-q{margin:10px 0 14px;break-inside:avoid}
+.imp-ops{display:flex;flex-wrap:wrap;gap:6px 26px;margin:6px 0 0 18px}
+.imp-linea{border-bottom:1px solid #999;height:28px;margin:4px 0 0 18px}
+.imp-caja{border:2px dashed #bbb;border-radius:12px;height:300px}
+.imp-tarjetas{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.imp-t{display:grid;grid-template-columns:1fr 1fr;border:1.5px dashed #888;min-height:120px;break-inside:avoid;margin:-0.75px}
+.imp-t>div{padding:12px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-weight:600;font-size:14px}
+.imp-t>div:first-child{border-right:1px dotted #bbb}
+.imp-t small{display:block;font-weight:400;color:#777;font-size:10px;margin-top:6px}
+.hoja.grande .imp-t>div{font-size:17px}
+@media print{header.top,.noprint,.toast,.confeti{display:none!important}body{background:#fff}main{max-width:none;padding:0}.hoja{box-shadow:none;border-radius:0;padding:0}.imp-tarjetas{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.isla:nth-child(n){margin:0}header.top{padding:8px 12px}main{padding:14px 12px 80px}}
 </style>
 </head>
@@ -168,9 +183,10 @@ const INSIGNIAS = [
   ['tarjetas-50', '🃏', 'Coleccionista', 'Repasa 50 tarjetas'],
   ['pensador', '💡', 'Pensador', 'Completa 3 retos'],
   ['investigador', '🔬', 'Investigador', 'Cumple una misión de investigación'],
-  ['pomodoro-5', '🍅', 'Concentración', 'Completa 5 sesiones de estudio']
+  ['pomodoro-5', '🍅', 'Concentración', 'Completa 5 sesiones de estudio'],
+  ['manos', '✏️', 'Manos a la obra', 'Completa 3 retos sin pantalla']
 ];
-const XP = { leer: 10, tarjetaBien: 5, tarjetaMal: 2, pregunta: 10, nivel: 50, estrella: 20, jefe: 150, reto: [30, 15, 5], mision: 120, pomodoro: 25 };
+const XP = { leer: 10, tarjetaBien: 5, tarjetaMal: 2, pregunta: 10, nivel: 50, estrella: 20, jefe: 150, reto: [30, 15, 5], mision: 120, pomodoro: 25, papel: 40 };
 const PERFILES_INICIALES = [
   { id: 'dario', nombre: 'Darío', avatar: '🦊', curso: '5.º Primaria', peque: false },
   { id: 'hugo', nombre: 'Hugo', avatar: '🐼', curso: '2.º Primaria', peque: true }
@@ -245,23 +261,27 @@ function cargar() {
 }
 function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) { console.warn('No se pudo guardar', e); } pintarStats(); }
 function perfil() { return E.perfiles.find(p => p.id === E.activo) || E.perfiles[0]; }
-function P() {
-  const id = perfil().id;
+function P(id) {
+  id = id || perfil().id;
   if (!E.progreso[id]) E.progreso[id] = { xp: 0, dias: {}, insignias: [], tarjetas: {}, niveles: {}, fallos: {}, retos: {}, misiones: {}, jefes: {}, leidos: {}, repasadas: 0, pomodoros: 0 };
-  return E.progreso[id];
+  const p = E.progreso[id]; if (!p.papel) p.papel = {};
+  return p;
 }
-function ganarXP(n, motivo) {
-  const p = P(); const antes = rango(p.xp);
+// pid opcional: dar XP a otro jugador (lo usa el panel de padres al aprobar un reto de papel)
+function ganarXP(n, motivo, pid) {
+  const p = P(pid); const activo = !pid || pid === perfil().id; const antes = rango(p.xp);
   p.xp += n; p.dias[hoy()] = (p.dias[hoy()] || 0) + n;
-  const r = racha(); if (r >= 3) darInsignia('racha-3'); if (r >= 7) darInsignia('racha-7');
+  const r = racha(pid); if (r >= 3) darInsignia('racha-3', pid); if (r >= 7) darInsignia('racha-7', pid);
   guardar();
+  if (!activo) return;
   const despues = rango(p.xp);
   if (despues.nombre !== antes.nombre) { confeti(); toast(`${despues.icono} ¡Nuevo rango: ${despues.nombre}!`); }
   else if (motivo) toast(`+${n} XP · ${motivo}`);
 }
-function darInsignia(id) {
-  const p = P(); if (p.insignias.includes(id)) return;
+function darInsignia(id, pid) {
+  const p = P(pid); if (p.insignias.includes(id)) return;
   p.insignias.push(id); guardar();
+  if (pid && pid !== perfil().id) return;
   const i = INSIGNIAS.find(x => x[0] === id); if (i) setTimeout(() => { confeti(); toast(`${i[1]} Insignia nueva: ${i[2]}`); }, 900);
 }
 function rango(xp) {
@@ -269,8 +289,8 @@ function rango(xp) {
   const sig = RANGOS[i + 1];
   return { nombre: RANGOS[i][1], icono: RANGOS[i][2], desde: RANGOS[i][0], hasta: sig ? sig[0] : null, siguiente: sig ? sig[1] : null };
 }
-function racha() {
-  const d = P().dias; let n = 0, f = hoy();
+function racha(pid) {
+  const d = P(pid).dias; let n = 0, f = hoy();
   if ((d[f] || 0) < MIN_XP_DIA) f = sumarDias(f, -1);
   while ((d[f] || 0) >= MIN_XP_DIA) { n++; f = sumarDias(f, -1); }
   return n;
@@ -346,7 +366,13 @@ function responderTarjeta(k, sabia) {
 }
 
 /* ---------- plan de estudio ---------- */
+const esDiaDePapel = () => Math.floor(new Date(hoy() + 'T12:00:00') / 864e5) % 2 === 0;
 function planHoy(p) {
+  const r = planHoyBase(p); if (!r) return null;
+  if (r.quedan > 0 && esDiaDePapel()) r.texto += ' ✏️ Hoy es día de papel: haz también un reto sin pantalla.';
+  return r;
+}
+function planHoyBase(p) {
   const ex = examenDe(p); if (!ex) return null;
   const quedan = difDias(hoy(), ex);
   if (quedan < 0) return null;
@@ -390,6 +416,9 @@ V.inicio = () => {
       <button class="btn sec" onclick="ir('#/perfil')">🏅 Mis insignias</button>
     </div>
   </div>
+  ${(() => { const r = retoPapelDelDia(); if (!r) return ''; return `<div class="card" style="border:2px dashed var(--gold)"><div class="row" style="justify-content:space-between"><b>✏️ Reto sin pantalla del día${esDiaDePapel() ? ' · ¡hoy es día de papel!' : ''}</b><span class="tag gold">+${XP.papel} XP</span></div>
+    <p style="margin:6px 0"><b>${esc(r.reto.titulo)}</b> <span class="muted">· ${esc(r.x.titulo)}</span><br>${esc(r.reto.enunciado)}</p>
+    <button class="btn gold" onclick="ir('#/papel/${encodeURIComponent(r.x.id)}')">Ver retos sin pantalla</button></div>`; })()}
   ${planes.map(o => `<div class="aviso">📅 <b>${esc(o.x.asignatura)} · ${esc(o.x.titulo)}</b> — examen ${o.plan.quedan === 0 ? 'hoy' : `en ${o.plan.quedan} día${o.plan.quedan > 1 ? 's' : ''}`}. ${esc(o.plan.texto)}</div>`).join('')}
   <h2>Mis temas</h2>
   ${paqs.length ? `<div class="grid">${paqs.map(x => { const g = progresoTema(x); return `
@@ -424,6 +453,7 @@ V.tema = (id) => {
       <span style="flex:1"><b>Jefe final</b><br><span class="muted" style="font-size:13px">${jefeOk ? (g.jefe ? `Mejor: ${g.jefe}% ${g.jefe >= 80 ? '· ¡vencido!' : '· necesitas 80 %'}` : 'Preguntas de todo el tema · necesitas 80 %') : 'Supera todos los niveles para desbloquearlo'}</span></span></button>
   </div>
   <div class="extras">
+    <div class="card tema" onclick="ir('#/papel/${encodeURIComponent(x.id)}')" style="border:2px dashed var(--gold)"><div class="em" style="font-size:30px">✏️</div><b>Sin pantalla</b><div class="muted" style="font-size:14px">${(() => { const e = estadoPapel(x); return `${e.hechos} de ${e.total} hechos${e.pend ? ` · ${e.pend} por revisar` : ''}`; })()}</div></div>
     <div class="card tema" onclick="ir('#/repaso/${encodeURIComponent(x.id)}')"><div class="em" style="font-size:30px">🃏</div><b>Tarjetas del tema</b><div class="muted" style="font-size:14px">${pend} para repasar hoy</div></div>
     ${x.retos && x.retos.length ? `<div class="card tema" onclick="ir('#/retos/${encodeURIComponent(x.id)}')"><div class="em" style="font-size:30px">💡</div><b>Retos para pensar</b><div class="muted" style="font-size:14px">${x.retos.filter(r => P().retos[x.id + '/' + r.id]?.eval != null).length} de ${x.retos.length} completados</div></div>` : ''}
     ${x.mision ? `<div class="card tema" onclick="ir('#/mision/${encodeURIComponent(x.id)}')"><div class="em" style="font-size:30px">🔬</div><b>Misión de investigación</b><div class="muted" style="font-size:14px">${P().misiones[x.id]?.cumplida ? '¡Cumplida!' : esc(x.mision.titulo)}</div></div>` : ''}
@@ -650,7 +680,7 @@ V.estudiar = () => `
       <button class="btn" onclick="empezarPomo(20)">▶ 20 min</button><button class="btn sec" onclick="empezarPomo(15)">15 min</button><button class="btn sec" onclick="pararPomo()">■ Parar</button>
     </div>
     <p class="muted" style="margin-bottom:0">Al terminar: 5 minutos de descanso de verdad (moverse, beber agua, nada de pantallas).</p>
-  </div>
+  </div><div id="pomoSug"></div>
   <h2>Cómo estudiar como un científico</h2>
   <div class="grid">
     <div class="card"><h3 style="margin-top:0">🧠 Primero recuerda, luego mira</h3>Antes de leer la respuesta, intenta recordarla. Ese esfuerzo es lo que hace que se quede en tu memoria.</div>
@@ -669,11 +699,127 @@ function empezarPomo(min) {
     if (resto-- <= 0) {
       if (!descanso) { P().pomodoros++; if (P().pomodoros >= 5) darInsignia('pomodoro-5'); ganarXP(XP.pomodoro, 'Sesión completada'); confeti(); descanso = true; resto = 5 * 60; }
       else { pararPomo(); $('#pomoFase').textContent = '¡Listo! ¿Otra sesión?'; }
+      if (descanso && $('#pomoSug')) { const r = retoPapelDelDia(); $('#pomoSug').innerHTML = r ? `<div class="aviso">✏️ Después del descanso, ¿un reto sin pantalla? <b>${esc(r.reto.titulo)}</b> (${esc(r.x.titulo)}) <button class="btn gold" onclick="ir('#/papel/${encodeURIComponent(r.x.id)}')">Ver reto</button></div>` : ''; }
     }
   };
   tick(); POMO = setInterval(tick, 1000);
 }
 function pararPomo() { if (POMO) clearInterval(POMO); POMO = null; }
+
+/* ---- retos sin pantalla ---- */
+const PAPEL_GENERICOS = [
+  { id: 'g-esquema', titulo: 'Esquema de memoria', enunciado: 'Elige un nivel del tema. Sin mirar, dibuja su esquema en un papel. Después ábrelo en la app, compara y completa en rojo lo que te faltaba.' },
+  { id: 'g-profe', titulo: 'Profe por un día', enunciado: 'Explica el tema a alguien de casa (o a un peluche) durante 3 minutos, sin mirar. Tu oyente te hace una pregunta y firma en tu cuaderno.' },
+  { id: 'g-tarjetas', titulo: 'Fábrica de tarjetas', enunciado: 'Haz 8 tarjetas de cartulina: pregunta delante, respuesta detrás. Guárdalas en una caja con 3 compartimentos: «no me la sé», «casi» y «la domino». Repásalas 3 días seguidos.' },
+  { id: 'g-comic', titulo: 'Cómic del tema', enunciado: 'Dibuja un cómic de 4 viñetas que explique lo más importante del tema. Cada viñeta lleva una frase.' },
+  { id: 'g-preguntas', titulo: 'Preguntas para tu hermano', enunciado: 'Inventa 3 preguntas de examen sobre este tema, con sus respuestas, para que las conteste tu hermano (o alguien de la familia). ¡Corrígelas tú!' }
+];
+function retosPapel(x) { return PAPEL_GENERICOS.concat(x.papel || []); }
+function estadoPapel(x, pid) {
+  const st = P(pid).papel; const l = retosPapel(x);
+  return { total: l.length, hechos: l.filter(r => st[x.id + '/' + r.id]?.estado === 'aprobado').length, pend: l.filter(r => st[x.id + '/' + r.id]?.estado === 'pendiente').length };
+}
+function retoPapelDelDia() {
+  const libres = []; const st = P().papel;
+  for (const x of paquetesDelPerfil()) for (const r of retosPapel(x)) if (!st[x.id + '/' + r.id]) libres.push({ x, reto: r });
+  if (!libres.length) return null;
+  const n = Math.floor(new Date(hoy() + 'T12:00:00') / 864e5);
+  return libres[n % libres.length];
+}
+V.papel = (pid) => {
+  const x = PAQ[pid]; if (!x) return noEncontrado(); const st = P().papel;
+  const tarjeta = r => { const k = x.id + '/' + r.id; const s = st[k] || {}; return `
+    <div class="card" style="border-left:6px solid ${s.estado === 'aprobado' ? 'var(--ok)' : s.estado === 'pendiente' ? 'var(--gold)' : 'var(--line)'}">
+      <div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(r.titulo)}</h3>
+        ${s.estado === 'aprobado' ? '<span class="tag ok">✓ Revisado</span>' : s.estado === 'pendiente' ? '<span class="tag gold">⏳ Esperando revisión</span>' : `<span class="tag">+${XP.papel} XP</span>`}</div>
+      <p>${esc(r.enunciado)}</p>
+      ${!s.estado ? `<div id="ph-${esc(r.id)}"><button class="btn gold" onclick="papelHecho('${esc(x.id)}','${esc(r.id)}')">✓ ¡Hecho!</button></div>` : ''}
+      ${s.estado === 'pendiente' ? `<p class="muted" style="margin:0">Enséñaselo a mamá o papá para que lo revisen en el panel de padres.${s.nota ? `<br>Tu nota: «${esc(s.nota)}»` : ''}</p>` : ''}
+    </div>`; };
+  return `<button class="back" onclick="ir('#/tema/${encodeURIComponent(pid)}')">← Mapa del tema</button>
+  <h1>✏️ Sin pantalla · ${esc(x.titulo)}</h1>
+  <p class="muted">Coge papel, lápices de colores y tu cuaderno. Cuando termines un reto, pulsa «¡Hecho!» y enséñaselo a tu familia: al revisarlo ganarás ${XP.papel} XP.</p>
+  ${(x.papel || []).length ? `<h2>Retos de este tema</h2>${x.papel.map(tarjeta).join('')}` : ''}
+  <h2>Retos para cualquier tema</h2>${PAPEL_GENERICOS.map(tarjeta).join('')}
+  <h2>🎲 Juegos en familia</h2>
+  <p class="muted">Pide que te impriman las tarjetas del tema (panel de padres → 🖨️ Tarjetas) y recórtalas.</p>
+  <div class="grid">
+    <div class="card"><h3 style="margin-top:0">🔤 Pasapalabra casero</h3>Uno lee el reverso de una tarjeta como pista y el otro tiene que decir la respuesta. 1 punto por acierto; si dices «pasapalabra», la tarjeta vuelve al final del montón.</div>
+    <div class="card"><h3 style="margin-top:0">🤔 ¿Quién soy?</h3>Coge una tarjeta sin mirarla y póntela en la frente. Haz preguntas de sí o no a tu familia hasta adivinar qué concepto es.</div>
+    <div class="card"><h3 style="margin-top:0">🎯 Bingo de conceptos</h3>Cada jugador escribe 6 palabras del tema en una cuadrícula. Alguien lee definiciones de las tarjetas; si es una de tus palabras, la tachas. ¡Gana quien complete primero!</div>
+    <div class="card"><h3 style="margin-top:0">⚔️ Duelo de hermanos</h3>Cada uno prepara 5 preguntas de SU tema para el otro, adaptadas a su edad. Se juega por turnos y el que pregunta corrige. ¡Se aprende enseñando!</div>
+  </div>`;
+};
+function papelHecho(pid, rid) {
+  const z = $('#ph-' + CSS.escape(rid));
+  z.innerHTML = `<textarea id="pn-${esc(rid)}" placeholder="¿Qué has hecho? (opcional: «He dibujado 4 viñetas sobre…»)" style="min-height:70px"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn gold" onclick="papelEnviar('${esc(pid)}','${esc(rid)}')">Enviar para revisar</button></div>`;
+}
+function papelEnviar(pid, rid) {
+  const nota = ($('#pn-' + CSS.escape(rid)) || {}).value || '';
+  P().papel[pid + '/' + rid] = { estado: 'pendiente', fecha: hoy(), nota: nota.trim() }; guardar();
+  toast('✏️ ¡Genial! Ahora enséñaselo a tu familia'); render();
+}
+function papelRevisar(perfilId, k, ok) {
+  const st = P(perfilId).papel; if (!st[k]) return;
+  if (ok) { st[k].estado = 'aprobado'; st[k].revisado = hoy(); ganarXP(XP.papel, 'Reto sin pantalla', perfilId);
+    if (Object.values(st).filter(v => v.estado === 'aprobado').length >= 3) darInsignia('manos', perfilId);
+    toast('✓ Reto aprobado'); }
+  else { delete st[k]; toast('Devuelto para repetir'); }
+  guardar(); render();
+}
+function pendientesPapelHTML() {
+  const filas = [];
+  for (const pf of E.perfiles) { const pr = E.progreso[pf.id]; if (!pr || !pr.papel) continue;
+    for (const [k, v] of Object.entries(pr.papel)) { if (v.estado !== 'pendiente') continue;
+      const [pid, rid] = k.split('/'); const x = PAQ[pid]; if (!x) continue; const r = retosPapel(x).find(z => z.id === rid); if (!r) continue;
+      filas.push(`<div class="card" style="border-left:6px solid var(--gold)"><div class="row" style="justify-content:space-between"><b>${esc(pf.avatar)} ${esc(pf.nombre)} · ${esc(r.titulo)}</b><span class="muted">${esc(x.titulo)} · ${esc(v.fecha)}</span></div>
+        <p style="margin:6px 0">${esc(r.enunciado)}</p>${v.nota ? `<p style="margin:6px 0">💬 «${esc(v.nota)}»</p>` : ''}${r.solucion ? `<div class="aviso" style="margin:6px 0"><b>Para comprobar:</b> ${esc(r.solucion)}</div>` : ''}
+        <div class="row"><button class="btn ok" onclick="papelRevisar('${esc(pf.id)}','${esc(k)}',true)">✓ Aprobar (+${XP.papel} XP)</button><button class="btn sec" onclick="papelRevisar('${esc(pf.id)}','${esc(k)}',false)">↺ Que lo repita</button></div></div>`); } }
+  return filas.length ? filas.join('') : '<div class="card muted">No hay retos sin pantalla pendientes de revisar.</div>';
+}
+
+/* ---- impresión: ficha, tarjetas recortables y soluciones ---- */
+let IMP_NIV = null;
+function solucionTexto(q) {
+  if (q.tipo === 'test') return q.opciones[q.correcta];
+  if (q.tipo === 'vf') return q.correcta ? 'Verdadero' : 'Falso';
+  if (q.tipo === 'respuesta') return q.respuestas[0];
+  if (q.tipo === 'ordenar') return q.items.join(' → ');
+  return '';
+}
+V.imprimir = (pid, tipo) => {
+  if (!PADRES_OK) { ir('#/padres'); return ''; }
+  const x = PAQ[pid]; if (!x) return noEncontrado();
+  if (!IMP_NIV || IMP_NIV.pid !== pid) IMP_NIV = { pid, sel: x.niveles.map(() => true) };
+  const niveles = x.niveles.filter((_, i) => IMP_NIV.sel[i]);
+  const grande = E.perfiles.find(p => p.id === x.alumno)?.peque;
+  const titulos = { ficha: 'Ficha de repaso', tarjetas: 'Tarjetas recortables', soluciones: 'Soluciones' };
+  let cuerpo = '';
+  if (tipo === 'ficha') {
+    let n = 0;
+    cuerpo = `<div class="imp-cab"><span>Nombre: ______________________________</span><span>Fecha: ______________</span></div>` +
+      niveles.map(nv => `<h2>${esc(nv.titulo)}</h2>` + (nv.preguntas || []).map(q => { n++; let r = '';
+        if (q.tipo === 'test') r = `<div class="imp-ops">${q.opciones.map(o => `<span>☐ ${esc(o)}</span>`).join('')}</div>`;
+        if (q.tipo === 'vf') r = `<div class="imp-ops"><span>☐ Verdadero</span><span>☐ Falso</span></div>`;
+        if (q.tipo === 'respuesta') r = `<div class="imp-linea"></div>`;
+        if (q.tipo === 'ordenar') r = `<div class="imp-ops">${barajar(q.items).map(o => `<span>[&nbsp;&nbsp;&nbsp;] ${esc(o)}</span>`).join('')}</div><div class="muted" style="font-size:12px">Escribe el número de orden en cada casilla.</div>`;
+        return `<div class="imp-q"><b>${n}.</b> ${esc(q.enunciado)}${r}</div>`; }).join('')).join('') +
+      ((x.retos || []).length ? `<h2>Para pensar</h2>${x.retos.slice(0, 2).map(r => `<div class="imp-q"><b>${esc(r.titulo)}.</b> ${esc(r.enunciado)}<div class="imp-linea"></div><div class="imp-linea"></div><div class="imp-linea"></div></div>`).join('')}` : '') +
+      `<h2>Dibuja el esquema de memoria</h2><div class="imp-caja"></div>`;
+  }
+  if (tipo === 'tarjetas') cuerpo = `<p class="muted noprint">Recorta por la línea de puntos y dobla por la mitad: pregunta delante, respuesta detrás.</p><div class="imp-tarjetas">` +
+    niveles.flatMap(nv => (nv.tarjetas || []).map(t => `<div class="imp-t"><div>${esc(t.frente)}<small>${esc(x.titulo)} · ${esc(nv.titulo)}</small></div><div>${esc(t.reverso)}</div></div>`)).join('') + '</div>';
+  if (tipo === 'soluciones') { let n = 0; cuerpo = niveles.map(nv => `<h2>${esc(nv.titulo)}</h2><ol start="${n + 1}">` + (nv.preguntas || []).map(q => { n++; return `<li>${esc(solucionTexto(q))}</li>`; }).join('') + '</ol>').join('') +
+    ((x.retos || []).length ? `<h2>Para pensar (respuesta modelo)</h2>${x.retos.slice(0, 2).map(r => `<p><b>${esc(r.titulo)}:</b> ${esc(r.solucion)}</p>`).join('')}` : '') +
+    ((x.papel || []).filter(r => r.solucion).length ? `<h2>Retos sin pantalla</h2>${x.papel.filter(r => r.solucion).map(r => `<p><b>${esc(r.titulo)}:</b> ${esc(r.solucion)}</p>`).join('')}` : ''); }
+  return `<div class="noprint"><button class="back" onclick="ir('#/padres')">← Panel de padres</button>
+    <div class="card"><div class="row" style="justify-content:space-between"><b>🖨️ ${titulos[tipo] || ''} · ${esc(x.titulo)}</b>
+      <div class="row">${['ficha', 'tarjetas', 'soluciones'].map(t => `<button class="btn ${t === tipo ? '' : 'sec'}" onclick="ir('#/imprimir/${encodeURIComponent(pid)}/${t}')">${titulos[t]}</button>`).join('')}<button class="btn gold" onclick="window.print()">🖨️ Imprimir</button></div></div>
+      <div class="row" style="margin-top:10px">${x.niveles.map((nv, i) => `<label class="row" style="gap:6px;font-size:14px"><input type="checkbox" ${IMP_NIV.sel[i] ? 'checked' : ''} onchange="IMP_NIV.sel[${i}]=this.checked;render()">${esc(nv.titulo)}</label>`).join('')}</div></div></div>
+  <div class="hoja ${grande ? 'grande' : ''}"><h1 style="margin-top:0">${esc(x.emoji || '')} ${esc(x.titulo)} <span style="font-weight:400;font-size:16px">· ${titulos[tipo] || ''}</span></h1>
+  <div class="muted" style="margin-bottom:10px">${esc(x.asignatura)} · ${esc(x.curso || '')} · Tema ${esc(x.tema ?? '')}</div>${cuerpo}</div>`;
+};
 
 /* ---- perfil e insignias ---- */
 V.perfil = () => {
@@ -711,6 +857,7 @@ V.padres = () => {
     for (const [pid, m] of Object.entries(pr.misiones)) if (PAQ[pid] && (m.notas || m.cumplida)) items.push(`<li><b>Misión: ${esc(PAQ[pid].mision.titulo)}</b> ${m.cumplida ? '<span class="tag ok">Cumplida</span>' : ''} ${m.producto ? `<span class="tag">${esc(m.producto)}</span>` : ''}<br>${esc(m.notas || '')}</li>`);
     return items.length ? `<h3>${esc(pf.nombre)}</h3><ul>${items.join('')}</ul>` : ''; }).join('') || '<p class="muted">Todavía no hay respuestas.</p>';
   return `<button class="back" onclick="ir('#/')">← Inicio</button><h1>👪 Panel de padres</h1>
+  <h2>✏️ Retos sin pantalla por revisar</h2>${pendientesPapelHTML()}
   <h2>Progreso</h2><div class="card" style="overflow-x:auto"><table class="prog"><tr><th>Niño</th><th>Tema</th><th>Niveles (mejor nota)</th><th>Preguntas más falladas</th></tr>${filasProg}</table></div>
   <h2>Respuestas a retos y misiones</h2><div class="card">${retosTxt}</div>
   <h2>Temas</h2>
@@ -718,7 +865,7 @@ V.padres = () => {
     ${paqs.map(x => `<tr><td>${esc(x.emoji || '')} <b>${esc(x.titulo)}</b><br><span class="muted">${esc(x.asignatura)} · ${E.importados[x.id] ? 'importado' : 'del servidor'}</span></td>
       <td>${esc(E.perfiles.find(p => p.id === x.alumno)?.nombre || x.alumno || 'todos')}</td>
       <td><input type="date" value="${esc(examenDe(x) || '')}" onchange="E.examenes['${esc(x.id)}']=this.value||undefined;guardar();toast('Fecha guardada')"></td>
-      <td>${E.importados[x.id] ? `<button class="btn bad" onclick="borrarPaquete('${esc(x.id)}')">Quitar</button>` : ''}</td></tr>`).join('')}</table>
+      <td><div class="row" style="gap:6px"><button class="btn sec" title="Imprimir ficha, tarjetas o soluciones" onclick="ir('#/imprimir/${encodeURIComponent(x.id)}/ficha')">🖨️ Imprimir</button>${E.importados[x.id] ? `<button class="btn bad" onclick="borrarPaquete('${esc(x.id)}')">Quitar</button>` : ''}</div></td></tr>`).join('')}</table>
     <h3>Importar un paquete de tema (.json)</h3>
     <input type="file" accept=".json,application/json" multiple onchange="importarPaquetes(this.files)">
     <p class="muted" style="font-size:14px">Para que aparezca en todos los ordenadores, súbelo a la carpeta <code>paquetes/</code> del repositorio y añádelo a <code>indice.json</code>.</p></div>
@@ -763,12 +910,12 @@ function noEncontrado() { return `<div class="card">No he encontrado esa página
 let rutaAnterior = '';
 function render() {
   const h = location.hash.slice(2) || ''; const [ruta, ...args] = h.split('/').map(decodeURIComponent);
-  if (h !== rutaAnterior) { if (!h.startsWith('nivel/')) NIVEL_TAB = 'resumen'; else if (rutaAnterior.split('/')[2] !== h.split('/')[2]) NIVEL_TAB = 'resumen'; if (!h.startsWith('padres')) PADRES_OK = false; pararPomo(); rutaAnterior = h; window.scrollTo(0, 0); }
-  const f = { '': V.inicio, tema: V.tema, nivel: V.nivel, repaso: V.repaso, jefe: V.jefe, retos: V.retos, mision: V.mision, estudiar: V.estudiar, perfil: V.perfil, padres: V.padres }[ruta];
+  if (h !== rutaAnterior) { if (!h.startsWith('nivel/')) NIVEL_TAB = 'resumen'; else if (rutaAnterior.split('/')[2] !== h.split('/')[2]) NIVEL_TAB = 'resumen'; if (!h.startsWith('padres') && !h.startsWith('imprimir')) PADRES_OK = false; if (!h.startsWith('imprimir')) IMP_NIV = null; pararPomo(); rutaAnterior = h; window.scrollTo(0, 0); }
+  const f = { '': V.inicio, tema: V.tema, nivel: V.nivel, repaso: V.repaso, jefe: V.jefe, retos: V.retos, mision: V.mision, estudiar: V.estudiar, perfil: V.perfil, padres: V.padres, papel: V.papel, imprimir: V.imprimir }[ruta];
   VOZ = (args[0] && PAQ[args[0]] && PAQ[args[0]].idioma) || 'es-ES';
   let yaElegido = true; try { yaElegido = sessionStorage.getItem('ms-quien') === '1'; } catch (e) { }
   aplicarModo();
-  if (E.perfiles.length > 1 && !yaElegido && ruta !== 'padres') { $('#app').innerHTML = V.quien(); pintarStats(); return; }
+  if (E.perfiles.length > 1 && !yaElegido && ruta !== 'padres' && ruta !== 'imprimir') { $('#app').innerHTML = V.quien(); pintarStats(); return; }
   $('#app').innerHTML = f ? f(...args) : noEncontrado();
   pintarStats();
 }

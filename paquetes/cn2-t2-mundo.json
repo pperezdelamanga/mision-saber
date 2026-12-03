@@ -15,24 +15,116 @@
       "esquema": {
         "texto": "La Tierra",
         "hijos": [
-          { "texto": "Forma de bola" },
-          { "texto": "Tiene", "hijos": [ { "texto": "Tierra: continentes" }, { "texto": "Agua: océanos y mares" }, { "texto": "Aire" } ] },
-          { "texto": "Por dentro", "hijos": [ { "texto": "Corteza" }, { "texto": "Manto" }, { "texto": "Núcleo" } ] }
+          {
+            "texto": "Forma de bola"
+          },
+          {
+            "texto": "Tiene",
+            "hijos": [
+              {
+                "texto": "Tierra: continentes"
+              },
+              {
+                "texto": "Agua: océanos y mares"
+              },
+              {
+                "texto": "Aire"
+              }
+            ]
+          },
+          {
+            "texto": "Por dentro",
+            "hijos": [
+              {
+                "texto": "Corteza"
+              },
+              {
+                "texto": "Manto"
+              },
+              {
+                "texto": "Núcleo"
+              }
+            ]
+          }
         ]
       },
       "tarjetas": [
-        { "id": "ti-t1", "frente": "¿Qué forma tiene la Tierra?", "reverso": "Forma de bola (esfera)." },
-        { "id": "ti-t2", "frente": "¿Qué tres cosas hay en la Tierra?", "reverso": "Tierra, agua y aire." },
-        { "id": "ti-t3", "frente": "¿Por qué la Tierra se ve azul desde el espacio?", "reverso": "Porque hay mucha más agua que tierra." },
-        { "id": "ti-t4", "frente": "¿Cuáles son las capas de la Tierra por dentro?", "reverso": "Corteza, manto y núcleo." },
-        { "id": "ti-t5", "frente": "¿En qué capa vivimos?", "reverso": "En la corteza." }
+        {
+          "id": "ti-t1",
+          "frente": "¿Qué forma tiene la Tierra?",
+          "reverso": "Forma de bola (esfera)."
+        },
+        {
+          "id": "ti-t2",
+          "frente": "¿Qué tres cosas hay en la Tierra?",
+          "reverso": "Tierra, agua y aire."
+        },
+        {
+          "id": "ti-t3",
+          "frente": "¿Por qué la Tierra se ve azul desde el espacio?",
+          "reverso": "Porque hay mucha más agua que tierra."
+        },
+        {
+          "id": "ti-t4",
+          "frente": "¿Cuáles son las capas de la Tierra por dentro?",
+          "reverso": "Corteza, manto y núcleo."
+        },
+        {
+          "id": "ti-t5",
+          "frente": "¿En qué capa vivimos?",
+          "reverso": "En la corteza."
+        }
       ],
       "preguntas": [
-        { "id": "ti-q1", "tipo": "test", "enunciado": "¿Qué forma tiene la Tierra?", "opciones": ["De bola", "Plana como un plato", "De cubo"], "correcta": 0, "explicacion": "La Tierra tiene forma de bola, una esfera." },
-        { "id": "ti-q2", "tipo": "vf", "enunciado": "En la Tierra hay más agua que tierra.", "correcta": true, "explicacion": "¡Sí! Por eso se ve azul desde el espacio." },
-        { "id": "ti-q3", "tipo": "test", "enunciado": "¿Cómo se llama la capa del centro de la Tierra?", "opciones": ["Corteza", "Núcleo", "Manto"], "correcta": 1, "explicacion": "El núcleo está en el centro y está muy caliente." },
-        { "id": "ti-q4", "tipo": "ordenar", "enunciado": "Ordena las capas de la Tierra de fuera hacia dentro.", "items": ["Corteza", "Manto", "Núcleo"], "explicacion": "Fuera la corteza, luego el manto y en el centro el núcleo." },
-        { "id": "ti-q5", "tipo": "vf", "enunciado": "El aire rodea todo el planeta.", "correcta": true, "explicacion": "El aire envuelve la Tierra y lo respiramos." }
+        {
+          "id": "ti-q1",
+          "tipo": "test",
+          "enunciado": "¿Qué forma tiene la Tierra?",
+          "opciones": [
+            "De bola",
+            "Plana como un plato",
+            "De cubo"
+          ],
+          "correcta": 0,
+          "explicacion": "La Tierra tiene forma de bola, una esfera."
+        },
+        {
+          "id": "ti-q2",
+          "tipo": "vf",
+          "enunciado": "En la Tierra hay más agua que tierra.",
+          "correcta": true,
+          "explicacion": "¡Sí! Por eso se ve azul desde el espacio."
+        },
+        {
+          "id": "ti-q3",
+          "tipo": "test",
+          "enunciado": "¿Cómo se llama la capa del centro de la Tierra?",
+          "opciones": [
+            "Corteza",
+            "Núcleo",
+            "Manto"
+          ],
+          "correcta": 1,
+          "explicacion": "El núcleo está en el centro y está muy caliente."
+        },
+        {
+          "id": "ti-q4",
+          "tipo": "ordenar",
+          "enunciado": "Ordena las capas de la Tierra de fuera hacia dentro.",
+          "items": [
+            "Corteza",
+            "Manto",
+            "Núcleo"
+          ],
+          "explicacion": "Fuera la corteza, luego el manto y en el centro el núcleo."
+        },
+        {
+          "id": "ti-q5",
+          "tipo": "vf",
+          "enunciado": "El aire rodea todo el planeta.",
+          "correcta": true,
+          "explicacion": "El aire envuelve la Tierra y lo respiramos."
+        }
       ]
     },
     {
@@ -42,29 +134,124 @@
       "esquema": {
         "texto": "6 continentes",
         "hijos": [
-          { "texto": "Europa: vivimos aquí" },
-          { "texto": "Asia: el más grande" },
-          { "texto": "África: el Sáhara" },
-          { "texto": "América: el Amazonas" },
-          { "texto": "Oceanía: el más pequeño" },
-          { "texto": "Antártida: el más frío" }
+          {
+            "texto": "Europa: vivimos aquí"
+          },
+          {
+            "texto": "Asia: el más grande"
+          },
+          {
+            "texto": "África: el Sáhara"
+          },
+          {
+            "texto": "América: el Amazonas"
+          },
+          {
+            "texto": "Oceanía: el más pequeño"
+          },
+          {
+            "texto": "Antártida: el más frío"
+          }
         ]
       },
       "tarjetas": [
-        { "id": "co-t1", "frente": "¿Cuántos continentes hay?", "reverso": "6: Europa, Asia, África, América, Oceanía y Antártida." },
-        { "id": "co-t2", "frente": "¿Cuál es el continente más grande?", "reverso": "Asia." },
-        { "id": "co-t3", "frente": "¿Cuál es el continente más frío?", "reverso": "La Antártida." },
-        { "id": "co-t4", "frente": "¿En qué continente vivimos?", "reverso": "En Europa." },
-        { "id": "co-t5", "frente": "¿En qué continente viven los canguros?", "reverso": "En Oceanía." },
-        { "id": "co-t6", "frente": "¿Dónde está el desierto del Sáhara?", "reverso": "En África." }
+        {
+          "id": "co-t1",
+          "frente": "¿Cuántos continentes hay?",
+          "reverso": "6: Europa, Asia, África, América, Oceanía y Antártida."
+        },
+        {
+          "id": "co-t2",
+          "frente": "¿Cuál es el continente más grande?",
+          "reverso": "Asia."
+        },
+        {
+          "id": "co-t3",
+          "frente": "¿Cuál es el continente más frío?",
+          "reverso": "La Antártida."
+        },
+        {
+          "id": "co-t4",
+          "frente": "¿En qué continente vivimos?",
+          "reverso": "En Europa."
+        },
+        {
+          "id": "co-t5",
+          "frente": "¿En qué continente viven los canguros?",
+          "reverso": "En Oceanía."
+        },
+        {
+          "id": "co-t6",
+          "frente": "¿Dónde está el desierto del Sáhara?",
+          "reverso": "En África."
+        }
       ],
       "preguntas": [
-        { "id": "co-q1", "tipo": "respuesta", "enunciado": "¿Cuántos continentes hay? (escribe el número)", "respuestas": ["6", "seis"], "explicacion": "Hay 6 continentes." },
-        { "id": "co-q2", "tipo": "test", "enunciado": "¿Cuál es el continente más grande?", "opciones": ["Europa", "Asia", "Oceanía"], "correcta": 1, "explicacion": "Asia es el más grande." },
-        { "id": "co-q3", "tipo": "test", "enunciado": "¿En qué continente viven los pingüinos, entre el hielo?", "opciones": ["Antártida", "África", "Europa"], "correcta": 0, "explicacion": "La Antártida es el continente más frío." },
-        { "id": "co-q4", "tipo": "vf", "enunciado": "España está en el continente de América.", "correcta": false, "explicacion": "España está en Europa." },
-        { "id": "co-q5", "tipo": "test", "enunciado": "¿Qué continente es el más pequeño y tiene muchas islas?", "opciones": ["Asia", "América", "Oceanía"], "correcta": 2, "explicacion": "Oceanía es el más pequeño." },
-        { "id": "co-q6", "tipo": "test", "enunciado": "La montaña más alta del mundo, el Everest, está en…", "opciones": ["Asia", "Europa", "Antártida"], "correcta": 0, "explicacion": "El Everest está en Asia." }
+        {
+          "id": "co-q1",
+          "tipo": "respuesta",
+          "enunciado": "¿Cuántos continentes hay? (escribe el número)",
+          "respuestas": [
+            "6",
+            "seis"
+          ],
+          "explicacion": "Hay 6 continentes."
+        },
+        {
+          "id": "co-q2",
+          "tipo": "test",
+          "enunciado": "¿Cuál es el continente más grande?",
+          "opciones": [
+            "Europa",
+            "Asia",
+            "Oceanía"
+          ],
+          "correcta": 1,
+          "explicacion": "Asia es el más grande."
+        },
+        {
+          "id": "co-q3",
+          "tipo": "test",
+          "enunciado": "¿En qué continente viven los pingüinos, entre el hielo?",
+          "opciones": [
+            "Antártida",
+            "África",
+            "Europa"
+          ],
+          "correcta": 0,
+          "explicacion": "La Antártida es el continente más frío."
+        },
+        {
+          "id": "co-q4",
+          "tipo": "vf",
+          "enunciado": "España está en el continente de América.",
+          "correcta": false,
+          "explicacion": "España está en Europa."
+        },
+        {
+          "id": "co-q5",
+          "tipo": "test",
+          "enunciado": "¿Qué continente es el más pequeño y tiene muchas islas?",
+          "opciones": [
+            "Asia",
+            "América",
+            "Oceanía"
+          ],
+          "correcta": 2,
+          "explicacion": "Oceanía es el más pequeño."
+        },
+        {
+          "id": "co-q6",
+          "tipo": "test",
+          "enunciado": "La montaña más alta del mundo, el Everest, está en…",
+          "opciones": [
+            "Asia",
+            "Europa",
+            "Antártida"
+          ],
+          "correcta": 0,
+          "explicacion": "El Everest está en Asia."
+        }
       ]
     },
     {
@@ -74,26 +261,99 @@
       "esquema": {
         "texto": "5 océanos",
         "hijos": [
-          { "texto": "Pacífico: el más grande" },
-          { "texto": "Atlántico: junto a España" },
-          { "texto": "Índico: cálido" },
-          { "texto": "Ártico: polo norte" },
-          { "texto": "Antártico: polo sur" }
+          {
+            "texto": "Pacífico: el más grande"
+          },
+          {
+            "texto": "Atlántico: junto a España"
+          },
+          {
+            "texto": "Índico: cálido"
+          },
+          {
+            "texto": "Ártico: polo norte"
+          },
+          {
+            "texto": "Antártico: polo sur"
+          }
         ]
       },
       "tarjetas": [
-        { "id": "oc-t1", "frente": "¿Cuántos océanos hay?", "reverso": "5: Pacífico, Atlántico, Índico, Ártico y Antártico." },
-        { "id": "oc-t2", "frente": "¿Cuál es el océano más grande?", "reverso": "El Pacífico." },
-        { "id": "oc-t3", "frente": "¿Cómo es el agua de los océanos?", "reverso": "Salada." },
-        { "id": "oc-t4", "frente": "¿Qué océano está en el polo norte?", "reverso": "El Ártico." },
-        { "id": "oc-t5", "frente": "¿Qué océano baña las costas de España?", "reverso": "El Atlántico (y también el mar Mediterráneo)." }
+        {
+          "id": "oc-t1",
+          "frente": "¿Cuántos océanos hay?",
+          "reverso": "5: Pacífico, Atlántico, Índico, Ártico y Antártico."
+        },
+        {
+          "id": "oc-t2",
+          "frente": "¿Cuál es el océano más grande?",
+          "reverso": "El Pacífico."
+        },
+        {
+          "id": "oc-t3",
+          "frente": "¿Cómo es el agua de los océanos?",
+          "reverso": "Salada."
+        },
+        {
+          "id": "oc-t4",
+          "frente": "¿Qué océano está en el polo norte?",
+          "reverso": "El Ártico."
+        },
+        {
+          "id": "oc-t5",
+          "frente": "¿Qué océano baña las costas de España?",
+          "reverso": "El Atlántico (y también el mar Mediterráneo)."
+        }
       ],
       "preguntas": [
-        { "id": "oc-q1", "tipo": "respuesta", "enunciado": "¿Cuántos océanos hay? (escribe el número)", "respuestas": ["5", "cinco"], "explicacion": "Hay 5 océanos." },
-        { "id": "oc-q2", "tipo": "test", "enunciado": "¿Cuál es el océano más grande?", "opciones": ["Atlántico", "Pacífico", "Ártico"], "correcta": 1, "explicacion": "El Pacífico es el más grande." },
-        { "id": "oc-q3", "tipo": "vf", "enunciado": "El agua del océano se puede beber.", "correcta": false, "explicacion": "Es salada: no se puede beber." },
-        { "id": "oc-q4", "tipo": "test", "enunciado": "¿Qué océano rodea la Antártida?", "opciones": ["Antártico", "Índico", "Pacífico"], "correcta": 0, "explicacion": "El océano Antártico rodea la Antártida." },
-        { "id": "oc-q5", "tipo": "vf", "enunciado": "El océano Ártico es el más pequeño.", "correcta": true, "explicacion": "Sí, y además es muy frío." }
+        {
+          "id": "oc-q1",
+          "tipo": "respuesta",
+          "enunciado": "¿Cuántos océanos hay? (escribe el número)",
+          "respuestas": [
+            "5",
+            "cinco"
+          ],
+          "explicacion": "Hay 5 océanos."
+        },
+        {
+          "id": "oc-q2",
+          "tipo": "test",
+          "enunciado": "¿Cuál es el océano más grande?",
+          "opciones": [
+            "Atlántico",
+            "Pacífico",
+            "Ártico"
+          ],
+          "correcta": 1,
+          "explicacion": "El Pacífico es el más grande."
+        },
+        {
+          "id": "oc-q3",
+          "tipo": "vf",
+          "enunciado": "El agua del océano se puede beber.",
+          "correcta": false,
+          "explicacion": "Es salada: no se puede beber."
+        },
+        {
+          "id": "oc-q4",
+          "tipo": "test",
+          "enunciado": "¿Qué océano rodea la Antártida?",
+          "opciones": [
+            "Antártico",
+            "Índico",
+            "Pacífico"
+          ],
+          "correcta": 0,
+          "explicacion": "El océano Antártico rodea la Antártida."
+        },
+        {
+          "id": "oc-q5",
+          "tipo": "vf",
+          "enunciado": "El océano Ártico es el más pequeño.",
+          "correcta": true,
+          "explicacion": "Sí, y además es muy frío."
+        }
       ]
     },
     {
@@ -103,31 +363,115 @@
       "esquema": {
         "texto": "¿Dónde vivo?",
         "hijos": [
-          { "texto": "Arroyomolinos" },
-          { "texto": "Comunidad de Madrid" },
-          { "texto": "España" },
-          { "texto": "Europa" },
-          { "texto": "Planeta Tierra" }
+          {
+            "texto": "Arroyomolinos"
+          },
+          {
+            "texto": "Comunidad de Madrid"
+          },
+          {
+            "texto": "España"
+          },
+          {
+            "texto": "Europa"
+          },
+          {
+            "texto": "Planeta Tierra"
+          }
         ]
       },
       "tarjetas": [
-        { "id": "ma-t1", "frente": "¿Qué es un planisferio o mapamundi?", "reverso": "Un mapa plano de toda la Tierra." },
-        { "id": "ma-t2", "frente": "¿Qué es un globo terráqueo?", "reverso": "Una bola que representa la Tierra." },
-        { "id": "ma-t3", "frente": "¿En qué comunidad está Arroyomolinos?", "reverso": "En la Comunidad de Madrid." },
-        { "id": "ma-t4", "frente": "¿En qué país está la Comunidad de Madrid?", "reverso": "En España." }
+        {
+          "id": "ma-t1",
+          "frente": "¿Qué es un planisferio o mapamundi?",
+          "reverso": "Un mapa plano de toda la Tierra."
+        },
+        {
+          "id": "ma-t2",
+          "frente": "¿Qué es un globo terráqueo?",
+          "reverso": "Una bola que representa la Tierra."
+        },
+        {
+          "id": "ma-t3",
+          "frente": "¿En qué comunidad está Arroyomolinos?",
+          "reverso": "En la Comunidad de Madrid."
+        },
+        {
+          "id": "ma-t4",
+          "frente": "¿En qué país está la Comunidad de Madrid?",
+          "reverso": "En España."
+        }
       ],
       "preguntas": [
-        { "id": "ma-q1", "tipo": "ordenar", "enunciado": "Ordena de lo más pequeño a lo más grande.", "items": ["Arroyomolinos", "Comunidad de Madrid", "España", "Europa", "Tierra"], "explicacion": "Arroyomolinos está en Madrid, que está en España, que está en Europa, que está en la Tierra." },
-        { "id": "ma-q2", "tipo": "test", "enunciado": "Un mapa plano de toda la Tierra se llama…", "opciones": ["Planisferio", "Calendario", "Brújula"], "correcta": 0, "explicacion": "También se llama mapamundi." },
-        { "id": "ma-q3", "tipo": "vf", "enunciado": "El globo terráqueo tiene forma de bola.", "correcta": true, "explicacion": "Como la Tierra de verdad." },
-        { "id": "ma-q4", "tipo": "test", "enunciado": "¿En qué continente está España?", "opciones": ["Europa", "África", "Asia"], "correcta": 0, "explicacion": "España está en Europa." }
+        {
+          "id": "ma-q1",
+          "tipo": "ordenar",
+          "enunciado": "Ordena de lo más pequeño a lo más grande.",
+          "items": [
+            "Arroyomolinos",
+            "Comunidad de Madrid",
+            "España",
+            "Europa",
+            "Tierra"
+          ],
+          "explicacion": "Arroyomolinos está en Madrid, que está en España, que está en Europa, que está en la Tierra."
+        },
+        {
+          "id": "ma-q2",
+          "tipo": "test",
+          "enunciado": "Un mapa plano de toda la Tierra se llama…",
+          "opciones": [
+            "Planisferio",
+            "Calendario",
+            "Brújula"
+          ],
+          "correcta": 0,
+          "explicacion": "También se llama mapamundi."
+        },
+        {
+          "id": "ma-q3",
+          "tipo": "vf",
+          "enunciado": "El globo terráqueo tiene forma de bola.",
+          "correcta": true,
+          "explicacion": "Como la Tierra de verdad."
+        },
+        {
+          "id": "ma-q4",
+          "tipo": "test",
+          "enunciado": "¿En qué continente está España?",
+          "opciones": [
+            "Europa",
+            "África",
+            "Asia"
+          ],
+          "correcta": 0,
+          "explicacion": "España está en Europa."
+        }
       ]
     }
   ],
   "retos": [
-    { "id": "cn2-r1", "titulo": "Mi dirección en el universo", "enunciado": "Escribe tu «dirección completa en el universo»: tu calle, tu pueblo, tu comunidad, tu país, tu continente, tu planeta… ¿y después qué vendría?", "pista": "La Tierra gira alrededor del Sol.", "solucion": "Calle → Arroyomolinos → Comunidad de Madrid → España → Europa → Tierra → Sistema Solar → Vía Láctea (nuestra galaxia) → Universo." },
-    { "id": "cn2-r2", "titulo": "¿Por qué no se cae la gente de abajo?", "enunciado": "Si la Tierra es una bola, ¿por qué las personas que viven «abajo», en Oceanía, no se caen?", "pista": "¿Qué hace que una pelota caiga al suelo cuando la sueltas?", "solucion": "Por la gravedad: la Tierra atrae todo hacia su centro. Para todos, «abajo» es el suelo que pisan." },
-    { "id": "cn2-r3", "titulo": "Planisferio contra globo", "enunciado": "¿Qué es mejor para llevar en la mochila, un planisferio o un globo terráqueo? ¿Y cuál se parece más a la Tierra de verdad? ¿Por qué?", "pista": "Piensa en la forma de cada uno.", "solucion": "El planisferio es plano y se dobla: mejor para la mochila. El globo se parece más a la Tierra porque tiene forma de bola." }
+    {
+      "id": "cn2-r1",
+      "titulo": "Mi dirección en el universo",
+      "enunciado": "Escribe tu «dirección completa en el universo»: tu calle, tu pueblo, tu comunidad, tu país, tu continente, tu planeta… ¿y después qué vendría?",
+      "pista": "La Tierra gira alrededor del Sol.",
+      "solucion": "Calle → Arroyomolinos → Comunidad de Madrid → España → Europa → Tierra → Sistema Solar → Vía Láctea (nuestra galaxia) → Universo."
+    },
+    {
+      "id": "cn2-r2",
+      "titulo": "¿Por qué no se cae la gente de abajo?",
+      "enunciado": "Si la Tierra es una bola, ¿por qué las personas que viven «abajo», en Oceanía, no se caen?",
+      "pista": "¿Qué hace que una pelota caiga al suelo cuando la sueltas?",
+      "solucion": "Por la gravedad: la Tierra atrae todo hacia su centro. Para todos, «abajo» es el suelo que pisan."
+    },
+    {
+      "id": "cn2-r3",
+      "titulo": "Planisferio contra globo",
+      "enunciado": "¿Qué es mejor para llevar en la mochila, un planisferio o un globo terráqueo? ¿Y cuál se parece más a la Tierra de verdad? ¿Por qué?",
+      "pista": "Piensa en la forma de cada uno.",
+      "solucion": "El planisferio es plano y se dobla: mejor para la mochila. El globo se parece más a la Tierra porque tiene forma de bola."
+    }
   ],
   "mision": {
     "titulo": "Explorador de continentes",
@@ -142,15 +486,45 @@
       "Prepara tu producto final y cuéntaselo a tu familia."
     ],
     "fuentes": [
-      { "nombre": "Un atlas o libro de animales de la biblioteca" },
-      { "nombre": "Los vídeos del aula virtual de Ciencias" },
-      { "nombre": "Preguntar a alguien de la familia que haya viajado" }
+      {
+        "nombre": "Un atlas o libro de animales de la biblioteca"
+      },
+      {
+        "nombre": "Los vídeos del aula virtual de Ciencias"
+      },
+      {
+        "nombre": "Preguntar a alguien de la familia que haya viajado"
+      }
     ],
     "bulos": [
       "Lo dice una sola página y ninguna más.",
       "Parece un chiste o algo imposible.",
       "No sabes quién lo ha escrito: pregunta a un adulto."
     ],
-    "productos": ["Dibujo-mapa de mi continente", "Postal de viaje", "Explicación a la familia"]
-  }
+    "productos": [
+      "Dibujo-mapa de mi continente",
+      "Postal de viaje",
+      "Explicación a la familia"
+    ]
+  },
+  "papel": [
+    {
+      "id": "p-mapa",
+      "titulo": "Mi mapamundi",
+      "enunciado": "Dibuja (o modela con plastilina sobre un folio) los 6 continentes. Pinta cada uno de un color y escribe su nombre. Después escribe los nombres de los 5 océanos en su sitio.",
+      "solucion": "Continentes: Europa, Asia, África, América, Oceanía y Antártida. Océanos: Pacífico, Atlántico, Índico, Ártico y Antártico."
+    },
+    {
+      "id": "p-circulos",
+      "titulo": "Mi dirección en el universo",
+      "enunciado": "Dibuja 5 círculos, uno dentro de otro, como una diana. En el centro escribe Arroyomolinos y hacia fuera: Comunidad de Madrid, España, Europa y Tierra. Haz un dibujo pequeño en cada anillo.",
+      "solucion": "Del centro hacia fuera: Arroyomolinos → Comunidad de Madrid → España → Europa → Tierra."
+    },
+    {
+      "id": "p-capas",
+      "titulo": "La Tierra por dentro",
+      "enunciado": "Con plastilina de tres colores haz una bola por capas: el núcleo en el centro, el manto alrededor y la corteza fuera. Pídele a un adulto que la corte por la mitad y dibuja lo que ves con sus nombres.",
+      "solucion": "De fuera hacia dentro: corteza, manto y núcleo."
+    }
+  ]
 }
