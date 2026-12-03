@@ -129,6 +129,16 @@ table.prog th,table.prog td{border-bottom:1px solid var(--line);padding:6px 8px;
 .check input{width:20px;height:20px;margin-top:3px;flex:none}
 .aviso{background:var(--gold-soft);border-radius:14px;padding:12px 16px;margin:12px 0}
 .perfil-av{font-size:22px}
+body.peque{font-size:18.5px}
+body.peque h1{font-size:32px}
+body.peque .flip .cara{font-size:25px}
+body.peque .opcion{font-size:19px;padding:16px 18px}
+body.peque .card h3{font-size:21px}
+.leer{border:0;background:var(--pri-soft);color:var(--pri);border-radius:10px;padding:2px 10px;margin-left:6px;font-size:16px;vertical-align:middle}
+.quien{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:20px}
+.quien button{border:0;background:var(--card);border-radius:24px;padding:28px 16px;box-shadow:var(--shadow);font-weight:800;font-size:22px;color:var(--ink)}
+.quien button:hover{transform:translateY(-3px)}
+.quien .av{font-size:64px;display:block}
 @media (max-width:640px){.isla:nth-child(n){margin:0}header.top{padding:8px 12px}main{padding:14px 12px 80px}}
 </style>
 </head>
@@ -161,6 +171,10 @@ const INSIGNIAS = [
   ['pomodoro-5', '🍅', 'Concentración', 'Completa 5 sesiones de estudio']
 ];
 const XP = { leer: 10, tarjetaBien: 5, tarjetaMal: 2, pregunta: 10, nivel: 50, estrella: 20, jefe: 150, reto: [30, 15, 5], mision: 120, pomodoro: 25 };
+const PERFILES_INICIALES = [
+  { id: 'dario', nombre: 'Darío', avatar: '🦊', curso: '5.º Primaria', peque: false },
+  { id: 'hugo', nombre: 'Hugo', avatar: '🐼', curso: '2.º Primaria', peque: true }
+];
 const MIN_XP_DIA = 20;            // XP mínima para que un día cuente en la racha
 const INTERVALOS = [0, 1, 2, 4, 8, 16]; // días por caja (Leitner)
 
@@ -180,9 +194,10 @@ function confeti() {
   for (let i = 0; i < 28; i++) { const s = document.createElement('span'); s.textContent = em[i % em.length]; s.style.left = Math.random() * 100 + '%'; s.style.animationDelay = Math.random() * .6 + 's'; c.appendChild(s); }
   document.body.appendChild(c); setTimeout(() => c.remove(), 2600);
 }
+let VOZ = 'es-ES';
 function hablar(t) {
   if (!('speechSynthesis' in window)) return toast('Este navegador no puede leer en voz alta');
-  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'es-ES'; speechSynthesis.speak(u);
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = VOZ; speechSynthesis.speak(u);
 }
 /* Markdown mínimo: ### títulos, **negrita**, *cursiva*, listas - y 1. */
 function md(txt) {
@@ -218,8 +233,15 @@ function respuestaCorrecta(dada, validas) {
 /* ---------- estado ---------- */
 let E = cargar();
 function cargar() {
-  try { const d = JSON.parse(localStorage.getItem(CLAVE)); if (d && d.perfiles) return d; } catch (e) { }
-  return { perfiles: [{ id: 'dario', nombre: 'Darío', avatar: '🦊' }], activo: 'dario', pin: '1234', importados: {}, examenes: {}, progreso: {} };
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(CLAVE)); } catch (e) { }
+  if (!d || !d.perfiles) d = { perfiles: [], activo: 'dario', pin: '1234', importados: {}, examenes: {}, progreso: {} };
+  for (const pf of PERFILES_INICIALES) {
+    const ya = d.perfiles.find(p => p.id === pf.id);
+    if (!ya) d.perfiles.push(Object.assign({}, pf));
+    else for (const k of ['curso', 'peque']) if (ya[k] === undefined) ya[k] = pf[k];
+  }
+  return d;
 }
 function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) { console.warn('No se pudo guardar', e); } pintarStats(); }
 function perfil() { return E.perfiles.find(p => p.id === E.activo) || E.perfiles[0]; }
@@ -349,6 +371,10 @@ function pintarStats() {
 /* ---------- pantallas ---------- */
 const V = {};
 
+V.quien = () => `<h1 style="text-align:center;margin-top:30px">¿Quién va a jugar?</h1>
+  <div class="quien">${E.perfiles.map(p => `<button onclick="elegirPerfil('${esc(p.id)}')"><span class="av">${esc(p.avatar)}</span>${esc(p.nombre)}<br><span class="muted" style="font-size:15px;font-weight:600">${esc(p.curso || '')}</span></button>`).join('')}</div>`;
+function elegirPerfil(id) { E.activo = id; guardar(); try { sessionStorage.setItem('ms-quien', '1'); } catch (e) { } aplicarModo(); ir('#/'); render(); }
+function aplicarModo() { document.body.classList.toggle('peque', !!perfil().peque); }
 V.inicio = () => {
   const p = P(); const r = rango(p.xp); const paqs = paquetesDelPerfil(); const pend = tarjetasPendientes().length;
   const pct = r.hasta ? Math.round((p.xp - r.desde) / (r.hasta - r.desde) * 100) : 100;
@@ -373,7 +399,7 @@ V.inicio = () => {
       <div style="font-weight:800;font-size:19px">${esc(x.titulo)}</div>
       <div class="bar" style="margin:10px 0 4px"><i style="width:${g.pct}%"></i></div>
       <div class="muted" style="font-size:13px">${g.hechos} de ${g.tot} niveles</div>
-    </div>`; }).join('')}</div>` : `<div class="card">Todavía no hay temas. Pide a mamá o papá que añadan uno desde el panel de padres.</div>`}
+    </div>`; }).join('')}</div>` : `<div class="card">Todavía no hay temas para ti. ¡Muy pronto llegarán! Mientras tanto, prueba una sesión de estudio 🍅</div>`}
   <p class="muted" style="margin-top:30px;text-align:center"><a href="#/padres">Panel de padres</a></p>`;
 };
 
@@ -444,7 +470,7 @@ function pintarTarjeta() {
       <p class="muted">Las que fallaste volverán pronto. Las que sabías, dentro de unos días.</p>
       <button class="btn" onclick="iniciarTarjetas(TS.lista)">Otra vuelta</button></div>`; return;
   }
-  const c = TS.lista[TS.i]; const s = estadoTarjeta(c.k);
+  const c = TS.lista[TS.i]; const s = estadoTarjeta(c.k); VOZ = c.p.idioma || 'es-ES';
   z.innerHTML = `
     <div class="row" style="justify-content:space-between"><span class="muted">${TS.i + 1} de ${TS.lista.length} · ${esc(c.n.titulo)}</span>
       <div class="cajas" title="Nivel de memoria">${INTERVALOS.slice(1).map((_, j) => `<span class="${j < s.caja ? 'on' : ''}"></span>`).join('')}</div></div>
@@ -486,8 +512,9 @@ function pintarPregunta() {
   if (q.tipo === 'respuesta') ui = `<div class="row" style="margin:14px 0"><input type="text" id="respTxt" placeholder="Escribe tu respuesta" style="flex:1;min-width:200px" onkeydown="if(event.key==='Enter')resp()"><button class="btn" onclick="resp()">Comprobar</button></div>`;
   if (q.tipo === 'ordenar') { Q.ord = barajar(q.items); if (Q.ord.join('|') === q.items.join('|') && q.items.length > 1) Q.ord.reverse(); ui = `<ol class="orden" id="ordenLista"></ol><button class="btn" onclick="resp()">Comprobar orden</button>`; }
   z.innerHTML = `<div class="card">${barra}<div class="muted" style="font-size:14px">Pregunta ${Q.i + 1} de ${Q.preguntas.length}</div>
-    <h3 style="font-size:19px">${esc(q.enunciado)}</h3>${ui}<div id="fb"></div></div>`;
+    <h3 style="font-size:19px">${esc(q.enunciado)}<button class="leer" title="Escuchar" onclick="hablar(${esc(JSON.stringify(q.enunciado + (q.tipo === 'test' ? '. ' + q.opciones.join('. ') : '')))})">🔊</button></h3>${ui}<div id="fb"></div></div>`;
   if (q.tipo === 'ordenar') pintarOrden();
+  if (perfil().peque && q.tipo !== 'respuesta') hablar(q.enunciado);
   const t = $('#respTxt'); if (t) t.focus();
 }
 function pintarOrden() {
@@ -659,7 +686,7 @@ V.perfil = () => {
     <div style="display:grid;grid-template-columns:repeat(14,1fr);gap:4px">${dias.map(d => { const v = p.dias[d] || 0; return `<div title="${d}: ${v} XP" style="aspect-ratio:1;border-radius:5px;background:${v >= MIN_XP_DIA ? (v >= 100 ? 'var(--pri)' : '#a5b4fc') : v ? '#e0e7ff' : 'var(--line)'}"></div>`; }).join('')}</div></div>
   <h2>Insignias</h2>
   <div class="insignias">${INSIGNIAS.map(([id, ic, n, d]) => `<div class="insignia ${p.insignias.includes(id) ? '' : 'no'}"><div class="i">${ic}</div><b>${n}</b><small>${d}</small></div>`).join('')}</div>
-  ${E.perfiles.length > 1 ? `<h2>Cambiar de jugador</h2><div class="row">${E.perfiles.map(q => `<button class="btn ${q.id === E.activo ? '' : 'sec'}" onclick="E.activo='${esc(q.id)}';guardar();ir('#/')">${esc(q.avatar)} ${esc(q.nombre)}</button>`).join('')}</div>` : ''}`;
+  ${E.perfiles.length > 1 ? `<h2>Cambiar de jugador</h2><div class="row">${E.perfiles.map(q => `<button class="btn ${q.id === E.activo ? '' : 'sec'}" onclick="elegirPerfil('${esc(q.id)}')">${esc(q.avatar)} ${esc(q.nombre)}</button>`).join('')}</div>` : ''}`;
 };
 
 /* ---- panel de padres ---- */
@@ -696,8 +723,9 @@ V.padres = () => {
     <input type="file" accept=".json,application/json" multiple onchange="importarPaquetes(this.files)">
     <p class="muted" style="font-size:14px">Para que aparezca en todos los ordenadores, súbelo a la carpeta <code>paquetes/</code> del repositorio y añádelo a <code>indice.json</code>.</p></div>
   <h2>Jugadores</h2>
-  <div class="card">${E.perfiles.map(p => `<div class="row" style="margin:6px 0"><span class="perfil-av">${esc(p.avatar)}</span><b>${esc(p.nombre)}</b><span class="muted">(id: ${esc(p.id)})</span>${p.id === E.activo ? '<span class="tag ok">activo</span>' : `<button class="btn sec" onclick="E.activo='${esc(p.id)}';guardar();render()">Activar</button>`}</div>`).join('')}
-    <h3>Añadir jugador</h3><div class="row"><input type="text" id="nNombre" placeholder="Nombre" style="flex:2"><input type="text" id="nId" placeholder="id (ej. hugo)" style="flex:1"><input type="text" id="nAv" placeholder="🐼" style="width:70px"><button class="btn" onclick="nuevoPerfil()">Añadir</button></div>
+  <div class="card">${E.perfiles.map(p => `<div class="row" style="margin:6px 0"><span class="perfil-av">${esc(p.avatar)}</span><b>${esc(p.nombre)}</b><span class="muted">${esc(p.curso || '')} · id: ${esc(p.id)}</span><label class="row" style="gap:6px;font-size:14px"><input type="checkbox" ${p.peque ? 'checked' : ''} onchange="E.perfiles.find(z=>z.id==='${esc(p.id)}').peque=this.checked;guardar();aplicarModo()">letra grande y voz</label>${p.id === E.activo ? '<span class="tag ok">activo</span>' : `<button class="btn sec" onclick="E.activo='${esc(p.id)}';guardar();render()">Activar</button>`}</div>`).join('')}
+    <h3>Añadir jugador</h3><div class="row"><input type="text" id="nNombre" placeholder="Nombre" style="flex:2"><input type="text" id="nId" placeholder="id (ej. lucia)" style="flex:1"><input type="text" id="nCurso" placeholder="Curso" style="flex:1"><input type="text" id="nAv" placeholder="🐯" style="width:70px"><button class="btn" onclick="nuevoPerfil()">Añadir</button></div>
+    <label class="check"><input type="checkbox" id="nPeque"><span>Letra grande y lectura en voz alta (primeros cursos)</span></label>
     <p class="muted" style="font-size:14px">El id debe coincidir con el campo «alumno» de sus paquetes.</p></div>
   <h2>Copia de seguridad y ajustes</h2>
   <div class="card"><div class="row"><button class="btn sec" onclick="exportar()">⬇ Descargar progreso</button><label class="btn sec">⬆ Restaurar progreso<input type="file" accept=".json" hidden onchange="restaurar(this.files[0])"></label></div>
@@ -717,7 +745,7 @@ function borrarPaquete(id) { if (!confirm('¿Quitar este tema importado? El prog
 function nuevoPerfil() {
   const nombre = $('#nNombre').value.trim(); const id = textoNormal($('#nId').value || nombre).replace(/ /g, '-'); const av = $('#nAv').value.trim() || '🐼';
   if (!nombre || !id) return toast('Pon nombre e id'); if (E.perfiles.some(p => p.id === id)) return toast('Ese id ya existe');
-  E.perfiles.push({ id, nombre, avatar: av }); guardar(); render();
+  E.perfiles.push({ id, nombre, avatar: av, curso: $('#nCurso').value.trim(), peque: $('#nPeque').checked }); guardar(); render();
 }
 function exportar() {
   const b = new Blob([JSON.stringify(E, null, 1)], { type: 'application/json' });
@@ -737,6 +765,10 @@ function render() {
   const h = location.hash.slice(2) || ''; const [ruta, ...args] = h.split('/').map(decodeURIComponent);
   if (h !== rutaAnterior) { if (!h.startsWith('nivel/')) NIVEL_TAB = 'resumen'; else if (rutaAnterior.split('/')[2] !== h.split('/')[2]) NIVEL_TAB = 'resumen'; if (!h.startsWith('padres')) PADRES_OK = false; pararPomo(); rutaAnterior = h; window.scrollTo(0, 0); }
   const f = { '': V.inicio, tema: V.tema, nivel: V.nivel, repaso: V.repaso, jefe: V.jefe, retos: V.retos, mision: V.mision, estudiar: V.estudiar, perfil: V.perfil, padres: V.padres }[ruta];
+  VOZ = (args[0] && PAQ[args[0]] && PAQ[args[0]].idioma) || 'es-ES';
+  let yaElegido = true; try { yaElegido = sessionStorage.getItem('ms-quien') === '1'; } catch (e) { }
+  aplicarModo();
+  if (E.perfiles.length > 1 && !yaElegido && ruta !== 'padres') { $('#app').innerHTML = V.quien(); pintarStats(); return; }
   $('#app').innerHTML = f ? f(...args) : noEncontrado();
   pintarStats();
 }

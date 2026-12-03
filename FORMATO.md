@@ -22,6 +22,7 @@ También se puede importar un paquete suelto desde el Panel de padres.
   "titulo": "Conocemos nuestro cuerpo",
   "emoji": "🫀",                       // opcional, para el mapa
   "examen": "2026-12-15",              // opcional (AAAA-MM-DD): activa el plan de estudio
+  "idioma": "en-GB",                   // opcional: voz para leer en alto (por defecto es-ES)
   "niveles": [ Nivel, ... ],           // de 3 a 7, en el orden del libro
   "retos": [ Reto, ... ],              // preguntas abiertas para pensar (altas capacidades)
   "mision": Mision                     // opcional: misión de investigación

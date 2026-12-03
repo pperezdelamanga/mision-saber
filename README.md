@@ -1,6 +1,6 @@
 # Misión Saber 🧭
 
-PWA de estudio gamificada para Darío (y pronto Hugo). HTML/CSS/JS sin frameworks ni compilación.
+PWA de estudio gamificada para Darío (5.º) y Hugo (2.º). HTML/CSS/JS sin frameworks ni compilación.
 Funciona sin conexión una vez instalada y guarda el progreso en el navegador de cada portátil.
 
 ## Qué hay dentro
@@ -40,6 +40,12 @@ También puedes importarlo sin GitHub desde **Panel de padres → Importar** (so
 - **Plan de estudio:** si pones fecha de examen en el panel de padres, la app reparte los niveles pendientes por días.
 - **Sesión de estudio:** temporizador de 20 o 15 minutos con 5 de descanso y pautas de estudio.
 
+## Jugadores
+
+Al abrir la app sale «¿Quién va a jugar?». Cada niño tiene su progreso, su racha y sus insignias.
+Los paquetes con `"alumno": "hugo"` solo le aparecen a Hugo. El perfil de Hugo usa **letra grande y lectura en voz alta**:
+las preguntas se leen solas y todas tienen botón 🔊 (se puede cambiar en el Panel de padres).
+
 ## Panel de padres
 
 Entrada al pie de la pantalla de inicio. PIN inicial **1234** (cámbialo).
@@ -49,5 +55,4 @@ importas temas, añades jugadores y haces copia de seguridad del progreso.
 ## Próximos pasos posibles
 
 - Sincronizar el progreso entre portátiles con Firebase Realtime Database.
-- Perfil de Hugo con paquetes de 2.º (`"alumno": "hugo"`).
 - Botón «generar tema» con la API gratuita de Gemini desde el HP ProDesk.

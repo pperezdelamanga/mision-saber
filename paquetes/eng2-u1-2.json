@@ -1,0 +1,150 @@
+{
+  "formato": 1,
+  "id": "eng2-u1-2",
+  "alumno": "hugo",
+  "curso": "2.º Primaria",
+  "asignatura": "English",
+  "tema": "1-2",
+  "titulo": "Clothes, hair and my house",
+  "emoji": "🏠",
+  "idioma": "en-GB",
+  "niveles": [
+    {
+      "id": "clothes",
+      "titulo": "Clothes",
+      "resumen": "### Clothes 👕\n- **T-shirt** – camiseta\n- **jumper** – jersey\n- **trousers** – pantalones\n- **skirt** – falda\n- **dress** – vestido\n- **shoes** – zapatos\n- **socks** – calcetines\n- **jacket** – chaqueta\n\n### Complements 🧢\n- **hat** – sombrero · **cap** – gorra · **glasses** – gafas · **scarf** – bufanda",
+      "esquema": {
+        "texto": "Clothes",
+        "hijos": [
+          { "texto": "Top", "hijos": [ { "texto": "T-shirt" }, { "texto": "jumper" }, { "texto": "jacket" } ] },
+          { "texto": "Bottom", "hijos": [ { "texto": "trousers" }, { "texto": "skirt" }, { "texto": "shoes, socks" } ] },
+          { "texto": "Complements", "hijos": [ { "texto": "hat, cap" }, { "texto": "glasses, scarf" } ] }
+        ]
+      },
+      "tarjetas": [
+        { "id": "cl-t1", "frente": "👕 What's this?", "reverso": "It's a T-shirt." },
+        { "id": "cl-t2", "frente": "👖 What are these?", "reverso": "They're trousers." },
+        { "id": "cl-t3", "frente": "👗 What's this?", "reverso": "It's a dress." },
+        { "id": "cl-t4", "frente": "🧦 What are these?", "reverso": "They're socks." },
+        { "id": "cl-t5", "frente": "🧢 What's this?", "reverso": "It's a cap." },
+        { "id": "cl-t6", "frente": "👓 What are these?", "reverso": "They're glasses." },
+        { "id": "cl-t7", "frente": "🧣 What's this?", "reverso": "It's a scarf." }
+      ],
+      "preguntas": [
+        { "id": "cl-q1", "tipo": "test", "enunciado": "👕 What's this?", "opciones": ["a T-shirt", "a skirt", "a hat"], "correcta": 0, "explicacion": "👕 = T-shirt (camiseta)." },
+        { "id": "cl-q2", "tipo": "test", "enunciado": "👗 What's this?", "opciones": ["a jumper", "a dress", "a cap"], "correcta": 1, "explicacion": "👗 = dress (vestido)." },
+        { "id": "cl-q3", "tipo": "test", "enunciado": "👟 What are these?", "opciones": ["socks", "shoes", "glasses"], "correcta": 1, "explicacion": "👟 = shoes (zapatos)." },
+        { "id": "cl-q4", "tipo": "test", "enunciado": "Jersey in English is…", "opciones": ["jacket", "jumper", "scarf"], "correcta": 1, "explicacion": "Jersey = jumper." },
+        { "id": "cl-q5", "tipo": "respuesta", "enunciado": "🧢 Write the word: c _ p", "respuestas": ["cap"], "explicacion": "🧢 = cap." },
+        { "id": "cl-q6", "tipo": "vf", "enunciado": "«Trousers» means «pantalones».", "correcta": true, "explicacion": "Yes! Trousers = pantalones." }
+      ]
+    },
+    {
+      "id": "hair",
+      "titulo": "Hair and «Have you got…?»",
+      "resumen": "### Hair 💇\n- **long** hair – pelo largo · **short** hair – pelo corto\n- **curly** hair – pelo rizado · **straight** hair – pelo liso\n- **blond** · **brown** · **black** · **red** hair\n\n### Have you got…?\n- **Have you got** a red cap? → 🙂 **Yes, I have.** / 🙁 **No, I haven't.**\n- **I've got** long, curly hair.",
+      "esquema": {
+        "texto": "Describe people",
+        "hijos": [
+          { "texto": "Hair", "hijos": [ { "texto": "long / short" }, { "texto": "curly / straight" }, { "texto": "blond, brown, black, red" } ] },
+          { "texto": "Have you got…?", "hijos": [ { "texto": "Yes, I have." }, { "texto": "No, I haven't." } ] }
+        ]
+      },
+      "tarjetas": [
+        { "id": "ha-t1", "frente": "Pelo rizado in English", "reverso": "curly hair" },
+        { "id": "ha-t2", "frente": "Pelo liso in English", "reverso": "straight hair" },
+        { "id": "ha-t3", "frente": "Have you got a hat? 🙂", "reverso": "Yes, I have." },
+        { "id": "ha-t4", "frente": "Have you got a hat? 🙁", "reverso": "No, I haven't." },
+        { "id": "ha-t5", "frente": "Pelo largo in English", "reverso": "long hair" }
+      ],
+      "preguntas": [
+        { "id": "ha-q1", "tipo": "test", "enunciado": "Have you got a dog? 🙂", "opciones": ["Yes, I have.", "No, I haven't.", "Yes, I am."], "correcta": 0, "explicacion": "🙂 Yes, I have." },
+        { "id": "ha-q2", "tipo": "test", "enunciado": "Have you got glasses? 🙁", "opciones": ["Yes, I have.", "No, I haven't.", "No, I'm not."], "correcta": 1, "explicacion": "🙁 No, I haven't." },
+        { "id": "ha-q3", "tipo": "test", "enunciado": "The opposite of «long hair» is…", "opciones": ["short hair", "curly hair", "red hair"], "correcta": 0, "explicacion": "long ↔ short." },
+        { "id": "ha-q4", "tipo": "test", "enunciado": "«Pelo rizado» is…", "opciones": ["straight hair", "curly hair", "blond hair"], "correcta": 1, "explicacion": "Rizado = curly." },
+        { "id": "ha-q5", "tipo": "ordenar", "enunciado": "Order the question.", "items": ["Have", "you", "got", "a", "cap?"], "explicacion": "Have you got a cap?" }
+      ]
+    },
+    {
+      "id": "house",
+      "titulo": "My house",
+      "resumen": "### Parts of the house 🏠\n- **kitchen** – cocina\n- **bathroom** – baño\n- **bedroom** – dormitorio\n- **living room** – salón\n- **dining room** – comedor\n- **garden** – jardín\n\n### Where's…?\n- Where's dad? → **He's in the** kitchen. (chico: **he**)\n- Where's mum? → **She's in the** garden. (chica: **she**)",
+      "esquema": {
+        "texto": "My house",
+        "hijos": [
+          { "texto": "Rooms", "hijos": [ { "texto": "kitchen, bathroom" }, { "texto": "bedroom, living room" }, { "texto": "dining room, garden" } ] },
+          { "texto": "Where's…?", "hijos": [ { "texto": "He's in the…" }, { "texto": "She's in the…" } ] }
+        ]
+      },
+      "tarjetas": [
+        { "id": "ho2-t1", "frente": "🍳 Where do you cook?", "reverso": "In the kitchen." },
+        { "id": "ho2-t2", "frente": "🛏️ Where do you sleep?", "reverso": "In the bedroom." },
+        { "id": "ho2-t3", "frente": "🛁 Where do you have a bath?", "reverso": "In the bathroom." },
+        { "id": "ho2-t4", "frente": "🛋️ Where do you watch TV?", "reverso": "In the living room." },
+        { "id": "ho2-t5", "frente": "Where's dad? (🍳)", "reverso": "He's in the kitchen." },
+        { "id": "ho2-t6", "frente": "Where's mum? (🌳)", "reverso": "She's in the garden." }
+      ],
+      "preguntas": [
+        { "id": "ho2-q1", "tipo": "test", "enunciado": "🛏️ This is the…", "opciones": ["kitchen", "bedroom", "garden"], "correcta": 1, "explicacion": "🛏️ bedroom = dormitorio." },
+        { "id": "ho2-q2", "tipo": "test", "enunciado": "Where's mum? 🛁", "opciones": ["He's in the bathroom.", "She's in the bathroom.", "She's in the kitchen."], "correcta": 1, "explicacion": "Mum is a girl: she. 🛁 = bathroom." },
+        { "id": "ho2-q3", "tipo": "test", "enunciado": "Where's dad? 🍳", "opciones": ["He's in the kitchen.", "She's in the kitchen.", "He's in the garden."], "correcta": 0, "explicacion": "Dad is a boy: he. 🍳 = kitchen." },
+        { "id": "ho2-q4", "tipo": "test", "enunciado": "«Salón» in English is…", "opciones": ["living room", "dining room", "bathroom"], "correcta": 0, "explicacion": "Salón = living room." },
+        { "id": "ho2-q5", "tipo": "respuesta", "enunciado": "🌳 Write the word: g a r _ _ n", "respuestas": ["garden"], "explicacion": "🌳 = garden." }
+      ]
+    },
+    {
+      "id": "prepositions",
+      "titulo": "In, on, under, next to",
+      "resumen": "### Prepositions 📦\n- **in** – dentro de 🐱📦\n- **on** – encima de\n- **under** – debajo de\n- **next to** – al lado de\n\n### Where's the book?\n- **It's on** the sofa.\n- **It's under** the bed.\n- **It's next to** the lamp.\n\nPara cosas usamos **it**: Where's the ball? → **It's** under the table.",
+      "esquema": {
+        "texto": "Where is it?",
+        "hijos": [
+          { "texto": "in: dentro" },
+          { "texto": "on: encima" },
+          { "texto": "under: debajo" },
+          { "texto": "next to: al lado" }
+        ]
+      },
+      "tarjetas": [
+        { "id": "pr-t1", "frente": "«Encima de» in English", "reverso": "on" },
+        { "id": "pr-t2", "frente": "«Debajo de» in English", "reverso": "under" },
+        { "id": "pr-t3", "frente": "«Al lado de» in English", "reverso": "next to" },
+        { "id": "pr-t4", "frente": "«Dentro de» in English", "reverso": "in" },
+        { "id": "pr-t5", "frente": "Where's the book? (encima del sofá)", "reverso": "It's on the sofa." }
+      ],
+      "preguntas": [
+        { "id": "pr-q1", "tipo": "test", "enunciado": "The cat is ___ the box. (dentro) 🐱📦", "opciones": ["in", "on", "under"], "correcta": 0, "explicacion": "Dentro = in." },
+        { "id": "pr-q2", "tipo": "test", "enunciado": "The ball is ___ the table. (debajo)", "opciones": ["on", "under", "next to"], "correcta": 1, "explicacion": "Debajo = under." },
+        { "id": "pr-q3", "tipo": "test", "enunciado": "Where's the book? (encima del sofá)", "opciones": ["It's on the sofa.", "It's under the sofa.", "She's on the sofa."], "correcta": 0, "explicacion": "Encima = on. For things we say «it»." },
+        { "id": "pr-q4", "tipo": "test", "enunciado": "«Next to» means…", "opciones": ["al lado de", "encima de", "dentro de"], "correcta": 0, "explicacion": "Next to = al lado de." },
+        { "id": "pr-q5", "tipo": "ordenar", "enunciado": "Order the sentence.", "items": ["The", "dog", "is", "under", "the", "bed."], "explicacion": "The dog is under the bed." }
+      ]
+    }
+  ],
+  "retos": [
+    { "id": "eng2-r1", "titulo": "Guess who!", "enunciado": "Describe someone from your family in English without saying the name: hair and clothes. Your family has to guess who it is! Write your description here.", "pista": "He's / She's got… long, short, curly, straight… hair. He's / She's got a red jumper…", "solucion": "Example: «She's got long, brown, curly hair. She's got glasses and a blue jumper.»" },
+    { "id": "eng2-r2", "titulo": "Hide and seek", "enunciado": "Hide a toy in your room. Write 3 clues in English so your brother can find it (use in, on, under, next to).", "pista": "It's next to…, it isn't under…", "solucion": "Example: «It isn't on the bed. It's next to the lamp. It's under a jumper.»" },
+    { "id": "eng2-r3", "titulo": "Dream house", "enunciado": "Draw your dream house and label 5 rooms in English. Which room is your favourite? Why?", "pista": "kitchen, bathroom, bedroom, living room, dining room, garden… and you can invent more!", "solucion": "Free answer. Example: «My favourite room is the garden because I play football.»" }
+  ],
+  "mision": {
+    "titulo": "Family survey: Have you got…?",
+    "pregunta": "What have the people in your family got? ¿Qué tienen las personas de tu familia?",
+    "por_que": "Los investigadores hacen encuestas para descubrir cosas. ¡Haz la tuya en inglés!",
+    "pasos": [
+      "Escribe 4 preguntas: Have you got glasses? Have you got curly hair? Have you got a scarf? Have you got a red T-shirt?",
+      "Pregunta a 4 personas de la familia (en inglés).",
+      "Apunta las respuestas: Yes, I have ✓ / No, I haven't ✗.",
+      "Cuenta los resultados: ¿cuántos tienen gafas? ¿Y pelo rizado?",
+      "Dibuja una tabla o un gráfico con los resultados.",
+      "Presenta tus resultados en inglés: «Two people have got glasses.»"
+    ],
+    "fuentes": [
+      { "nombre": "Tu familia (¡las personas a las que entrevistas!)" },
+      { "nombre": "Los vídeos y juegos del aula virtual de English" }
+    ],
+    "bulos": [
+      "Pregunta a cada persona tú mismo: no adivines la respuesta."
+    ],
+    "productos": ["Tabla de resultados con dibujos", "Gráfico de barras", "Presentación en inglés a la familia"]
+  }
+}
