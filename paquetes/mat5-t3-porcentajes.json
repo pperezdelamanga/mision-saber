@@ -1,0 +1,220 @@
+{
+  "formato": 1,
+  "id": "mat5-t3-porcentajes",
+  "alumno": "dario",
+  "curso": "5.º Primaria",
+  "asignatura": "Matemáticas ABN",
+  "tema": 3,
+  "titulo": "Porcentajes",
+  "emoji": "💯",
+  "niveles": [
+    {
+      "id": "que-es",
+      "titulo": "¿Qué es un porcentaje?",
+      "resumen": "El signo **%** (tanto por ciento) nos dice cuántos hay **de cada 100**. El 25 % significa 25 de cada 100.\n\nUn porcentaje es también una **fracción con denominador 100** y un **número decimal**:\n\n- 25 % = 25/100 = 0,25\n- 162 % = 162/100 = 1 62/100 = 1,62\n\n### Porcentajes fáciles\n- 100 % es todo · 50 % es la mitad · 25 % es la cuarta parte · 75 % son tres cuartos · 10 % es la décima parte.\n\n### De cada 100…\nSi de cada 100 libros 32 son cómics, en 200 libros habrá 32 × 2 = 64 cómics, y en 50 libros, la mitad de 32 = 16.",
+      "esquema": {
+        "texto": "Porcentaje (%)",
+        "hijos": [
+          { "texto": "Significa «de cada 100»" },
+          { "texto": "Tres formas de escribirlo", "hijos": [ { "texto": "Fracción: 25/100" }, { "texto": "Decimal: 0,25" }, { "texto": "Porcentaje: 25 %" } ] },
+          { "texto": "Más de 100 %", "hijos": [ { "texto": "162 % = 1,62 = 1 62/100" } ] }
+        ]
+      },
+      "tarjetas": [
+        { "id": "pq-t1", "frente": "¿Qué significa 25 %?", "reverso": "25 de cada 100." },
+        { "id": "pq-t2", "frente": "Escribe 25 % como fracción y como decimal.", "reverso": "25/100 = 0,25" },
+        { "id": "pq-t3", "frente": "162 centésimas: fracción, número mixto, decimal y porcentaje.", "reverso": "162/100 · 1 62/100 · 1,62 · 162 %" },
+        { "id": "pq-t4", "frente": "50 % es…", "reverso": "La mitad (1/2)." },
+        { "id": "pq-t5", "frente": "75 % es…", "reverso": "Tres cuartos (3/4)." },
+        { "id": "pq-t6", "frente": "De cada 100 alumnos, 48 son niños. ¿Cuántos niños hay en 200 alumnos?", "reverso": "48 × 2 = 96 niños." }
+      ],
+      "preguntas": [
+        { "id": "pq-q1", "tipo": "test", "enunciado": "25 % es lo mismo que…", "opciones": ["25/100", "25/10", "1/25"], "correcta": 0, "explicacion": "Un porcentaje es una fracción con denominador 100." },
+        { "id": "pq-q2", "tipo": "respuesta", "enunciado": "Escribe 0,48 como porcentaje (solo el número).", "respuestas": ["48"], "explicacion": "0,48 = 48/100 = 48 %." },
+        { "id": "pq-q3", "tipo": "respuesta", "enunciado": "Escribe 126 centésimas como número decimal.", "respuestas": ["1,26"], "explicacion": "126/100 = 1,26." },
+        { "id": "pq-q4", "tipo": "respuesta", "enunciado": "De cada 100 alumnos, 48 son niños. Si el colegio tiene 300 alumnos, ¿cuántos niños hay?", "respuestas": ["144"], "explicacion": "Hay 3 cientos: 48 × 3 = 144." },
+        { "id": "pq-q5", "tipo": "respuesta", "enunciado": "De cada 100 libros, 32 son novelas. ¿Cuántas novelas habría en 50 libros?", "respuestas": ["16"], "explicacion": "50 es la mitad de 100: la mitad de 32 es 16." },
+        { "id": "pq-q6", "tipo": "vf", "enunciado": "75 % es lo mismo que 3/4.", "correcta": true, "explicacion": "75/100 simplificado es 3/4." },
+        { "id": "pq-q7", "tipo": "test", "enunciado": "34 centésimas como porcentaje es…", "opciones": ["3,4 %", "34 %", "340 %"], "correcta": 1, "explicacion": "34/100 = 34 %." }
+      ]
+    },
+    {
+      "id": "descuentos",
+      "titulo": "Descuentos y rebajas",
+      "resumen": "Para calcular un descuento, usamos los **cientos**.\n\n**Ejemplo:** un abrigo de 400 € con un 20 % de descuento.\n1. ¿Cuántos cientos hay? **4**.\n2. Descuento: 20 € por cada 100 € → 20 × 4 = **80 €**.\n3. Precio nuevo: 400 − 80 = **320 €**.\n\n### Patrones\nSi el 8 % de 800 es 64, el 8 % de 8000 es 640 (×10), el de 1600 es 128 (×2) y el de 400 es 32 (la mitad).",
+      "esquema": {
+        "texto": "Descuento",
+        "hijos": [
+          { "texto": "1. Contar los cientos" },
+          { "texto": "2. % × cientos = descuento" },
+          { "texto": "3. Precio − descuento" },
+          { "texto": "Patrones: ×10, ×2, mitad" }
+        ]
+      },
+      "tarjetas": [
+        { "id": "pd-t1", "frente": "Pasos para aplicar un descuento", "reverso": "1) Cuento los cientos. 2) Multiplico el % por los cientos. 3) Resto el descuento al precio." },
+        { "id": "pd-t2", "frente": "400 € con un 20 % de descuento", "reverso": "4 cientos × 20 = 80 € de descuento → 320 €." },
+        { "id": "pd-t3", "frente": "Si el 8 % de 800 es 64, ¿cuánto es el 8 % de 400?", "reverso": "La mitad: 32." },
+        { "id": "pd-t4", "frente": "Si el 12 % de 800 es 96, ¿cuánto es el 12 % de 8000?", "reverso": "Diez veces más: 960." },
+        { "id": "pd-t5", "frente": "Botas de 16 € con un 50 % → «10 €». ¿Qué falla?", "reverso": "El 50 % es la mitad: deberían costar 8 €." }
+      ],
+      "preguntas": [
+        { "id": "pd-q1", "tipo": "respuesta", "enunciado": "Una etiqueta pone 300 € con un 20 % de descuento. ¿Cuál es el precio final en euros?", "respuestas": ["240"], "explicacion": "3 cientos × 20 = 60 € de descuento; 300 − 60 = 240 €." },
+        { "id": "pd-q2", "tipo": "respuesta", "enunciado": "350 € con un 20 % de descuento. ¿Precio final?", "respuestas": ["280"], "explicacion": "3,5 cientos × 20 = 70 €; 350 − 70 = 280 €." },
+        { "id": "pd-q3", "tipo": "respuesta", "enunciado": "1000 € con un 35 % de descuento. ¿Precio final?", "respuestas": ["650"], "explicacion": "10 cientos × 35 = 350 €; 1000 − 350 = 650 €." },
+        { "id": "pd-q4", "tipo": "respuesta", "enunciado": "El 8 % de 800 es 64. ¿Cuánto es el 8 % de 1600?", "respuestas": ["128"], "explicacion": "1600 es el doble de 800: 64 × 2 = 128." },
+        { "id": "pd-q5", "tipo": "respuesta", "enunciado": "¿Cuánto es el 12 % de 200?", "respuestas": ["24"], "explicacion": "2 cientos × 12 = 24." },
+        { "id": "pd-q6", "tipo": "test", "enunciado": "Una factura dice: coste 200 €, descuento 12 %, a pagar 188 €. ¿Qué no cuadra?", "opciones": ["Han restado 12 € en vez de 24 €: hay que pagar 176 €", "Está bien", "Deberían pagar 212 €"], "correcta": 0, "explicacion": "El 12 % de 200 es 24 €; 200 − 24 = 176 €." },
+        { "id": "pd-q7", "tipo": "respuesta", "enunciado": "¿Cuánto es el 10 % de 250?", "respuestas": ["25"], "explicacion": "2,5 cientos × 10 = 25." }
+      ]
+    },
+    {
+      "id": "base-iva",
+      "titulo": "Precio sin IVA (cálculo de la base)",
+      "resumen": "A veces sabemos cuánto hemos pagado de **IVA** pero no el precio del producto.\n\nCon un IVA del **4 %**: por cada 100 € de precio se pagan 4 € de IVA.\n- 4 € de IVA → 100 € · 8 € de IVA → 200 € · 2 € de IVA → 50 €.\n\n### Método\n**Divide el IVA entre 4** para saber cuántos cientos cuesta.\n\n**Ejemplo:** IVA pagado 182 €.\n- 182 : 4 = 45, resto 2 → 45 cientos = 4500 €.\n- El resto 2 es la mitad de 4 → le corresponde la mitad de 100 = 50 €.\n- Precio sin IVA: **4550 €**.",
+      "esquema": {
+        "texto": "Precio sin IVA (4 %)",
+        "hijos": [
+          { "texto": "4 € de IVA ↔ 100 €" },
+          { "texto": "IVA : 4 = cientos" },
+          { "texto": "El resto: 2 → 50 €, 1 → 25 €" }
+        ]
+      },
+      "tarjetas": [
+        { "id": "pb-t1", "frente": "IVA del 4 %: si pago 4 € de IVA, ¿cuánto costaba sin IVA?", "reverso": "100 €." },
+        { "id": "pb-t2", "frente": "¿Qué operación me dice cuántos cientos cuesta algo con IVA del 4 %?", "reverso": "Dividir el IVA pagado entre 4." },
+        { "id": "pb-t3", "frente": "IVA del 4 %: pago 2 € de IVA. ¿Precio sin IVA?", "reverso": "50 € (la mitad de 100)." },
+        { "id": "pb-t4", "frente": "IVA del 4 %: pago 182 € de IVA. ¿Precio sin IVA?", "reverso": "182 : 4 = 45, resto 2 → 4500 + 50 = 4550 €." },
+        { "id": "pb-t5", "frente": "IVA del 4 %: pago 0,4 € de IVA. ¿Precio sin IVA?", "reverso": "10 €." }
+      ],
+      "preguntas": [
+        { "id": "pb-q1", "tipo": "respuesta", "enunciado": "IVA del 4 %. Has pagado 16 € de IVA. ¿Cuánto costaba sin IVA (en €)?", "respuestas": ["400"], "explicacion": "16 : 4 = 4 cientos = 400 €." },
+        { "id": "pb-q2", "tipo": "respuesta", "enunciado": "IVA del 4 %. Has pagado 48 € de IVA. ¿Precio sin IVA?", "respuestas": ["1200"], "explicacion": "48 : 4 = 12 cientos = 1200 €." },
+        { "id": "pb-q3", "tipo": "respuesta", "enunciado": "IVA del 4 %. Has pagado 0,8 € de IVA. ¿Precio sin IVA?", "respuestas": ["20"], "explicacion": "0,4 € corresponde a 10 €; 0,8 es el doble → 20 €." },
+        { "id": "pb-q4", "tipo": "respuesta", "enunciado": "IVA del 4 %. Has pagado 3,2 € de IVA. ¿Precio sin IVA?", "respuestas": ["80"], "explicacion": "3,2 : 4 = 0,8 cientos = 80 €." },
+        { "id": "pb-q5", "tipo": "respuesta", "enunciado": "Una panadería ha pagado 126 € de IVA (4 %) por la harina. ¿Cuánto le ha costado sin IVA?", "respuestas": ["3150"], "explicacion": "126 : 4 = 31, resto 2 → 3100 € + 50 € = 3150 €." },
+        { "id": "pb-q6", "tipo": "vf", "enunciado": "Con IVA del 4 %, si pago 120 € de IVA, el producto costaba 3000 €.", "correcta": true, "explicacion": "120 : 4 = 30 cientos = 3000 €." }
+      ]
+    },
+    {
+      "id": "iva-subidas",
+      "titulo": "IVA y subidas de precio",
+      "resumen": "Cuando algo **sube** un porcentaje, calculamos ese porcentaje y lo **sumamos** al precio.\n\n**Ejemplo:** los precios suben un 6 %. Lo que costaba 100 € ahora cuesta 106 €; lo que costaba 200 €, ahora 212 €.\n\n### Con calculadora\nPrecio → tecla **×** → porcentaje → tecla **%**. Ejemplo: 65 × 21 % = 13,65 € de IVA. Total: 65 + 13,65 = **78,65 €**.\n\n### IVA en España\nHay distintos tipos: 21 %, 10 % (por ejemplo, la comida preparada) y 4 % (por ejemplo, el pan o los libros).",
+      "esquema": {
+        "texto": "Subidas e IVA",
+        "hijos": [
+          { "texto": "Calcula el %" },
+          { "texto": "Súmalo al precio" },
+          { "texto": "Calculadora: precio × % [%]" },
+          { "texto": "Tipos de IVA: 21 %, 10 %, 4 %" }
+        ]
+      },
+      "tarjetas": [
+        { "id": "pi-t1", "frente": "¿Cómo se calcula el precio con IVA?", "reverso": "Calculo el IVA (el % del precio) y lo sumo al precio." },
+        { "id": "pi-t2", "frente": "Teclas de la calculadora para el 21 % de 65", "reverso": "6 5 × 2 1 % → 13,65" },
+        { "id": "pi-t3", "frente": "Los precios suben un 6 %. Algo de 300 € pasa a costar…", "reverso": "318 € (6 × 3 = 18 €)." },
+        { "id": "pi-t4", "frente": "Precio 100 € con IVA del 21 %", "reverso": "21 € de IVA → 121 € en total." },
+        { "id": "pi-t5", "frente": "Terraza: +8 % sobre 80 €", "reverso": "6,40 € más → 86,40 €." }
+      ],
+      "preguntas": [
+        { "id": "pi-q1", "tipo": "respuesta", "enunciado": "Los precios suben un 6 %. ¿Cuánto cuesta ahora lo que antes costaba 200 €?", "respuestas": ["212"], "explicacion": "6 × 2 = 12 €; 200 + 12 = 212 €." },
+        { "id": "pi-q2", "tipo": "respuesta", "enunciado": "Los precios suben un 6 %. ¿Cuánto cuesta ahora lo que antes costaba 50 €?", "respuestas": ["53"], "explicacion": "La mitad de 6 € es 3 €; 50 + 3 = 53 €." },
+        { "id": "pi-q3", "tipo": "respuesta", "enunciado": "Con calculadora: ¿cuánto es el 21 % de 85 €?", "respuestas": ["17,85"], "explicacion": "85 × 21 % = 17,85 €." },
+        { "id": "pi-q4", "tipo": "respuesta", "enunciado": "Una impresora cuesta 85 € sin IVA y el IVA es 17,85 €. ¿Precio total?", "respuestas": ["102,85"], "explicacion": "85 + 17,85 = 102,85 €." },
+        { "id": "pi-q5", "tipo": "respuesta", "enunciado": "Un restaurante sube un 8 % por comer en la terraza. Factura de 150 €: ¿precio total?", "respuestas": ["162"], "explicacion": "8 × 1,5 = 12 €; 150 + 12 = 162 €." },
+        { "id": "pi-q6", "tipo": "test", "enunciado": "En la calculadora, para hallar el 21 % de 65 pulso…", "opciones": ["6 5 × 2 1 %", "6 5 + 2 1 =", "2 1 % 6 5"], "correcta": 0, "explicacion": "Precio, ×, porcentaje y la tecla %." }
+      ]
+    },
+    {
+      "id": "patrones",
+      "titulo": "Patrones en la multiplicación",
+      "resumen": "Fíjate en cómo se comportan los productos con **decimales y ceros**:\n\n- 5000 × 600 = 3 000 000\n- 5000 × 60 = 300 000\n- 5000 × 6 = 30 000\n- 5000 × 0,6 = 3000\n\nCada vez que un factor se hace 10 veces más pequeño, el producto también.\n\n### Por la unidad seguida de ceros\n- × 10, × 100, × 1000: la coma se mueve a la **derecha**.\n- × 0,1, × 0,01: la coma se mueve a la **izquierda**.\n\n### Propiedad asociativa\nAgrupar los factores de otra forma **no cambia** el resultado: 2 × 3 × 5 = 6 × 5 = 2 × 15 = 10 × 3 = 30. Truco: junta primero los que dan 10 o 100.",
+      "esquema": {
+        "texto": "Multiplicar con ceros y decimales",
+        "hijos": [
+          { "texto": "Factor ÷ 10 → producto ÷ 10" },
+          { "texto": "×10, ×100: coma a la derecha" },
+          { "texto": "×0,1, ×0,01: coma a la izquierda" },
+          { "texto": "Asociativa: agrupa como quieras" }
+        ]
+      },
+      "tarjetas": [
+        { "id": "pp-t1", "frente": "7000 × 0,7", "reverso": "4900" },
+        { "id": "pp-t2", "frente": "0,7 × 0,07", "reverso": "0,049" },
+        { "id": "pp-t3", "frente": "Multiplicar por 0,1 es como…", "reverso": "Dividir entre 10: la coma se mueve un lugar a la izquierda." },
+        { "id": "pp-t4", "frente": "¿Qué dice la propiedad asociativa?", "reverso": "Que la forma de agrupar los factores no cambia el resultado de la multiplicación." },
+        { "id": "pp-t5", "frente": "Truco para 4 × 17 × 25", "reverso": "Junto 4 × 25 = 100 → 100 × 17 = 1700." },
+        { "id": "pp-t6", "frente": "¿Cuántos decimales tiene 3,1 × 0,04?", "reverso": "Tres (1 + 2): 0,124." }
+      ],
+      "preguntas": [
+        { "id": "pp-q1", "tipo": "respuesta", "enunciado": "7000 × 0,8 =", "respuestas": ["5600"], "explicacion": "7000 × 8 = 56 000; entre 10 → 5600." },
+        { "id": "pp-q2", "tipo": "respuesta", "enunciado": "7 × 0,08 =", "respuestas": ["0,56"], "explicacion": "7 × 8 = 56, con dos decimales: 0,56." },
+        { "id": "pp-q3", "tipo": "respuesta", "enunciado": "0,6 × 0,3 =", "respuestas": ["0,18"], "explicacion": "6 × 3 = 18, con dos decimales: 0,18." },
+        { "id": "pp-q4", "tipo": "respuesta", "enunciado": "10 000 × 0,01 =", "respuestas": ["100"], "explicacion": "× 0,01 mueve la coma dos lugares a la izquierda: 100." },
+        { "id": "pp-q5", "tipo": "respuesta", "enunciado": "0,001 × 1000 =", "respuestas": ["1"], "explicacion": "× 1000 mueve la coma tres lugares a la derecha: 1." },
+        { "id": "pp-q6", "tipo": "respuesta", "enunciado": "3,1 × 0,04 =", "respuestas": ["0,124"], "explicacion": "31 × 4 = 124, con tres decimales: 0,124." },
+        { "id": "pp-q7", "tipo": "respuesta", "enunciado": "20 × 30 × 10 =", "respuestas": ["6000"], "explicacion": "20 × 30 = 600; 600 × 10 = 6000." },
+        { "id": "pp-q8", "tipo": "vf", "enunciado": "Si agrupo los factores de otra forma, el resultado de la multiplicación cambia.", "correcta": false, "explicacion": "La propiedad asociativa dice que no cambia." }
+      ]
+    },
+    {
+      "id": "veces",
+      "titulo": "Veces más y veces menos",
+      "resumen": "### Veces más\nSi Hugo tiene **3 veces más** puntos que Irene, multiplicamos: puntos de Irene × 3.\n\n### Veces menos\nSi una baraja cuesta **5 veces menos** que un juego, dividimos: precio del juego : 5.\n\n### Construir la categoría\nCon tres datos (cantidad pequeña, cantidad grande y «veces») salen tres problemas:\n1. Busco la cantidad grande → **multiplico**.\n2. Busco la cantidad pequeña → **divido**.\n3. Busco cuántas veces → **divido** la grande entre la pequeña.\n\nNo confundas «cuántas **veces** más» (dividir) con «cuántos **más**» (restar).",
+      "esquema": {
+        "texto": "Veces más / veces menos",
+        "hijos": [
+          { "texto": "Busco la grande: ×" },
+          { "texto": "Busco la pequeña: :" },
+          { "texto": "¿Cuántas veces?: grande : pequeña" },
+          { "texto": "¿Cuántos más?: grande − pequeña" }
+        ]
+      },
+      "tarjetas": [
+        { "id": "pv-t1", "frente": "«Tres veces más que 4» es…", "reverso": "4 × 3 = 12." },
+        { "id": "pv-t2", "frente": "«Cinco veces menos que 20» es…", "reverso": "20 : 5 = 4." },
+        { "id": "pv-t3", "frente": "Diferencia entre «¿cuántas veces más?» y «¿cuántos más?»", "reverso": "Cuántas veces → divido. Cuántos más → resto." },
+        { "id": "pv-t4", "frente": "Los tres problemas de una categoría de «veces más»", "reverso": "Buscar la grande (×), buscar la pequeña (:) y buscar las veces (grande : pequeña)." }
+      ],
+      "preguntas": [
+        { "id": "pv-q1", "tipo": "respuesta", "enunciado": "Irene ha conseguido 6 puntos y Hugo 4 veces más. ¿Cuántos puntos tiene Hugo?", "respuestas": ["24"], "explicacion": "6 × 4 = 24." },
+        { "id": "pv-q2", "tipo": "respuesta", "enunciado": "Ana ha dado 25 toques y Leo 4 veces más. Sara ha dado 50. ¿Cuántas veces más toques ha dado Leo que Sara?", "respuestas": ["2"], "explicacion": "Leo: 25 × 4 = 100. 100 : 50 = 2 veces más." },
+        { "id": "pv-q3", "tipo": "respuesta", "enunciado": "Luca ha corrido 8400 m, 4 veces más que su padre. ¿Cuántos km ha corrido su padre?", "respuestas": ["2,1"], "explicacion": "8400 : 4 = 2100 m = 2,1 km." },
+        { "id": "pv-q4", "tipo": "respuesta", "enunciado": "Este año el club tiene 48 socios, 3 veces menos que el año pasado. ¿Cuántos socios tenía el año pasado?", "respuestas": ["144"], "explicacion": "48 × 3 = 144." },
+        { "id": "pv-q5", "tipo": "respuesta", "enunciado": "Un juego cuesta 30 € y una baraja 6 €. ¿Cuántas veces menos cuesta la baraja?", "respuestas": ["5"], "explicacion": "30 : 6 = 5 veces menos." },
+        { "id": "pv-q6", "tipo": "respuesta", "enunciado": "En el Monopoly, papá acaba con 3000 €, que son 500 € más que mi hermana. Mamá acaba con 5 veces menos que mi hermana. ¿Con cuánto acaba mamá?", "respuestas": ["500"], "explicacion": "Hermana: 3000 − 500 = 2500 €. Mamá: 2500 : 5 = 500 €." },
+        { "id": "pv-q7", "tipo": "test", "enunciado": "«¿Cuántos espectadores MENOS hubo?» se resuelve…", "opciones": ["restando", "dividiendo", "multiplicando"], "correcta": 0, "explicacion": "«Cuántos menos» es una diferencia: se resta." }
+      ]
+    }
+  ],
+  "retos": [
+    { "id": "pm-r1", "titulo": "Inventa tu pescadería", "enunciado": "Inventa dos problemas de descuentos con productos de una pescadería (por ejemplo, 7 %, 30 %, 15 %). Escribe también la solución.", "pista": "Elige precios que sean cientos o medios cientos para que el cálculo sea limpio.", "solucion": "Respuesta libre. Ejemplo: un kilo de gambas cuesta 20 € con un 15 % de descuento: 0,2 cientos × 15 = 3 € → 17 €." },
+    { "id": "pm-r2", "titulo": "¿Por qué funciona?", "enunciado": "Explica con tus palabras por qué, si el IVA es del 4 %, dividir el IVA entre 4 te dice cuántos cientos cuesta el producto.", "pista": "¿Cuánto IVA se paga por cada 100 €?", "solucion": "Porque por cada 100 € se pagan 4 € de IVA. Si sé cuántas veces cabe 4 en el IVA, sé cuántos grupos de 100 € hay." },
+    { "id": "pm-r3", "titulo": "El cartel tramposo", "enunciado": "Un bote dice «2 litros, ¡y 25 % más de producto!». ¿Cuántos litros debería traer? Inventa otro cartel con un error escondido para que lo descubra alguien de tu familia.", "pista": "El 25 % es la cuarta parte.", "solucion": "La cuarta parte de 2 L es 0,5 L: debería traer 2,5 L. El cartel inventado es libre." },
+    { "id": "pm-r4", "titulo": "Problema con tres soluciones", "enunciado": "Inventa un único enunciado de «veces más / veces menos» cuyas soluciones sean: 80 personas, 4 veces más y 240 personas más.", "pista": "Si 80 es la cantidad pequeña y hay 4 veces más, ¿cuál es la grande?", "solucion": "Ejemplo: el martes fueron 80 personas a ver el partido y el lunes 320, 4 veces más. ¿Cuántas fueron el martes? (80) ¿Cuántas veces más el lunes? (4) ¿Cuántas personas más? (240)" }
+  ],
+  "mision": {
+    "titulo": "Detectives de las rebajas",
+    "pregunta": "¿Son de verdad los descuentos que vemos en los folletos y webs? ¿Y por qué el pan lleva un IVA del 4 % y un videojuego del 21 %?",
+    "por_que": "Los porcentajes están en todas partes: rebajas, IVA, propinas… Saber calcularlos te convierte en un comprador que no se deja engañar.",
+    "pasos": [
+      "Consigue (con un adulto) un folleto de supermercado o una web de rebajas.",
+      "Elige 5 productos con descuento y anota precio antes, porcentaje y precio después.",
+      "Comprueba con el método de los cientos si el precio rebajado es correcto.",
+      "Investiga qué tipos de IVA hay en España y pon un ejemplo de producto de cada uno.",
+      "Piensa: ¿por qué crees que algunos productos pagan menos IVA que otros?",
+      "Presenta tus conclusiones."
+    ],
+    "fuentes": [
+      { "nombre": "Folletos y tickets de compra de casa" },
+      { "nombre": "Web de la Agencia Tributaria (con un adulto)" },
+      { "nombre": "Preguntar a alguien de la familia cómo comprueba un ticket" }
+    ],
+    "bulos": [
+      "El precio «antes» parece inventado o no se puede comprobar.",
+      "El porcentaje anunciado no coincide con la rebaja real.",
+      "Letra pequeña que cambia la oferta («en la segunda unidad»)."
+    ],
+    "productos": ["Tabla de comprobación de rebajas", "Póster de los tipos de IVA", "Reto de cálculo para la familia"]
+  }
+}

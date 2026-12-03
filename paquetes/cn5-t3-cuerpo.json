@@ -1,0 +1,192 @@
+{
+  "formato": 1,
+  "id": "cn5-t3-cuerpo",
+  "alumno": "dario",
+  "curso": "5.º Primaria",
+  "asignatura": "Ciencias de la Naturaleza",
+  "tema": 3,
+  "titulo": "Conocemos nuestro cuerpo",
+  "emoji": "🫀",
+  "niveles": [
+    {
+      "id": "nutricion",
+      "titulo": "La nutrición y los nutrientes",
+      "resumen": "La **nutrición** consiste en obtener los nutrientes que necesitamos, usarlos y expulsar los desechos.\n\nLas células sacan la **materia** y la **energía** de los **nutrientes** de los alimentos y del **oxígeno**. Cuatro aparatos trabajan en equipo: digestivo, respiratorio, circulatorio y excretor.\n\n### Los nutrientes\n- **Proteínas:** fabrican y reparan partes del cuerpo (leche, huevos, pescado, carne).\n- **Hidratos de carbono:** son el combustible (pasta, azúcar, cereales).\n- **Lípidos:** dan energía y la guardan de reserva (mantequilla, aceite).\n- **Vitaminas y sales minerales:** «ayudantes» para que todo funcione (frutas, verduras).\n- **Agua:** todo el proceso ocurre en el agua.\n\nLa energía se mide en **kilocalorías (kcal)**. Cada persona necesita una cantidad distinta según su edad, estatura, peso y actividad física.",
+      "esquema": {
+        "texto": "Función de nutrición",
+        "hijos": [
+          { "texto": "Nutrientes", "hijos": [ { "texto": "Proteínas: construir" }, { "texto": "Hidratos: combustible" }, { "texto": "Lípidos: reserva" }, { "texto": "Vitaminas y sales: ayudantes" }, { "texto": "Agua" } ] },
+          { "texto": "Aparatos", "hijos": [ { "texto": "Digestivo" }, { "texto": "Respiratorio" }, { "texto": "Circulatorio" }, { "texto": "Excretor" } ] }
+        ]
+      },
+      "tarjetas": [
+        { "id": "nut-t1", "frente": "¿En qué consiste la función de nutrición?", "reverso": "En obtener los nutrientes que necesitamos, utilizarlos y expulsar los desechos que producimos." },
+        { "id": "nut-t2", "frente": "¿Para qué sirven las proteínas?", "reverso": "Para fabricar y reparar partes del cuerpo. Están en la leche, los huevos, el pescado y la carne." },
+        { "id": "nut-t3", "frente": "¿Qué nutrientes son el «combustible» del cuerpo?", "reverso": "Los hidratos de carbono (pasta, azúcar, cereales)." },
+        { "id": "nut-t4", "frente": "¿Qué hacen los lípidos?", "reverso": "Dan energía y el cuerpo los guarda como reserva. Ejemplos: mantequilla y aceite." },
+        { "id": "nut-t5", "frente": "¿Por qué se dice que las vitaminas y sales minerales son «ayudantes»?", "reverso": "Porque el cuerpo las necesita para que todo funcione bien y evitar daños." },
+        { "id": "nut-t6", "frente": "¿En qué unidad se mide la energía de los alimentos?", "reverso": "En kilocalorías (kcal)." },
+        { "id": "nut-t7", "frente": "¿De qué depende la energía que necesita una persona?", "reverso": "De su edad, estatura, peso y actividad física." }
+      ],
+      "preguntas": [
+        { "id": "nut-q1", "tipo": "test", "enunciado": "¿Qué nutriente usa el cuerpo sobre todo para reparar lo que se ha estropeado?", "opciones": ["Hidratos de carbono", "Proteínas", "Lípidos"], "correcta": 1, "explicacion": "Las proteínas sirven para fabricar y reparar partes del cuerpo." },
+        { "id": "nut-q2", "tipo": "test", "enunciado": "La pasta y los cereales son ricos en…", "opciones": ["hidratos de carbono", "vitaminas", "proteínas"], "correcta": 0, "explicacion": "Los hidratos de carbono son el combustible: pasta, azúcar, cereales." },
+        { "id": "nut-q3", "tipo": "vf", "enunciado": "Los lípidos pueden guardarse como reserva de energía.", "correcta": true, "explicacion": "Algunas grasas nos sirven de reserva energética." },
+        { "id": "nut-q4", "tipo": "vf", "enunciado": "Todas las personas necesitan las mismas kilocalorías al día.", "correcta": false, "explicacion": "Depende de la edad, la estatura, el peso y la actividad física." },
+        { "id": "nut-q5", "tipo": "respuesta", "enunciado": "¿En qué unidad se mide la energía? (escribe la palabra)", "respuestas": ["kilocalorias", "kilocaloria", "kcal"], "explicacion": "La energía se mide en kilocalorías (kcal)." },
+        { "id": "nut-q6", "tipo": "test", "enunciado": "Carlos es tenista y necesita 3463 kcal; Marta da un paseo diario y necesita 1918 kcal. ¿Cuál es la razón principal?", "opciones": ["Carlos come más rápido", "Carlos hace mucha más actividad física", "Marta es más alta"], "correcta": 1, "explicacion": "Carlos entrena 6 horas al día: cuanta más actividad, más energía." }
+      ]
+    },
+    {
+      "id": "digestivo",
+      "titulo": "El aparato digestivo",
+      "resumen": "El **aparato digestivo** rompe los alimentos en sus componentes más sencillos, los **nutrientes**, para que pasen a la sangre.\n\n### Partes\n- **Tubo digestivo:** boca → faringe → esófago → estómago → intestino delgado → intestino grueso → ano.\n- **Glándulas digestivas:** glándulas salivales, hígado y páncreas.\n\n### La digestión, paso a paso\n1. **Boca:** los dientes trituran y la lengua mezcla con la saliva.\n2. **Estómago:** los jugos gástricos forman una papilla.\n3. **Intestino delgado:** los jugos del hígado y el páncreas terminan la digestión. Los nutrientes pasan a la sangre por las **vellosidades**: es la **absorción**.\n4. **Intestino grueso:** se absorbe el agua, se forman las **heces** y salen por el ano.",
+      "esquema": {
+        "texto": "Aparato digestivo",
+        "hijos": [
+          { "texto": "Tubo digestivo", "hijos": [ { "texto": "Boca, faringe, esófago" }, { "texto": "Estómago" }, { "texto": "Intestino delgado y grueso" }, { "texto": "Ano" } ] },
+          { "texto": "Glándulas", "hijos": [ { "texto": "Salivales" }, { "texto": "Hígado" }, { "texto": "Páncreas" } ] },
+          { "texto": "Etapas", "hijos": [ { "texto": "Digestión" }, { "texto": "Absorción" }, { "texto": "Heces" } ] }
+        ]
+      },
+      "tarjetas": [
+        { "id": "dig-t1", "frente": "¿Qué hace el aparato digestivo?", "reverso": "Rompe los alimentos en nutrientes para que puedan pasar a la sangre." },
+        { "id": "dig-t2", "frente": "Nombra las glándulas digestivas.", "reverso": "Glándulas salivales, hígado y páncreas." },
+        { "id": "dig-t3", "frente": "¿Qué pasa con el alimento en la boca?", "reverso": "Los dientes lo trituran y la lengua lo mezcla con la saliva." },
+        { "id": "dig-t4", "frente": "¿Qué forma el estómago con los alimentos?", "reverso": "Una papilla, gracias a los jugos gástricos." },
+        { "id": "dig-t5", "frente": "¿Qué es la absorción?", "reverso": "El paso de los nutrientes a la sangre a través de las vellosidades del intestino delgado." },
+        { "id": "dig-t6", "frente": "¿Qué ocurre en el intestino grueso?", "reverso": "Se absorbe el agua de los restos y se forman las heces." },
+        { "id": "dig-t7", "frente": "¿Cuánto mide aproximadamente el intestino delgado?", "reverso": "Unos 625 cm. Cabe porque está plegado y enrollado." }
+      ],
+      "preguntas": [
+        { "id": "dig-q1", "tipo": "ordenar", "enunciado": "Ordena el viaje de un bocadillo por el tubo digestivo.", "items": ["Boca", "Faringe", "Esófago", "Estómago", "Intestino delgado", "Intestino grueso", "Ano"], "explicacion": "Boca → faringe → esófago → estómago → intestino delgado → intestino grueso → ano." },
+        { "id": "dig-q2", "tipo": "test", "enunciado": "¿Dónde pasan los nutrientes a la sangre?", "opciones": ["Estómago", "Intestino delgado", "Intestino grueso"], "correcta": 1, "explicacion": "La absorción ocurre en el intestino delgado, a través de las vellosidades." },
+        { "id": "dig-q3", "tipo": "vf", "enunciado": "El hígado y el páncreas forman parte del tubo digestivo.", "correcta": false, "explicacion": "Son glándulas digestivas: están fuera del tubo, pero vierten en él sus jugos." },
+        { "id": "dig-q4", "tipo": "respuesta", "enunciado": "¿Cómo se llaman los pliegues del intestino delgado por los que se absorben los nutrientes?", "respuestas": ["vellosidades", "vellosidad"], "explicacion": "Son las vellosidades." },
+        { "id": "dig-q5", "tipo": "test", "enunciado": "¿Qué sustancia producen las glándulas salivales?", "opciones": ["Jugos gástricos", "Saliva", "Bilis"], "correcta": 1, "explicacion": "Las glándulas salivales producen la saliva." },
+        { "id": "dig-q6", "tipo": "vf", "enunciado": "Un chicle que te tragas se queda siete años en el estómago.", "correcta": false, "explicacion": "Es un bulo: el chicle no se digiere, pero sigue el tubo digestivo y sale con las heces." }
+      ]
+    },
+    {
+      "id": "respiratorio",
+      "titulo": "El aparato respiratorio",
+      "resumen": "El **aparato respiratorio** toma el **oxígeno** del aire y expulsa el **dióxido de carbono**, un desecho de las células.\n\n### Partes\n- **Vías respiratorias:** fosas nasales, faringe, laringe, tráquea y bronquios. Son tubos rígidos.\n- **Pulmones:** en el tórax, separados del abdomen por el **diafragma**. Dentro están los **alvéolos**, saquitos rodeados de vasos sanguíneos.\n\n### Las tres fases\n1. **Inspiración:** el diafragma se contrae y baja; los pulmones se hinchan.\n2. **Intercambio de gases:** en los alvéolos, el oxígeno pasa a la sangre y el dióxido de carbono pasa al alvéolo.\n3. **Espiración:** el diafragma se relaja y sube; sale el aire con dióxido de carbono.",
+      "esquema": {
+        "texto": "Aparato respiratorio",
+        "hijos": [
+          { "texto": "Vías respiratorias", "hijos": [ { "texto": "Fosas nasales, faringe" }, { "texto": "Laringe, tráquea" }, { "texto": "Bronquios" } ] },
+          { "texto": "Pulmones", "hijos": [ { "texto": "Alvéolos" }, { "texto": "Diafragma debajo" } ] },
+          { "texto": "Fases", "hijos": [ { "texto": "Inspiración" }, { "texto": "Intercambio de gases" }, { "texto": "Espiración" } ] }
+        ]
+      },
+      "tarjetas": [
+        { "id": "res-t1", "frente": "¿Qué hace el aparato respiratorio?", "reverso": "Toma el oxígeno del aire y expulsa el dióxido de carbono." },
+        { "id": "res-t2", "frente": "Nombra las vías respiratorias en orden.", "reverso": "Fosas nasales, faringe, laringe, tráquea y bronquios." },
+        { "id": "res-t3", "frente": "¿Qué son los alvéolos?", "reverso": "Saquitos de los pulmones rodeados de finísimos vasos sanguíneos, donde se intercambian los gases." },
+        { "id": "res-t4", "frente": "¿Qué músculo separa los pulmones del abdomen?", "reverso": "El diafragma." },
+        { "id": "res-t5", "frente": "¿Qué hace el diafragma en la inspiración?", "reverso": "Se contrae y desciende; los pulmones se hinchan." },
+        { "id": "res-t6", "frente": "¿Qué ocurre en el intercambio de gases?", "reverso": "El oxígeno pasa del alvéolo a la sangre y el dióxido de carbono pasa de la sangre al alvéolo." },
+        { "id": "res-t7", "frente": "¿Por qué la tráquea es rígida?", "reverso": "Para que no se cierre y el aire circule con facilidad." }
+      ],
+      "preguntas": [
+        { "id": "res-q1", "tipo": "ordenar", "enunciado": "Ordena las fases de la respiración.", "items": ["Inspiración", "Intercambio de gases", "Espiración"], "explicacion": "Primero entra el aire, luego se intercambian los gases y al final sale." },
+        { "id": "res-q2", "tipo": "test", "enunciado": "¿Dónde ocurre el intercambio de gases?", "opciones": ["En la tráquea", "En los alvéolos", "En el diafragma"], "correcta": 1, "explicacion": "En los alvéolos, que están rodeados de vasos sanguíneos." },
+        { "id": "res-q3", "tipo": "vf", "enunciado": "En la espiración, el diafragma se contrae y baja.", "correcta": false, "explicacion": "En la espiración se relaja y sube. Se contrae y baja en la inspiración." },
+        { "id": "res-q4", "tipo": "respuesta", "enunciado": "¿Qué gas expulsamos al espirar?", "respuestas": ["dioxido de carbono", "co2"], "explicacion": "Expulsamos dióxido de carbono, un desecho de las células." },
+        { "id": "res-q5", "tipo": "test", "enunciado": "¿Por qué es bueno airear el aula?", "opciones": ["Para que haga más frío", "Para renovar el aire, que tiene menos oxígeno y más dióxido de carbono", "Para que entre polvo"], "correcta": 1, "explicacion": "Al respirar gastamos oxígeno y soltamos dióxido de carbono; airear renueva el aire." },
+        { "id": "res-q6", "tipo": "test", "enunciado": "¿Qué pasaría si la tráquea fuera blanda como un globo desinflado?", "opciones": ["Se cerraría y el aire no pasaría bien", "Respiraríamos mejor", "No pasaría nada"], "correcta": 0, "explicacion": "Por eso las vías respiratorias son rígidas." }
+      ]
+    },
+    {
+      "id": "circulatorio",
+      "titulo": "El aparato circulatorio",
+      "resumen": "El **aparato circulatorio** reparte los **nutrientes** y el **oxígeno** a todas las células y recoge sus **desechos**.\n\n### Vasos sanguíneos\n- **Arterias:** llevan la sangre del corazón a los órganos.\n- **Venas:** llevan la sangre de los órganos al corazón.\n- **Capilares:** finísimos, unen arterias y venas y llegan a todas las células.\n\n### El corazón\nEs un músculo hueco con dos **aurículas** (arriba) y dos **ventrículos** (abajo), unidos por **válvulas**. Al **contraerse**, la sangre sale por las arterias; al **dilatarse**, entra por las venas. Eso es el **latido**.\n\n### La sangre\n- **Plasma:** agua y sales.\n- **Glóbulos rojos:** llevan oxígeno y dióxido de carbono.\n- **Glóbulos blancos:** defienden el cuerpo.\n- **Plaquetas:** taponan las heridas.",
+      "esquema": {
+        "texto": "Aparato circulatorio",
+        "hijos": [
+          { "texto": "Vasos", "hijos": [ { "texto": "Arterias: salen del corazón" }, { "texto": "Venas: vuelven al corazón" }, { "texto": "Capilares: a cada célula" } ] },
+          { "texto": "Corazón", "hijos": [ { "texto": "2 aurículas, 2 ventrículos" }, { "texto": "Válvulas" }, { "texto": "Latido" } ] },
+          { "texto": "Sangre", "hijos": [ { "texto": "Plasma" }, { "texto": "Glóbulos rojos y blancos" }, { "texto": "Plaquetas" } ] }
+        ]
+      },
+      "tarjetas": [
+        { "id": "cir-t1", "frente": "¿Qué hace el aparato circulatorio?", "reverso": "Reparte nutrientes y oxígeno a las células y recoge sus desechos." },
+        { "id": "cir-t2", "frente": "Arterias", "reverso": "Llevan la sangre desde el corazón hasta los órganos." },
+        { "id": "cir-t3", "frente": "Venas", "reverso": "Llevan la sangre desde los órganos hasta el corazón." },
+        { "id": "cir-t4", "frente": "Capilares", "reverso": "Vasos finísimos que unen arterias y venas y llegan a todas las células." },
+        { "id": "cir-t5", "frente": "¿Cómo son las partes del corazón?", "reverso": "Dos aurículas arriba y dos ventrículos abajo; cada aurícula se comunica con su ventrículo por una válvula." },
+        { "id": "cir-t6", "frente": "¿Qué es el latido cardiaco?", "reverso": "El movimiento continuo de contracción y dilatación del corazón que impulsa la sangre." },
+        { "id": "cir-t7", "frente": "¿Qué hacen los glóbulos rojos?", "reverso": "Transportan el oxígeno y el dióxido de carbono." },
+        { "id": "cir-t8", "frente": "¿Qué hacen las plaquetas?", "reverso": "Taponan las heridas para que no perdamos mucha sangre." }
+      ],
+      "preguntas": [
+        { "id": "cir-q1", "tipo": "test", "enunciado": "¿Qué vasos llevan la sangre desde el corazón a los órganos?", "opciones": ["Venas", "Arterias", "Capilares"], "correcta": 1, "explicacion": "Las arterias salen del corazón." },
+        { "id": "cir-q2", "tipo": "test", "enunciado": "¿Qué células de la sangre nos defienden?", "opciones": ["Glóbulos blancos", "Glóbulos rojos", "Plaquetas"], "correcta": 0, "explicacion": "Los glóbulos blancos tienen funciones defensivas." },
+        { "id": "cir-q3", "tipo": "vf", "enunciado": "Cuando el corazón se dilata, la sangre entra por las venas.", "correcta": true, "explicacion": "Al dilatarse, las cavidades se ensanchan y la sangre entra desde los órganos por las venas." },
+        { "id": "cir-q4", "tipo": "respuesta", "enunciado": "¿Cómo se llaman las cavidades de la parte inferior del corazón?", "respuestas": ["ventriculos", "ventriculo"], "explicacion": "Arriba están las aurículas y abajo los ventrículos." },
+        { "id": "cir-q5", "tipo": "vf", "enunciado": "Un colgante de piedras preciosas puede mejorar la circulación de la sangre.", "correcta": false, "explicacion": "Bulo: la sangre la mueve el corazón al contraerse y dilatarse; un colgante no cambia eso." },
+        { "id": "cir-q6", "tipo": "test", "enunciado": "¿Qué parte de la sangre es una mezcla líquida de agua y sales minerales?", "opciones": ["El plasma", "Las plaquetas", "Los capilares"], "correcta": 0, "explicacion": "El plasma sanguíneo." }
+      ]
+    },
+    {
+      "id": "excretor",
+      "titulo": "La excreción",
+      "resumen": "La **excreción** es la función que elimina los productos de desecho de las células.\n\n- **Aparato digestivo:** expulsa los restos de la digestión.\n- **Aparato respiratorio:** expulsa el dióxido de carbono al espirar.\n- **Aparato excretor:** los **riñones** filtran la sangre con miles de **nefronas** y forman la **orina**. Las vías urinarias la llevan fuera: **uréteres → vejiga urinaria → uretra**.\n- **Glándulas sudoríparas:** están en la piel y producen el **sudor**.",
+      "esquema": {
+        "texto": "Excreción",
+        "hijos": [
+          { "texto": "Aparato excretor", "hijos": [ { "texto": "Riñones (nefronas)" }, { "texto": "Uréteres" }, { "texto": "Vejiga urinaria" }, { "texto": "Uretra" } ] },
+          { "texto": "Otros", "hijos": [ { "texto": "Respiratorio: CO₂" }, { "texto": "Digestivo: restos" }, { "texto": "Glándulas sudoríparas: sudor" } ] }
+        ]
+      },
+      "tarjetas": [
+        { "id": "exc-t1", "frente": "¿Qué es la excreción?", "reverso": "La función que elimina los productos de desecho que generan las células." },
+        { "id": "exc-t2", "frente": "¿Qué son las nefronas?", "reverso": "Tubos finísimos de los riñones que filtran la sangre y forman la orina." },
+        { "id": "exc-t3", "frente": "¿Cuál es el camino de la orina?", "reverso": "Riñón → uréter → vejiga urinaria → uretra → exterior." },
+        { "id": "exc-t4", "frente": "¿Dónde están los riñones?", "reverso": "En el abdomen, a la altura de la zona lumbar." },
+        { "id": "exc-t5", "frente": "¿Qué producen las glándulas sudoríparas?", "reverso": "El sudor, un líquido con sales y sustancias de desecho." },
+        { "id": "exc-t6", "frente": "Si el cuerpo fuera una ciudad, ¿qué sería el aparato excretor?", "reverso": "La depuradora: limpia la sangre igual que la depuradora limpia el agua." }
+      ],
+      "preguntas": [
+        { "id": "exc-q1", "tipo": "ordenar", "enunciado": "Ordena el camino de la orina.", "items": ["Riñón", "Uréter", "Vejiga urinaria", "Uretra"], "explicacion": "Riñón → uréter → vejiga urinaria → uretra." },
+        { "id": "exc-q2", "tipo": "test", "enunciado": "¿Qué órgano filtra la sangre?", "opciones": ["El hígado", "El riñón", "La vejiga"], "correcta": 1, "explicacion": "Los riñones filtran la sangre con sus nefronas." },
+        { "id": "exc-q3", "tipo": "vf", "enunciado": "El aparato respiratorio también participa en la excreción.", "correcta": true, "explicacion": "Elimina el dióxido de carbono al espirar." },
+        { "id": "exc-q4", "tipo": "respuesta", "enunciado": "¿Cuántos uréteres tenemos?", "respuestas": ["2", "dos"], "explicacion": "Dos, uno por cada riñón." },
+        { "id": "exc-q5", "tipo": "vf", "enunciado": "Un zumo detox elimina todas las toxinas del cuerpo.", "correcta": false, "explicacion": "Bulo: los desechos los eliminan continuamente los riñones, los pulmones, la piel y el aparato digestivo." },
+        { "id": "exc-q6", "tipo": "test", "enunciado": "¿Dónde se acumula la orina antes de salir?", "opciones": ["En la uretra", "En la vejiga urinaria", "En el uréter"], "correcta": 1, "explicacion": "La vejiga urinaria la almacena." }
+      ]
+    }
+  ],
+  "retos": [
+    { "id": "cn-r1", "titulo": "Detective del oxígeno", "enunciado": "Cuenta el viaje de una molécula de oxígeno desde que entra por tu nariz hasta una célula del músculo de tu pierna. Nombra al menos seis lugares. Después cuenta el camino de vuelta del dióxido de carbono.", "pista": "Empieza por las vías respiratorias, piensa dónde pasa a la sangre y qué la mueve.", "solucion": "Fosas nasales → faringe → laringe → tráquea → bronquios → alvéolos → capilares → sangre (glóbulos rojos) → corazón → arterias → capilares de la pierna → célula. El dióxido de carbono vuelve por capilares y venas al corazón, va a los pulmones, pasa al alvéolo y sale al espirar." },
+    { "id": "cn-r2", "titulo": "¿Verdad o bulo?", "enunciado": "Una pulsera «aumenta la energía del cuerpo para que tengas más fuerza». Explica con lo que has aprendido por qué no te lo crees.", "pista": "¿De dónde sacan la energía las células?", "solucion": "La energía la obtienen las células de los nutrientes de los alimentos y del oxígeno. Una pulsera no aporta ni lo uno ni lo otro." },
+    { "id": "cn-r3", "titulo": "Ingeniería del intestino", "enunciado": "El intestino delgado mide unos 625 cm. ¿Cómo puede caber en tu cuerpo? ¿Por qué crees que es tan largo y tiene vellosidades?", "pista": "Piensa en una manguera enrollada y en la superficie de una toalla.", "solucion": "Está plegado y enrollado en el abdomen. Ser tan largo y tener vellosidades le da muchísima superficie para absorber más nutrientes." },
+    { "id": "cn-r4", "titulo": "La ciudad del cuerpo", "enunciado": "Si el cuerpo fuera una ciudad, ¿qué sería cada aparato (digestivo, respiratorio, circulatorio, excretor)? Justifica cada uno.", "pista": "Piensa en cocinas, ventiladores, carreteras, depuradoras…", "solucion": "Respuesta libre. Ejemplo: digestivo = cocina que prepara la comida; respiratorio = sistema de ventilación; circulatorio = calles y repartidores; excretor = depuradora y recogida de basura." }
+  ],
+  "mision": {
+    "titulo": "Cazadores de bulos de salud",
+    "pregunta": "¿Por qué se extienden tanto los bulos sobre salud por internet, y cómo podemos comprobar si algo es verdad?",
+    "por_que": "La pandilla de Óscar encontró trucos falsos en internet. Saber cómo funciona el cuerpo te da superpoderes para detectarlos.",
+    "pasos": [
+      "Busca (con un adulto) un «truco de salud» que hayas oído o visto: una pulsera, un zumo, un remedio…",
+      "Escribe qué promete y qué parte del cuerpo dice que mejora.",
+      "Compáralo con lo que sabes del tema: ¿tiene sentido según cómo funciona ese aparato?",
+      "Busca al menos dos fuentes fiables que hablen de ello y anota qué dicen.",
+      "Decide: ¿verdad, bulo o «no está demostrado»? Explica por qué.",
+      "Prepara tu producto final para contárselo a tu familia."
+    ],
+    "fuentes": [
+      { "nombre": "KidsHealth en español (para niños)", "url": "https://kidshealth.org/es/kids/" },
+      { "nombre": "Tu libro de texto y la biblioteca del colegio" },
+      { "nombre": "Preguntar a tu médico, a tu enfermera o a tu profesor" }
+    ],
+    "bulos": [
+      "Te quieren vender algo.",
+      "Promete resultados milagrosos o «elimina TODO».",
+      "No dice quién lo ha escrito ni en qué se basa.",
+      "Usa muchas mayúsculas y exclamaciones.",
+      "Solo lo encuentras en una web o en un vídeo."
+    ],
+    "productos": ["Póster «Cazabulos»", "Vídeo de 1 minuto", "Exposición a la familia en la cena"]
+  }
+}

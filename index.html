@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misión Saber</title>
+<meta name="theme-color" content="#4f46e5">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{
+  --bg:#f5f3ff; --card:#ffffff; --ink:#1e1b4b; --muted:#6b6b8a; --line:#e4e1f5;
+  --pri:#4f46e5; --pri-soft:#e0e7ff; --ok:#16a34a; --ok-soft:#dcfce7; --bad:#dc2626; --bad-soft:#fee2e2;
+  --gold:#f59e0b; --gold-soft:#fef3c7; --fire:#ea580c;
+  --r:16px; --shadow:0 2px 0 rgba(30,27,75,.08), 0 8px 24px rgba(30,27,75,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
+button{font:inherit;cursor:pointer}
+a{color:var(--pri)}
+header.top{position:sticky;top:0;z-index:10;background:var(--pri);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 20px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+header.top .logo{font-weight:800;font-size:20px;letter-spacing:.3px;cursor:pointer;white-space:nowrap}
+header.top .stats{display:flex;gap:14px;align-items:center;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.pill{background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+.pill.pb{border:0;color:#fff}
+.pill.pb:hover{background:rgba(255,255,255,.28)}
+main{max-width:980px;margin:0 auto;padding:20px 20px 80px}
+h1{font-size:28px;margin:8px 0 4px}
+h2{font-size:21px;margin:24px 0 10px}
+h3{font-size:17px;margin:18px 0 6px}
+.muted{color:var(--muted)}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 20px;margin:12px 0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.btn{border:0;border-radius:12px;padding:10px 18px;font-weight:700;background:var(--pri);color:#fff;box-shadow:0 3px 0 #3730a3}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #3730a3}
+.btn.sec{background:var(--pri-soft);color:var(--pri);box-shadow:0 3px 0 #c7d2fe}
+.btn.ok{background:var(--ok);box-shadow:0 3px 0 #166534}
+.btn.bad{background:var(--bad);box-shadow:0 3px 0 #991b1b}
+.btn.gold{background:var(--gold);box-shadow:0 3px 0 #b45309}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.back{background:none;border:0;color:var(--pri);font-weight:700;padding:0;margin-bottom:6px}
+.bar{height:12px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#818cf8,var(--pri));border-radius:999px;transition:width .4s}
+.tema{cursor:pointer;transition:transform .12s}
+.tema:hover{transform:translateY(-3px)}
+.tema .em{font-size:38px;line-height:1}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--pri-soft);color:var(--pri)}
+.tag.gold{background:var(--gold-soft);color:#92400e}
+.tag.ok{background:var(--ok-soft);color:#166534}
+.tag.bad{background:var(--bad-soft);color:#991b1b}
+/* mapa */
+.mapa{display:flex;flex-direction:column;gap:0;align-items:center;padding:10px 0}
+.isla{width:min(440px,100%);display:flex;gap:14px;align-items:center;background:var(--card);border-radius:20px;padding:14px 18px;box-shadow:var(--shadow);border:3px solid transparent;cursor:pointer;text-align:left}
+.isla:nth-child(4n+1){margin-right:120px}.isla:nth-child(4n+3){margin-left:120px}
+.isla .num{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:19px;background:var(--pri-soft);color:var(--pri)}
+.isla.hecha{border-color:var(--ok)}
+.isla.hecha .num{background:var(--ok);color:#fff}
+.isla.bloq{opacity:.5;cursor:not-allowed}
+.isla.bloq .num{background:var(--line);color:var(--muted)}
+.isla.jefe{border-color:var(--fire)}
+.isla.jefe .num{background:var(--fire);color:#fff}
+.camino{width:4px;height:22px;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 12px)}
+.estrellas{color:var(--gold);letter-spacing:2px;font-size:15px}
+.extras{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:18px}
+/* pestañas */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tabs button{border:0;background:var(--card);border-radius:12px;padding:8px 16px;font-weight:700;color:var(--muted);box-shadow:var(--shadow)}
+.tabs button.on{background:var(--pri);color:#fff}
+.md p{margin:8px 0}.md ul,.md ol{margin:6px 0;padding-left:24px}.md li{margin:3px 0}.md h3{color:var(--pri)}
+/* esquema */
+.esq{overflow-x:auto;padding:8px 2px}
+.esq .raiz{margin:0 auto 18px;max-width:360px;text-align:center;background:var(--pri);color:#fff;font-weight:800;border-radius:14px;padding:12px 16px;font-size:18px}
+.esq .ramas{display:flex;gap:14px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.esq .rama{flex:1 1 180px;max-width:280px;position:relative;padding-top:14px}
+.esq .rama:before{content:"";position:absolute;top:-4px;left:50%;width:3px;height:16px;background:var(--line)}
+.esq .rama>.nodo{background:var(--pri-soft);color:var(--ink);font-weight:700;border-radius:12px;padding:10px 12px;text-align:center;border:2px solid #c7d2fe}
+.esq .hojas{list-style:none;margin:8px 0 0;padding:0 0 0 14px;border-left:3px solid var(--line)}
+.esq .hojas li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:6px 0;font-size:14.5px;position:relative}
+.esq .hojas li:before{content:"";position:absolute;left:-17px;top:50%;width:14px;height:3px;background:var(--line)}
+.esq .hojas .hojas{margin-top:4px}
+/* tarjeta */
+.flip{perspective:1200px;max-width:560px;margin:18px auto}
+.flip .inner{position:relative;min-height:240px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flip.girada .inner{transform:rotateY(180deg)}
+.flip .cara{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;font-size:21px;font-weight:700;box-shadow:var(--shadow)}
+.flip .frente{background:var(--card);border:3px solid var(--pri-soft)}
+.flip .reverso{background:var(--pri);color:#fff;transform:rotateY(180deg);font-weight:600}
+.cajas{display:flex;gap:6px;justify-content:center;margin:6px 0}
+.cajas span{width:26px;height:8px;border-radius:4px;background:var(--line)}
+.cajas span.on{background:var(--ok)}
+/* preguntas */
+.opciones{display:grid;gap:10px;margin:14px 0}
+.opcion{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:12px 16px;text-align:left;font-weight:600}
+.opcion:hover:not(:disabled){border-color:var(--pri)}
+.opcion:disabled{color:var(--ink);cursor:default}
+.opcion.bien{border-color:var(--ok);background:var(--ok-soft)}
+.opcion.mal{border-color:var(--bad);background:var(--bad-soft)}
+.feedback{border-radius:14px;padding:12px 16px;margin:12px 0;font-weight:600}
+.feedback.bien{background:var(--ok-soft);color:#14532d}
+.feedback.mal{background:var(--bad-soft);color:#7f1d1d}
+input[type=text],input[type=password],input[type=date],textarea,select{font:inherit;border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pri)}
+textarea{min-height:110px;resize:vertical}
+.orden li{display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0;font-weight:600}
+.orden li span{flex:1}
+.orden li button{border:0;background:var(--pri-soft);color:var(--pri);border-radius:8px;width:34px;height:30px;font-weight:800}
+.orden{list-style:none;padding:0;margin:12px 0}
+.progreso-q{display:flex;gap:4px;margin:6px 0 2px}
+.progreso-q i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.progreso-q i.b{background:var(--ok)}.progreso-q i.m{background:var(--bad)}.progreso-q i.a{background:var(--pri)}
+.big{font-size:44px;font-weight:800;margin:4px 0}
+.insignias{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.insignia{text-align:center;background:var(--card);border-radius:16px;padding:14px 10px;box-shadow:var(--shadow)}
+.insignia .i{font-size:34px}
+.insignia.no{opacity:.35;filter:grayscale(1)}
+.insignia b{display:block;font-size:14px;margin-top:4px}
+.insignia small{color:var(--muted);font-size:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:14px;padding:12px 20px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:50;animation:sube .3s}
+@keyframes sube{from{opacity:0;transform:translate(-50%,20px)}}
+.confeti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.confeti span{position:absolute;top:-40px;font-size:26px;animation:cae 1.8s ease-in forwards}
+@keyframes cae{to{transform:translateY(110vh) rotate(540deg)}}
+.timer{font-size:64px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin:10px 0}
+table.prog{width:100%;border-collapse:collapse;font-size:14.5px}
+table.prog th,table.prog td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.check{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.check input{width:20px;height:20px;margin-top:3px;flex:none}
+.aviso{background:var(--gold-soft);border-radius:14px;padding:12px 16px;margin:12px 0}
+.perfil-av{font-size:22px}
+@media (max-width:640px){.isla:nth-child(n){margin:0}header.top{padding:8px 12px}main{padding:14px 12px 80px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo" onclick="ir('#/')">🧭 Misión Saber</div>
+  <div class="stats" id="stats"></div>
+</header>
+<main id="app"></main>
+<script>
+'use strict';
+/* =========================================================
+   Misión Saber · PWA de estudio gamificada
+   Datos en localStorage · Paquetes de tema en paquetes/*.json
+   ========================================================= */
+const CLAVE = 'mision-saber:v1';
+const RANGOS = [
+  [0, 'Aprendiz', '🌱'], [200, 'Explorador', '🧭'], [600, 'Investigador', '🔎'],
+  [1200, 'Científico', '🧪'], [2500, 'Sabio', '🦉'], [5000, 'Leyenda', '🏆']
+];
+const INSIGNIAS = [
+  ['primer-nivel', '🚩', 'Primer nivel', 'Supera tu primer nivel'],
+  ['perfecto', '⭐', 'Perfecto', 'Consigue 3 estrellas en un nivel'],
+  ['jefe', '🐉', 'Vence-jefes', 'Derrota a un jefe final'],
+  ['racha-3', '🔥', 'Racha de 3', 'Estudia 3 días seguidos'],
+  ['racha-7', '☄️', 'Racha de 7', 'Estudia 7 días seguidos'],
+  ['tarjetas-50', '🃏', 'Coleccionista', 'Repasa 50 tarjetas'],
+  ['pensador', '💡', 'Pensador', 'Completa 3 retos'],
+  ['investigador', '🔬', 'Investigador', 'Cumple una misión de investigación'],
+  ['pomodoro-5', '🍅', 'Concentración', 'Completa 5 sesiones de estudio']
+];
+const XP = { leer: 10, tarjetaBien: 5, tarjetaMal: 2, pregunta: 10, nivel: 50, estrella: 20, jefe: 150, reto: [30, 15, 5], mision: 120, pomodoro: 25 };
+const MIN_XP_DIA = 20;            // XP mínima para que un día cuente en la racha
+const INTERVALOS = [0, 1, 2, 4, 8, 16]; // días por caja (Leitner)
+
+/* ---------- utilidades ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const hoy = () => fechaISO(new Date());
+function fechaISO(d) { const z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; }
+function sumarDias(iso, n) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return fechaISO(d); }
+function difDias(a, b) { return Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5); }
+function barajar(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function ir(h) { location.hash = h; }
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
+function confeti() {
+  const c = document.createElement('div'); c.className = 'confeti';
+  const em = ['🎉', '⭐', '✨', '🎊', '💜', '🟡'];
+  for (let i = 0; i < 28; i++) { const s = document.createElement('span'); s.textContent = em[i % em.length]; s.style.left = Math.random() * 100 + '%'; s.style.animationDelay = Math.random() * .6 + 's'; c.appendChild(s); }
+  document.body.appendChild(c); setTimeout(() => c.remove(), 2600);
+}
+function hablar(t) {
+  if (!('speechSynthesis' in window)) return toast('Este navegador no puede leer en voz alta');
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'es-ES'; speechSynthesis.speak(u);
+}
+/* Markdown mínimo: ### títulos, **negrita**, *cursiva*, listas - y 1. */
+function md(txt) {
+  const lineas = esc(txt).split('\n'); let html = '', lista = null;
+  const inl = s => s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
+  const cerrar = () => { if (lista) { html += `</${lista}>`; lista = null; } };
+  for (const l of lineas) {
+    let m;
+    if ((m = l.match(/^###\s+(.*)/))) { cerrar(); html += `<h3>${inl(m[1])}</h3>`; }
+    else if ((m = l.match(/^\s*[-•]\s+(.*)/))) { if (lista !== 'ul') { cerrar(); html += '<ul>'; lista = 'ul'; } html += `<li>${inl(m[1])}</li>`; }
+    else if ((m = l.match(/^\s*\d+\.\s+(.*)/))) { if (lista !== 'ol') { cerrar(); html += '<ol>'; lista = 'ol'; } html += `<li>${inl(m[1])}</li>`; }
+    else if (l.trim() === '') { cerrar(); }
+    else { cerrar(); html += `<p>${inl(l)}</p>`; }
+  }
+  cerrar(); return `<div class="md">${html}</div>`;
+}
+/* Comparación de respuestas escritas */
+function quitarTildes(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function comoNumero(s) {
+  let t = quitarTildes(String(s).toLowerCase()).replace(/[€%\s]/g, '').replace(/(euros?|kcal|km|kg|cm|m|g|l|litros?|metros?)$/, '');
+  if (!/^-?[\d.,]+$/.test(t)) return null;
+  if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, '');
+  t = t.replace(',', '.');
+  if ((t.match(/\./g) || []).length > 1) return null;
+  const n = parseFloat(t); return isNaN(n) ? null : n;
+}
+function textoNormal(s) { return quitarTildes(String(s).toLowerCase()).replace(/[^a-z0-9ñ ]/g, ' ').replace(/\s+/g, ' ').trim(); }
+function respuestaCorrecta(dada, validas) {
+  const nd = comoNumero(dada);
+  return validas.some(v => { const nv = comoNumero(v); if (nd !== null && nv !== null) return Math.abs(nd - nv) < 1e-9; return textoNormal(dada) === textoNormal(v); });
+}
+
+/* ---------- estado ---------- */
+let E = cargar();
+function cargar() {
+  try { const d = JSON.parse(localStorage.getItem(CLAVE)); if (d && d.perfiles) return d; } catch (e) { }
+  return { perfiles: [{ id: 'dario', nombre: 'Darío', avatar: '🦊' }], activo: 'dario', pin: '1234', importados: {}, examenes: {}, progreso: {} };
+}
+function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) { console.warn('No se pudo guardar', e); } pintarStats(); }
+function perfil() { return E.perfiles.find(p => p.id === E.activo) || E.perfiles[0]; }
+function P() {
+  const id = perfil().id;
+  if (!E.progreso[id]) E.progreso[id] = { xp: 0, dias: {}, insignias: [], tarjetas: {}, niveles: {}, fallos: {}, retos: {}, misiones: {}, jefes: {}, leidos: {}, repasadas: 0, pomodoros: 0 };
+  return E.progreso[id];
+}
+function ganarXP(n, motivo) {
+  const p = P(); const antes = rango(p.xp);
+  p.xp += n; p.dias[hoy()] = (p.dias[hoy()] || 0) + n;
+  const r = racha(); if (r >= 3) darInsignia('racha-3'); if (r >= 7) darInsignia('racha-7');
+  guardar();
+  const despues = rango(p.xp);
+  if (despues.nombre !== antes.nombre) { confeti(); toast(`${despues.icono} ¡Nuevo rango: ${despues.nombre}!`); }
+  else if (motivo) toast(`+${n} XP · ${motivo}`);
+}
+function darInsignia(id) {
+  const p = P(); if (p.insignias.includes(id)) return;
+  p.insignias.push(id); guardar();
+  const i = INSIGNIAS.find(x => x[0] === id); if (i) setTimeout(() => { confeti(); toast(`${i[1]} Insignia nueva: ${i[2]}`); }, 900);
+}
+function rango(xp) {
+  let i = 0; for (let k = 0; k < RANGOS.length; k++) if (xp >= RANGOS[k][0]) i = k;
+  const sig = RANGOS[i + 1];
+  return { nombre: RANGOS[i][1], icono: RANGOS[i][2], desde: RANGOS[i][0], hasta: sig ? sig[0] : null, siguiente: sig ? sig[1] : null };
+}
+function racha() {
+  const d = P().dias; let n = 0, f = hoy();
+  if ((d[f] || 0) < MIN_XP_DIA) f = sumarDias(f, -1);
+  while ((d[f] || 0) >= MIN_XP_DIA) { n++; f = sumarDias(f, -1); }
+  return n;
+}
+
+/* ---------- paquetes ---------- */
+let PAQ = {};
+async function cargarPaquetes() {
+  PAQ = {};
+  try {
+    const r = await fetch('paquetes/indice.json', { cache: 'no-cache' });
+    if (r.ok) {
+      const ind = await r.json();
+      await Promise.all((ind.paquetes || []).map(async f => {
+        try { const rr = await fetch('paquetes/' + f, { cache: 'no-cache' }); if (rr.ok) { const p = await rr.json(); const err = validar(p); if (!err.length) PAQ[p.id] = p; else console.warn(f, err); } } catch (e) { console.warn(f, e); }
+      }));
+    }
+  } catch (e) { /* sin servidor: solo importados */ }
+  for (const id in E.importados) PAQ[id] = E.importados[id];
+}
+function validar(p) {
+  const e = [];
+  if (!p || typeof p !== 'object') return ['No es un objeto JSON'];
+  if (p.formato !== 1) e.push('«formato» debe ser 1');
+  for (const k of ['id', 'titulo', 'asignatura']) if (!p[k]) e.push(`Falta «${k}»`);
+  if (!Array.isArray(p.niveles) || !p.niveles.length) e.push('Faltan «niveles»');
+  (p.niveles || []).forEach((n, i) => {
+    if (!n.id || !n.titulo) e.push(`Nivel ${i + 1}: falta id o título`);
+    (n.preguntas || []).forEach((q, j) => {
+      const donde = `Nivel ${i + 1}, pregunta ${j + 1}`;
+      if (!q.id || !q.enunciado) e.push(`${donde}: falta id o enunciado`);
+      if (q.tipo === 'test' && (!Array.isArray(q.opciones) || !(q.correcta >= 0 && q.correcta < q.opciones.length))) e.push(`${donde}: opciones o «correcta» no válidas`);
+      if (q.tipo === 'vf' && typeof q.correcta !== 'boolean') e.push(`${donde}: «correcta» debe ser true o false`);
+      if (q.tipo === 'respuesta' && !(Array.isArray(q.respuestas) && q.respuestas.length)) e.push(`${donde}: faltan «respuestas»`);
+      if (q.tipo === 'ordenar' && !(Array.isArray(q.items) && q.items.length > 1)) e.push(`${donde}: faltan «items»`);
+      if (!['test', 'vf', 'respuesta', 'ordenar'].includes(q.tipo)) e.push(`${donde}: tipo «${q.tipo}» desconocido`);
+    });
+  });
+  return e;
+}
+function paquetesDelPerfil() {
+  const id = perfil().id;
+  return Object.values(PAQ).filter(p => !p.alumno || p.alumno === id).sort((a, b) => (a.asignatura + a.tema).localeCompare(b.asignatura + b.tema));
+}
+function examenDe(p) { return E.examenes[p.id] || p.examen || null; }
+
+/* ---------- progreso de niveles ---------- */
+const claveNivel = (p, n) => p.id + '/' + n.id;
+function infoNivel(p, n) { return P().niveles[claveNivel(p, n)] || { mejor: 0, estrellas: 0, superado: false }; }
+function nivelDesbloqueado(p, i) { return i === 0 || infoNivel(p, p.niveles[i - 1]).superado; }
+function progresoTema(p) {
+  const tot = p.niveles.length; const hechos = p.niveles.filter(n => infoNivel(p, n).superado).length;
+  return { hechos, tot, pct: Math.round(hechos / tot * 100), jefe: P().jefes[p.id] || 0 };
+}
+function estrellasTxt(n) { return '★'.repeat(n) + '☆'.repeat(3 - n); }
+
+/* ---------- tarjetas (Leitner) ---------- */
+function todasTarjetas(soloPaq) {
+  const r = [];
+  for (const p of (soloPaq ? [soloPaq] : paquetesDelPerfil())) p.niveles.forEach((n, i) => {
+    if (!nivelDesbloqueado(p, i)) return;
+    (n.tarjetas || []).forEach(t => r.push({ p, n, t, k: p.id + '/' + t.id }));
+  });
+  return r;
+}
+function estadoTarjeta(k) { return P().tarjetas[k] || { caja: 0, proxima: hoy() }; }
+function tarjetasPendientes(soloPaq) { const h = hoy(); return todasTarjetas(soloPaq).filter(x => estadoTarjeta(x.k).proxima <= h); }
+function responderTarjeta(k, sabia) {
+  const s = estadoTarjeta(k); const caja = sabia ? Math.min(s.caja + 1, INTERVALOS.length - 1) : 0;
+  P().tarjetas[k] = { caja, proxima: sumarDias(hoy(), sabia ? INTERVALOS[caja] : 0) };
+  P().repasadas++; if (P().repasadas >= 50) darInsignia('tarjetas-50');
+  ganarXP(sabia ? XP.tarjetaBien : XP.tarjetaMal);
+}
+
+/* ---------- plan de estudio ---------- */
+function planHoy(p) {
+  const ex = examenDe(p); if (!ex) return null;
+  const quedan = difDias(hoy(), ex);
+  if (quedan < 0) return null;
+  const pend = p.niveles.filter(n => !infoNivel(p, n).superado);
+  if (quedan === 0) return { quedan, texto: '¡Hoy es el examen! Repaso ligero de tarjetas y a confiar en ti.' };
+  if (!pend.length) return { quedan, texto: (P().jefes[p.id] >= 80 ? 'Todo superado. Repasa las tarjetas pendientes y descansa bien.' : 'Todos los niveles superados: ¡ve a por el jefe final!') };
+  if (quedan === 1) return { quedan, texto: `Mañana es el examen: repasa «${pend.map(n => n.titulo).join('», «')}» y haz el jefe final.` };
+  const dias = quedan - 1; const porDia = Math.ceil(pend.length / dias);
+  return { quedan, texto: `Hoy toca: ${pend.slice(0, porDia).map(n => '«' + n.titulo + '»').join(' y ')}. Deja el último día para el jefe final.` };
+}
+
+/* ---------- cabecera ---------- */
+function pintarStats() {
+  const p = P(); const r = rango(p.xp); const pend = tarjetasPendientes().length;
+  $('#stats').innerHTML = `
+    <span class="pill" title="Racha de días">🔥 ${racha()}</span>
+    <span class="pill" title="Experiencia">${r.icono} ${p.xp} XP</span>
+    <button class="pill pb" onclick="ir('#/repaso')" title="Tarjetas para hoy">🃏 ${pend}</button>
+    <button class="pill pb" onclick="ir('#/perfil')"><span class="perfil-av">${esc(perfil().avatar)}</span> ${esc(perfil().nombre)}</button>`;
+}
+
+/* ---------- pantallas ---------- */
+const V = {};
+
+V.inicio = () => {
+  const p = P(); const r = rango(p.xp); const paqs = paquetesDelPerfil(); const pend = tarjetasPendientes().length;
+  const pct = r.hasta ? Math.round((p.xp - r.desde) / (r.hasta - r.desde) * 100) : 100;
+  const planes = paqs.map(x => ({ x, plan: planHoy(x) })).filter(o => o.plan);
+  return `
+  <h1>¡Hola, ${esc(perfil().nombre)}! ${esc(perfil().avatar)}</h1>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><b>${r.icono} ${r.nombre}</b><span class="muted">${r.hasta ? `${p.xp} / ${r.hasta} XP para ${r.siguiente}` : '¡Rango máximo!'}</span></div>
+    <div class="bar" style="margin-top:8px"><i style="width:${pct}%"></i></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" onclick="ir('#/repaso')" ${pend ? '' : 'disabled'}>🃏 Repaso de hoy (${pend})</button>
+      <button class="btn sec" onclick="ir('#/estudiar')">🍅 Sesión de estudio</button>
+      <button class="btn sec" onclick="ir('#/perfil')">🏅 Mis insignias</button>
+    </div>
+  </div>
+  ${planes.map(o => `<div class="aviso">📅 <b>${esc(o.x.asignatura)} · ${esc(o.x.titulo)}</b> — examen ${o.plan.quedan === 0 ? 'hoy' : `en ${o.plan.quedan} día${o.plan.quedan > 1 ? 's' : ''}`}. ${esc(o.plan.texto)}</div>`).join('')}
+  <h2>Mis temas</h2>
+  ${paqs.length ? `<div class="grid">${paqs.map(x => { const g = progresoTema(x); return `
+    <div class="card tema" onclick="ir('#/tema/${encodeURIComponent(x.id)}')">
+      <div class="row" style="justify-content:space-between"><span class="em">${esc(x.emoji || '📘')}</span>${g.jefe >= 80 ? '<span class="tag gold">🐉 Jefe vencido</span>' : ''}</div>
+      <div class="muted" style="margin-top:8px;font-size:14px">${esc(x.asignatura)} · Tema ${esc(x.tema ?? '')}</div>
+      <div style="font-weight:800;font-size:19px">${esc(x.titulo)}</div>
+      <div class="bar" style="margin:10px 0 4px"><i style="width:${g.pct}%"></i></div>
+      <div class="muted" style="font-size:13px">${g.hechos} de ${g.tot} niveles</div>
+    </div>`; }).join('')}</div>` : `<div class="card">Todavía no hay temas. Pide a mamá o papá que añadan uno desde el panel de padres.</div>`}
+  <p class="muted" style="margin-top:30px;text-align:center"><a href="#/padres">Panel de padres</a></p>`;
+};
+
+V.tema = (id) => {
+  const x = PAQ[id]; if (!x) return noEncontrado();
+  const g = progresoTema(x); const plan = planHoy(x); const pend = tarjetasPendientes(x).length;
+  const islas = x.niveles.map((n, i) => {
+    const inf = infoNivel(x, n); const ok = nivelDesbloqueado(x, i);
+    return `${i ? '<div class="camino"></div>' : ''}<button class="isla ${inf.superado ? 'hecha' : ''} ${ok ? '' : 'bloq'}" ${ok ? `onclick="ir('#/nivel/${encodeURIComponent(x.id)}/${encodeURIComponent(n.id)}')"` : 'disabled'}>
+      <span class="num">${inf.superado ? '✓' : ok ? i + 1 : '🔒'}</span>
+      <span style="flex:1"><b>${esc(n.titulo)}</b><br><span class="estrellas">${estrellasTxt(inf.estrellas || 0)}</span> ${inf.mejor ? `<span class="muted" style="font-size:13px">mejor: ${inf.mejor}%</span>` : ''}</span></button>`;
+  }).join('');
+  const jefeOk = g.hechos === g.tot;
+  return `
+  <button class="back" onclick="ir('#/')">← Mis temas</button>
+  <h1>${esc(x.emoji || '📘')} ${esc(x.titulo)}</h1>
+  <div class="muted">${esc(x.asignatura)} · ${esc(x.curso || '')} · Tema ${esc(x.tema ?? '')}</div>
+  ${plan ? `<div class="aviso">📅 Examen ${plan.quedan === 0 ? 'hoy' : `en ${plan.quedan} día${plan.quedan > 1 ? 's' : ''}`}. ${esc(plan.texto)}</div>` : ''}
+  <div class="mapa">${islas}<div class="camino"></div>
+    <button class="isla jefe ${jefeOk ? '' : 'bloq'}" ${jefeOk ? `onclick="ir('#/jefe/${encodeURIComponent(x.id)}')"` : 'disabled'}>
+      <span class="num">${jefeOk ? '🐉' : '🔒'}</span>
+      <span style="flex:1"><b>Jefe final</b><br><span class="muted" style="font-size:13px">${jefeOk ? (g.jefe ? `Mejor: ${g.jefe}% ${g.jefe >= 80 ? '· ¡vencido!' : '· necesitas 80 %'}` : 'Preguntas de todo el tema · necesitas 80 %') : 'Supera todos los niveles para desbloquearlo'}</span></span></button>
+  </div>
+  <div class="extras">
+    <div class="card tema" onclick="ir('#/repaso/${encodeURIComponent(x.id)}')"><div class="em" style="font-size:30px">🃏</div><b>Tarjetas del tema</b><div class="muted" style="font-size:14px">${pend} para repasar hoy</div></div>
+    ${x.retos && x.retos.length ? `<div class="card tema" onclick="ir('#/retos/${encodeURIComponent(x.id)}')"><div class="em" style="font-size:30px">💡</div><b>Retos para pensar</b><div class="muted" style="font-size:14px">${x.retos.filter(r => P().retos[x.id + '/' + r.id]?.eval != null).length} de ${x.retos.length} completados</div></div>` : ''}
+    ${x.mision ? `<div class="card tema" onclick="ir('#/mision/${encodeURIComponent(x.id)}')"><div class="em" style="font-size:30px">🔬</div><b>Misión de investigación</b><div class="muted" style="font-size:14px">${P().misiones[x.id]?.cumplida ? '¡Cumplida!' : esc(x.mision.titulo)}</div></div>` : ''}
+  </div>`;
+};
+
+let NIVEL_TAB = 'resumen';
+V.nivel = (pid, nid) => {
+  const x = PAQ[pid]; const n = x && x.niveles.find(k => k.id === nid); if (!n) return noEncontrado();
+  const i = x.niveles.indexOf(n); if (!nivelDesbloqueado(x, i)) { ir('#/tema/' + encodeURIComponent(pid)); return ''; }
+  const inf = infoNivel(x, n); const leidoK = claveNivel(x, n);
+  const tabs = [['resumen', '📖 Resumen'], ['esquema', '🗺️ Esquema'], ['tarjetas', '🃏 Tarjetas'], ['desafio', '⚔️ Desafío']];
+  let cuerpo = '';
+  if (NIVEL_TAB === 'resumen') cuerpo = `<div class="card">${md(n.resumen || '')}
+      <div class="row" style="margin-top:12px"><button class="btn sec" onclick="hablar(document.querySelector('.md').innerText)">🔊 Escuchar</button>
+      ${P().leidos[leidoK] ? '<span class="tag ok">Leído ✓</span>' : `<button class="btn ok" onclick="marcarLeido('${esc(leidoK)}')">✓ Lo he leído (+${XP.leer} XP)</button>`}</div></div>`;
+  if (NIVEL_TAB === 'esquema') cuerpo = `<div class="card esq">${n.esquema ? pintarEsquema(n.esquema) : '<p class="muted">Este nivel no tiene esquema.</p>'}</div>
+      <p class="muted">Truco: tapa el esquema e intenta dibujarlo de memoria en un papel. Luego compara.</p>`;
+  if (NIVEL_TAB === 'tarjetas') { setTimeout(() => iniciarTarjetas((n.tarjetas || []).map(t => ({ p: x, n, t, k: x.id + '/' + t.id }))), 0); cuerpo = '<div id="zonaTarjetas"></div>'; }
+  if (NIVEL_TAB === 'desafio') { setTimeout(() => iniciarQuiz({ preguntas: n.preguntas || [], modo: 'nivel', x, n }), 0); cuerpo = '<div id="zonaQuiz"></div>'; }
+  return `
+  <button class="back" onclick="ir('#/tema/${encodeURIComponent(pid)}')">← Mapa del tema</button>
+  <h1>${esc(n.titulo)}</h1>
+  <div class="row"><span class="estrellas">${estrellasTxt(inf.estrellas || 0)}</span>${inf.superado ? '<span class="tag ok">Superado</span>' : '<span class="tag">Supera el desafío con un 70 %</span>'}</div>
+  <div class="tabs">${tabs.map(([k, t]) => `<button class="${k === NIVEL_TAB ? 'on' : ''}" onclick="NIVEL_TAB='${k}';render()">${t}</button>`).join('')}</div>
+  ${cuerpo}`;
+};
+function marcarLeido(k) { P().leidos[k] = true; ganarXP(XP.leer, 'Lectura'); render(); }
+function pintarEsquema(e) {
+  const hojas = l => l && l.length ? `<ul class="hojas">${l.map(h => `<li>${esc(h.texto)}${hojas(h.hijos)}</li>`).join('')}</ul>` : '';
+  return `<div class="raiz">${esc(e.texto)}</div><div class="ramas">${(e.hijos || []).map(h => `<div class="rama"><div class="nodo">${esc(h.texto)}</div>${hojas(h.hijos)}</div>`).join('')}</div>`;
+}
+
+/* ---- sesión de tarjetas ---- */
+let TS = null;
+function iniciarTarjetas(lista, titulo) {
+  TS = { lista: barajar(lista), i: 0, bien: 0, titulo }; pintarTarjeta();
+}
+function pintarTarjeta() {
+  const z = $('#zonaTarjetas'); if (!z) return;
+  if (!TS.lista.length) { z.innerHTML = `<div class="card" style="text-align:center"><div class="big">🎉</div><b>¡No hay tarjetas pendientes!</b><p class="muted">Vuelve mañana: las tarjetas aparecen justo cuando empiezas a olvidarlas.</p></div>`; return; }
+  if (TS.i >= TS.lista.length) {
+    z.innerHTML = `<div class="card" style="text-align:center"><div class="big">${TS.bien}/${TS.lista.length}</div><b>¡Sesión terminada!</b>
+      <p class="muted">Las que fallaste volverán pronto. Las que sabías, dentro de unos días.</p>
+      <button class="btn" onclick="iniciarTarjetas(TS.lista)">Otra vuelta</button></div>`; return;
+  }
+  const c = TS.lista[TS.i]; const s = estadoTarjeta(c.k);
+  z.innerHTML = `
+    <div class="row" style="justify-content:space-between"><span class="muted">${TS.i + 1} de ${TS.lista.length} · ${esc(c.n.titulo)}</span>
+      <div class="cajas" title="Nivel de memoria">${INTERVALOS.slice(1).map((_, j) => `<span class="${j < s.caja ? 'on' : ''}"></span>`).join('')}</div></div>
+    <div class="flip" id="flip"><div class="inner" onclick="document.getElementById('flip').classList.toggle('girada')">
+      <div class="cara frente">${esc(c.t.frente)}</div><div class="cara reverso">${esc(c.t.reverso)}</div></div></div>
+    <p class="muted" style="text-align:center">Piensa la respuesta y haz clic en la tarjeta para girarla (o pulsa Espacio).</p>
+    <div class="row" style="justify-content:center">
+      <button class="btn sec" onclick="hablar(${esc(JSON.stringify(c.t.frente))})">🔊</button>
+      <button class="btn bad" onclick="contestarTarjeta(false)">✗ No me la sabía</button>
+      <button class="btn ok" onclick="contestarTarjeta(true)">✓ Me la sabía</button></div>`;
+}
+function contestarTarjeta(sabia) {
+  const f = $('#flip'); if (f && !f.classList.contains('girada')) { f.classList.add('girada'); return; }
+  const c = TS.lista[TS.i]; responderTarjeta(c.k, sabia); if (sabia) TS.bien++; TS.i++; pintarTarjeta();
+}
+V.repaso = (pid) => {
+  const x = pid ? PAQ[pid] : null;
+  setTimeout(() => iniciarTarjetas(tarjetasPendientes(x)), 0);
+  return `<button class="back" onclick="${x ? `ir('#/tema/${encodeURIComponent(pid)}')` : "ir('#/')"}">← Volver</button>
+    <h1>🃏 Repaso de hoy${x ? ' · ' + esc(x.titulo) : ''}</h1>
+    <p class="muted">Solo salen las tarjetas que toca repasar hoy (de los niveles que ya has desbloqueado). Primero intenta recordar; después gira.</p>
+    <div id="zonaTarjetas"></div>`;
+};
+
+/* ---- cuestionarios ---- */
+let Q = null;
+function iniciarQuiz(cfg) {
+  Q = Object.assign({ i: 0, aciertos: 0, res: [], respondida: false }, cfg); Q.preguntas = barajar(cfg.preguntas); pintarPregunta();
+}
+function pintarPregunta() {
+  const z = $('#zonaQuiz'); if (!z) return;
+  if (!Q.preguntas.length) { z.innerHTML = '<div class="card muted">Este nivel no tiene preguntas.</div>'; return; }
+  if (Q.i >= Q.preguntas.length) return finQuiz(z);
+  const q = Q.preguntas[Q.i]; Q.respondida = false;
+  const barra = `<div class="progreso-q">${Q.preguntas.map((_, j) => `<i class="${j < Q.res.length ? (Q.res[j] ? 'b' : 'm') : j === Q.i ? 'a' : ''}"></i>`).join('')}</div>`;
+  let ui = '';
+  if (q.tipo === 'test') { Q.orden = barajar(q.opciones.map((_, j) => j)); ui = `<div class="opciones">${Q.orden.map(j => `<button class="opcion" data-j="${j}" onclick="resp(${j})">${esc(q.opciones[j])}</button>`).join('')}</div>`; }
+  if (q.tipo === 'vf') ui = `<div class="opciones" style="grid-template-columns:1fr 1fr"><button class="opcion" data-j="1" onclick="resp(true)">✓ Verdadero</button><button class="opcion" data-j="0" onclick="resp(false)">✗ Falso</button></div>`;
+  if (q.tipo === 'respuesta') ui = `<div class="row" style="margin:14px 0"><input type="text" id="respTxt" placeholder="Escribe tu respuesta" style="flex:1;min-width:200px" onkeydown="if(event.key==='Enter')resp()"><button class="btn" onclick="resp()">Comprobar</button></div>`;
+  if (q.tipo === 'ordenar') { Q.ord = barajar(q.items); if (Q.ord.join('|') === q.items.join('|') && q.items.length > 1) Q.ord.reverse(); ui = `<ol class="orden" id="ordenLista"></ol><button class="btn" onclick="resp()">Comprobar orden</button>`; }
+  z.innerHTML = `<div class="card">${barra}<div class="muted" style="font-size:14px">Pregunta ${Q.i + 1} de ${Q.preguntas.length}</div>
+    <h3 style="font-size:19px">${esc(q.enunciado)}</h3>${ui}<div id="fb"></div></div>`;
+  if (q.tipo === 'ordenar') pintarOrden();
+  const t = $('#respTxt'); if (t) t.focus();
+}
+function pintarOrden() {
+  $('#ordenLista').innerHTML = Q.ord.map((it, j) => `<li><b>${j + 1}.</b><span>${esc(it)}</span>
+    <button onclick="mover(${j},-1)" ${j === 0 ? 'disabled' : ''} title="Subir">↑</button><button onclick="mover(${j},1)" ${j === Q.ord.length - 1 ? 'disabled' : ''} title="Bajar">↓</button></li>`).join('');
+}
+function mover(j, d) { if (Q.respondida) return; const k = j + d; [Q.ord[j], Q.ord[k]] = [Q.ord[k], Q.ord[j]]; pintarOrden(); }
+function resp(v) {
+  if (Q.respondida) return; const q = Q.preguntas[Q.i]; let ok = false;
+  if (q.tipo === 'test') ok = v === q.correcta;
+  if (q.tipo === 'vf') ok = v === q.correcta;
+  if (q.tipo === 'respuesta') { const t = $('#respTxt').value.trim(); if (!t) return; ok = respuestaCorrecta(t, q.respuestas); $('#respTxt').disabled = true; }
+  if (q.tipo === 'ordenar') ok = Q.ord.join('|') === q.items.join('|');
+  Q.respondida = true; Q.res.push(ok); if (ok) Q.aciertos++;
+  const fk = Q.x.id + '/' + q.id; if (!ok) P().fallos[fk] = (P().fallos[fk] || 0) + 1;
+  document.querySelectorAll('.opcion').forEach(b => {
+    b.disabled = true; const j = b.dataset.j;
+    const esBuena = q.tipo === 'test' ? +j === q.correcta : q.tipo === 'vf' ? (j === '1') === q.correcta : false;
+    const elegida = q.tipo === 'test' ? +j === v : q.tipo === 'vf' ? (j === '1') === v : false;
+    if (esBuena) b.classList.add('bien'); else if (elegida) b.classList.add('mal');
+  });
+  let sol = '';
+  if (!ok && q.tipo === 'respuesta') sol = `Respuesta correcta: <b>${esc(q.respuestas[0])}</b>. `;
+  if (!ok && q.tipo === 'ordenar') sol = `Orden correcto: <b>${q.items.map(esc).join(' → ')}</b>. `;
+  $('#fb').innerHTML = `<div class="feedback ${ok ? 'bien' : 'mal'}">${ok ? '✓ ¡Correcto!' : '✗ No es correcto.'} ${sol}${esc(q.explicacion || '')}</div>
+    <button class="btn" id="sigBtn" onclick="Q.i++;pintarPregunta()">${Q.i + 1 < Q.preguntas.length ? 'Siguiente →' : 'Ver resultado'}</button>`;
+  if (ok) ganarXP(XP.pregunta); else guardar();
+  $('#sigBtn').focus();
+}
+function finQuiz(z) {
+  const pct = Math.round(Q.aciertos / Q.preguntas.length * 100); let extra = '';
+  if (Q.modo === 'nivel') {
+    const k = claveNivel(Q.x, Q.n); const inf = infoNivel(Q.x, Q.n);
+    const est = pct >= 100 ? 3 : pct >= 85 ? 2 : pct >= 70 ? 1 : 0;
+    const nuevo = { mejor: Math.max(inf.mejor || 0, pct), estrellas: Math.max(inf.estrellas || 0, est), superado: inf.superado || pct >= 70 };
+    P().niveles[k] = nuevo;
+    if (pct >= 70 && !inf.superado) { ganarXP(XP.nivel, '¡Nivel superado!'); darInsignia('primer-nivel'); confeti(); }
+    if (est > (inf.estrellas || 0)) ganarXP(XP.estrella * (est - (inf.estrellas || 0)));
+    if (est === 3) darInsignia('perfecto');
+    guardar();
+    extra = pct >= 70 ? `<p><span class="estrellas" style="font-size:28px">${estrellasTxt(est)}</span></p><p>${est < 3 ? 'Puedes repetirlo para conseguir más estrellas.' : '¡Perfecto!'}</p>` : '<p>Necesitas un 70 % para superar el nivel. Repasa el resumen y las tarjetas y vuelve a intentarlo.</p>';
+    extra += `<div class="row" style="justify-content:center"><button class="btn sec" onclick="NIVEL_TAB='desafio';render()">Repetir</button><button class="btn" onclick="ir('#/tema/${encodeURIComponent(Q.x.id)}')">Volver al mapa</button></div>`;
+  } else {
+    const antes = P().jefes[Q.x.id] || 0; P().jefes[Q.x.id] = Math.max(antes, pct); guardar();
+    if (pct >= 80 && antes < 80) { ganarXP(XP.jefe, '¡Jefe derrotado!'); darInsignia('jefe'); confeti(); }
+    extra = `<p>${pct >= 80 ? '🐉 ¡Has derrotado al jefe final!' : 'El jefe sigue en pie: necesitas un 80 %. ¡Repasa los fallos y vuelve!'}</p>
+      <div class="row" style="justify-content:center"><button class="btn sec" onclick="render()">Otra vez</button><button class="btn" onclick="ir('#/tema/${encodeURIComponent(Q.x.id)}')">Volver al mapa</button></div>`;
+  }
+  z.innerHTML = `<div class="card" style="text-align:center"><div class="big">${pct}%</div><b>${Q.aciertos} de ${Q.preguntas.length} correctas</b>${extra}</div>`;
+}
+V.jefe = (pid) => {
+  const x = PAQ[pid]; if (!x) return noEncontrado();
+  const todas = x.niveles.flatMap(n => n.preguntas || []);
+  const fall = P().fallos;
+  // prioriza las que más ha fallado y completa con aleatorias, hasta 12
+  const orden = barajar(todas).sort((a, b) => (fall[x.id + '/' + b.id] || 0) - (fall[x.id + '/' + a.id] || 0)).slice(0, 12);
+  setTimeout(() => iniciarQuiz({ preguntas: orden, modo: 'jefe', x }), 0);
+  return `<button class="back" onclick="ir('#/tema/${encodeURIComponent(pid)}')">← Mapa del tema</button>
+    <h1>🐉 Jefe final · ${esc(x.titulo)}</h1><p class="muted">Preguntas de todo el tema, con prioridad para las que más te han costado. Necesitas un 80 %.</p><div id="zonaQuiz"></div>`;
+};
+
+/* ---- retos ---- */
+V.retos = (pid) => {
+  const x = PAQ[pid]; if (!x) return noEncontrado();
+  return `<button class="back" onclick="ir('#/tema/${encodeURIComponent(pid)}')">← Mapa del tema</button>
+  <h1>💡 Retos para pensar</h1><p class="muted">No hay una única respuesta. Escribe lo que piensas, mira la respuesta modelo y sé sincero al compararla.</p>
+  ${x.retos.map(r => { const k = x.id + '/' + r.id; const s = P().retos[k] || {}; return `
+    <div class="card"><h3 style="margin-top:0">${esc(r.titulo)} ${s.eval != null ? '<span class="tag ok">Hecho</span>' : ''}</h3><p>${esc(r.enunciado)}</p>
+      <textarea id="rt-${esc(r.id)}" placeholder="Tu respuesta..." oninput="guardarReto('${esc(k)}',this.value)">${esc(s.texto || '')}</textarea>
+      <div class="row" style="margin-top:10px">
+        ${r.pista ? `<button class="btn sec" onclick="verPista(this,'${esc(x.id)}','${esc(r.id)}')">💭 Ver pista</button>` : ''}
+        <button class="btn" onclick="verSolucion('${esc(k)}','${esc(r.id)}')">Ver respuesta modelo</button></div>
+      <div id="sol-${esc(r.id)}">${s.eval != null ? `<div class="aviso" style="margin-top:12px"><b>Respuesta modelo:</b> ${esc(r.solucion)}</div>` : ''}</div>
+    </div>`; }).join('')}`;
+};
+function verPista(btn, pid, rid) {
+  const r = PAQ[pid].retos.find(z => z.id === rid); const s = document.createElement('span');
+  s.className = 'aviso'; s.style.margin = '0'; s.textContent = '💭 ' + r.pista; btn.replaceWith(s);
+}
+function guardarReto(k, t) { const s = P().retos[k] || {}; s.texto = t; P().retos[k] = s; try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) { } }
+function verSolucion(k, rid) {
+  const s = P().retos[k] || {}; if (!(s.texto || '').trim()) return toast('Escribe primero tu respuesta ✍️');
+  const x = PAQ[k.split('/')[0]]; const r = x.retos.find(z => z.id === rid);
+  $('#sol-' + CSS.escape(rid)).innerHTML = `<div class="aviso" style="margin-top:12px"><b>Respuesta modelo:</b> ${esc(r.solucion)}</div>
+    ${s.eval == null ? `<p><b>¿Cómo te ha salido?</b></p><div class="row"><button class="btn ok" onclick="evalReto('${esc(k)}',0)">🎯 Lo tenía</button><button class="btn gold" onclick="evalReto('${esc(k)}',1)">🤏 A medias</button><button class="btn sec" onclick="evalReto('${esc(k)}',2)">📚 Me faltaba</button></div>` : ''}`;
+}
+function evalReto(k, e) {
+  const s = P().retos[k] || {}; if (s.eval != null) return; s.eval = e; P().retos[k] = s;
+  ganarXP(XP.reto[e], 'Reto completado');
+  const hechos = Object.values(P().retos).filter(r => r.eval != null).length; if (hechos >= 3) darInsignia('pensador');
+  render();
+}
+
+/* ---- misión ---- */
+V.mision = (pid) => {
+  const x = PAQ[pid]; if (!x || !x.mision) return noEncontrado(); const m = x.mision;
+  const s = P().misiones[pid] || { pasos: [], notas: '', producto: '', cumplida: false };
+  const url = u => /^https?:\/\//i.test(u || '') ? u : null;
+  return `<button class="back" onclick="ir('#/tema/${encodeURIComponent(pid)}')">← Mapa del tema</button>
+  <h1>🔬 ${esc(m.titulo)}</h1>
+  <div class="card" style="background:var(--pri);color:#fff"><div style="font-size:14px;opacity:.85">La gran pregunta</div><div style="font-size:21px;font-weight:800">${esc(m.pregunta)}</div><p style="margin-bottom:0;opacity:.9">${esc(m.por_que || '')}</p></div>
+  <h2>Pasos de la investigación</h2><div class="card">${(m.pasos || []).map((p, j) => `<label class="check"><input type="checkbox" ${s.pasos[j] ? 'checked' : ''} onchange="pasoMision('${esc(pid)}',${j},this.checked)"><span>${esc(p)}</span></label>`).join('')}</div>
+  <div class="grid">
+    <div class="card"><h3 style="margin-top:0">📚 Fuentes para empezar</h3><ul>${(m.fuentes || []).map(f => `<li>${url(f.url) ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nombre)}</a>` : esc(f.nombre)}</li>`).join('')}</ul></div>
+    <div class="card"><h3 style="margin-top:0">🚨 Detector de bulos</h3><p class="muted" style="margin-top:0">Desconfía si…</p><ul>${(m.bulos || []).map(b => `<li>${esc(b)}</li>`).join('')}</ul></div>
+  </div>
+  <h2>Mis notas de investigador</h2>
+  <textarea placeholder="Qué he descubierto, dónde lo he leído, qué me ha sorprendido..." oninput="notasMision('${esc(pid)}',this.value)" style="min-height:160px">${esc(s.notas || '')}</textarea>
+  <h2>Mi producto final</h2>
+  <div class="row">${(m.productos || []).map(p => `<button class="btn ${s.producto === p ? '' : 'sec'}" onclick="productoMision('${esc(pid)}',${esc(JSON.stringify(p))})">${esc(p)}</button>`).join('')}</div>
+  <div style="margin-top:22px">${s.cumplida ? '<div class="aviso">🏆 ¡Misión cumplida! Enséñale tu trabajo a tu familia.</div>' : `<button class="btn gold" onclick="cumplirMision('${esc(pid)}')">🏆 ¡Misión cumplida!</button>`}</div>`;
+};
+function datosMision(pid) { if (!P().misiones[pid]) P().misiones[pid] = { pasos: [], notas: '', producto: '', cumplida: false }; return P().misiones[pid]; }
+function pasoMision(pid, j, v) { datosMision(pid).pasos[j] = v; guardar(); }
+function notasMision(pid, t) { datosMision(pid).notas = t; try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) { } }
+function productoMision(pid, p) { datosMision(pid).producto = p; guardar(); render(); }
+function cumplirMision(pid) {
+  const s = datosMision(pid); const m = PAQ[pid].mision;
+  if (s.pasos.filter(Boolean).length < (m.pasos || []).length) return toast('Completa todos los pasos antes 🔎');
+  if (!s.producto) return toast('Elige tu producto final 🎨');
+  s.cumplida = true; ganarXP(XP.mision, 'Misión cumplida'); darInsignia('investigador'); confeti(); render();
+}
+
+/* ---- sesión de estudio (pomodoro) + pautas ---- */
+let POMO = null;
+V.estudiar = () => `
+  <button class="back" onclick="ir('#/')">← Inicio</button>
+  <h1>🍅 Sesión de estudio</h1>
+  <div class="card" style="text-align:center">
+    <div id="pomoFase" class="muted">Elige la duración y empieza</div>
+    <div class="timer" id="pomoT">20:00</div>
+    <div class="row" style="justify-content:center">
+      <button class="btn" onclick="empezarPomo(20)">▶ 20 min</button><button class="btn sec" onclick="empezarPomo(15)">15 min</button><button class="btn sec" onclick="pararPomo()">■ Parar</button>
+    </div>
+    <p class="muted" style="margin-bottom:0">Al terminar: 5 minutos de descanso de verdad (moverse, beber agua, nada de pantallas).</p>
+  </div>
+  <h2>Cómo estudiar como un científico</h2>
+  <div class="grid">
+    <div class="card"><h3 style="margin-top:0">🧠 Primero recuerda, luego mira</h3>Antes de leer la respuesta, intenta recordarla. Ese esfuerzo es lo que hace que se quede en tu memoria.</div>
+    <div class="card"><h3 style="margin-top:0">📆 Poco y a menudo</h3>Mejor 15 minutos cada día que 2 horas el día antes del examen. Las tarjetas vuelven justo cuando empiezas a olvidarlas.</div>
+    <div class="card"><h3 style="margin-top:0">🗣️ Explícaselo a alguien</h3>Si sabes explicarlo con tus palabras a tu hermano o a un peluche, lo has entendido. Si te atascas, ahí tienes que repasar.</div>
+    <div class="card"><h3 style="margin-top:0">✏️ Dibuja el esquema de memoria</h3>Tapa el esquema y dibújalo en un papel. Después compara y completa lo que falte en otro color.</div>
+    <div class="card"><h3 style="margin-top:0">🔀 Mezcla</h3>El jefe final mezcla preguntas de todo el tema. Mezclar te prepara para el examen de verdad.</div>
+    <div class="card"><h3 style="margin-top:0">❓ Pregúntate «¿por qué?»</h3>No te quedes en el qué. ¿Por qué la tráquea es rígida? ¿Por qué funciona el truco de los cientos? Las conexiones hacen que entiendas.</div>
+  </div>`;
+function empezarPomo(min) {
+  pararPomo(); let resto = min * 60, descanso = false;
+  const tick = () => {
+    const t = $('#pomoT'); if (!t) { pararPomo(); return; }
+    t.textContent = `${String(Math.floor(resto / 60)).padStart(2, '0')}:${String(resto % 60).padStart(2, '0')}`;
+    $('#pomoFase').textContent = descanso ? '☕ Descanso' : '📚 Concentración: solo estudio';
+    if (resto-- <= 0) {
+      if (!descanso) { P().pomodoros++; if (P().pomodoros >= 5) darInsignia('pomodoro-5'); ganarXP(XP.pomodoro, 'Sesión completada'); confeti(); descanso = true; resto = 5 * 60; }
+      else { pararPomo(); $('#pomoFase').textContent = '¡Listo! ¿Otra sesión?'; }
+    }
+  };
+  tick(); POMO = setInterval(tick, 1000);
+}
+function pararPomo() { if (POMO) clearInterval(POMO); POMO = null; }
+
+/* ---- perfil e insignias ---- */
+V.perfil = () => {
+  const p = P(); const r = rango(p.xp);
+  const dias = Array.from({ length: 28 }, (_, j) => sumarDias(hoy(), j - 27));
+  return `<button class="back" onclick="ir('#/')">← Inicio</button>
+  <h1>${esc(perfil().avatar)} ${esc(perfil().nombre)}</h1>
+  <div class="card"><div class="row"><span class="big" style="font-size:36px">${r.icono}</span><div><b style="font-size:20px">${r.nombre}</b><br><span class="muted">${p.xp} XP · racha de ${racha()} días · ${p.repasadas} tarjetas repasadas</span></div></div>
+    <h3>Últimas 4 semanas</h3>
+    <div style="display:grid;grid-template-columns:repeat(14,1fr);gap:4px">${dias.map(d => { const v = p.dias[d] || 0; return `<div title="${d}: ${v} XP" style="aspect-ratio:1;border-radius:5px;background:${v >= MIN_XP_DIA ? (v >= 100 ? 'var(--pri)' : '#a5b4fc') : v ? '#e0e7ff' : 'var(--line)'}"></div>`; }).join('')}</div></div>
+  <h2>Insignias</h2>
+  <div class="insignias">${INSIGNIAS.map(([id, ic, n, d]) => `<div class="insignia ${p.insignias.includes(id) ? '' : 'no'}"><div class="i">${ic}</div><b>${n}</b><small>${d}</small></div>`).join('')}</div>
+  ${E.perfiles.length > 1 ? `<h2>Cambiar de jugador</h2><div class="row">${E.perfiles.map(q => `<button class="btn ${q.id === E.activo ? '' : 'sec'}" onclick="E.activo='${esc(q.id)}';guardar();ir('#/')">${esc(q.avatar)} ${esc(q.nombre)}</button>`).join('')}</div>` : ''}`;
+};
+
+/* ---- panel de padres ---- */
+let PADRES_OK = false;
+V.padres = () => {
+  if (!PADRES_OK) return `<button class="back" onclick="ir('#/')">← Inicio</button><h1>👪 Panel de padres</h1>
+    <div class="card" style="max-width:360px"><p>Introduce el PIN (la primera vez es <b>1234</b>; cámbialo dentro).</p>
+    <div class="row"><input type="password" id="pin" inputmode="numeric" style="flex:1" onkeydown="if(event.key==='Enter')entrarPadres()"><button class="btn" onclick="entrarPadres()">Entrar</button></div></div>`;
+  const paqs = Object.values(PAQ);
+  const filasProg = E.perfiles.map(pf => {
+    const pr = E.progreso[pf.id]; if (!pr) return `<tr><td>${esc(pf.nombre)}</td><td colspan="3" class="muted">Sin actividad</td></tr>`;
+    return paqs.filter(x => !x.alumno || x.alumno === pf.id).map(x => {
+      const niv = x.niveles.map(n => { const i = pr.niveles[x.id + '/' + n.id]; return `${esc(n.titulo)}: ${i ? `${i.mejor}% ${'★'.repeat(i.estrellas)}` : '—'}`; }).join('<br>');
+      const fallos = Object.entries(pr.fallos).filter(([k]) => k.startsWith(x.id + '/')).sort((a, b) => b[1] - a[1]).slice(0, 4)
+        .map(([k, v]) => { const qid = k.slice(x.id.length + 1); const q = x.niveles.flatMap(n => n.preguntas || []).find(z => z.id === qid); return q ? `${esc(q.enunciado)} <b>(${v})</b>` : ''; }).filter(Boolean).join('<br>') || '—';
+      return `<tr><td>${esc(pf.nombre)}</td><td><b>${esc(x.titulo)}</b><br><span class="muted">Jefe: ${pr.jefes[x.id] ? pr.jefes[x.id] + '%' : '—'}</span></td><td>${niv}</td><td>${fallos}</td></tr>`;
+    }).join('');
+  }).join('');
+  const retosTxt = E.perfiles.map(pf => { const pr = E.progreso[pf.id]; if (!pr) return '';
+    const items = [];
+    for (const [k, v] of Object.entries(pr.retos)) { const [pid, rid] = k.split('/'); const r = PAQ[pid]?.retos?.find(z => z.id === rid); if (r && v.texto) items.push(`<li><b>${esc(r.titulo)}</b> ${v.eval != null ? `<span class="tag">${['Lo tenía', 'A medias', 'Me faltaba'][v.eval]}</span>` : ''}<br>${esc(v.texto)}</li>`); }
+    for (const [pid, m] of Object.entries(pr.misiones)) if (PAQ[pid] && (m.notas || m.cumplida)) items.push(`<li><b>Misión: ${esc(PAQ[pid].mision.titulo)}</b> ${m.cumplida ? '<span class="tag ok">Cumplida</span>' : ''} ${m.producto ? `<span class="tag">${esc(m.producto)}</span>` : ''}<br>${esc(m.notas || '')}</li>`);
+    return items.length ? `<h3>${esc(pf.nombre)}</h3><ul>${items.join('')}</ul>` : ''; }).join('') || '<p class="muted">Todavía no hay respuestas.</p>';
+  return `<button class="back" onclick="ir('#/')">← Inicio</button><h1>👪 Panel de padres</h1>
+  <h2>Progreso</h2><div class="card" style="overflow-x:auto"><table class="prog"><tr><th>Niño</th><th>Tema</th><th>Niveles (mejor nota)</th><th>Preguntas más falladas</th></tr>${filasProg}</table></div>
+  <h2>Respuestas a retos y misiones</h2><div class="card">${retosTxt}</div>
+  <h2>Temas</h2>
+  <div class="card"><table class="prog"><tr><th>Tema</th><th>Para</th><th>Fecha de examen</th><th></th></tr>
+    ${paqs.map(x => `<tr><td>${esc(x.emoji || '')} <b>${esc(x.titulo)}</b><br><span class="muted">${esc(x.asignatura)} · ${E.importados[x.id] ? 'importado' : 'del servidor'}</span></td>
+      <td>${esc(E.perfiles.find(p => p.id === x.alumno)?.nombre || x.alumno || 'todos')}</td>
+      <td><input type="date" value="${esc(examenDe(x) || '')}" onchange="E.examenes['${esc(x.id)}']=this.value||undefined;guardar();toast('Fecha guardada')"></td>
+      <td>${E.importados[x.id] ? `<button class="btn bad" onclick="borrarPaquete('${esc(x.id)}')">Quitar</button>` : ''}</td></tr>`).join('')}</table>
+    <h3>Importar un paquete de tema (.json)</h3>
+    <input type="file" accept=".json,application/json" multiple onchange="importarPaquetes(this.files)">
+    <p class="muted" style="font-size:14px">Para que aparezca en todos los ordenadores, súbelo a la carpeta <code>paquetes/</code> del repositorio y añádelo a <code>indice.json</code>.</p></div>
+  <h2>Jugadores</h2>
+  <div class="card">${E.perfiles.map(p => `<div class="row" style="margin:6px 0"><span class="perfil-av">${esc(p.avatar)}</span><b>${esc(p.nombre)}</b><span class="muted">(id: ${esc(p.id)})</span>${p.id === E.activo ? '<span class="tag ok">activo</span>' : `<button class="btn sec" onclick="E.activo='${esc(p.id)}';guardar();render()">Activar</button>`}</div>`).join('')}
+    <h3>Añadir jugador</h3><div class="row"><input type="text" id="nNombre" placeholder="Nombre" style="flex:2"><input type="text" id="nId" placeholder="id (ej. hugo)" style="flex:1"><input type="text" id="nAv" placeholder="🐼" style="width:70px"><button class="btn" onclick="nuevoPerfil()">Añadir</button></div>
+    <p class="muted" style="font-size:14px">El id debe coincidir con el campo «alumno» de sus paquetes.</p></div>
+  <h2>Copia de seguridad y ajustes</h2>
+  <div class="card"><div class="row"><button class="btn sec" onclick="exportar()">⬇ Descargar progreso</button><label class="btn sec">⬆ Restaurar progreso<input type="file" accept=".json" hidden onchange="restaurar(this.files[0])"></label></div>
+    <h3>Cambiar PIN</h3><div class="row"><input type="password" id="nPin" placeholder="Nuevo PIN" style="max-width:200px"><button class="btn" onclick="const v=$('#nPin').value.trim();if(v.length<4)return toast('Mínimo 4 cifras');E.pin=v;guardar();toast('PIN cambiado')">Guardar</button></div></div>`;
+};
+function entrarPadres() { if ($('#pin').value === E.pin) { PADRES_OK = true; render(); } else toast('PIN incorrecto'); }
+async function importarPaquetes(files) {
+  for (const f of files) {
+    try { const p = JSON.parse(await f.text()); const err = validar(p);
+      if (err.length) { alert(`«${f.name}» tiene errores:\n\n- ` + err.slice(0, 12).join('\n- ')); continue; }
+      E.importados[p.id] = p; PAQ[p.id] = p; toast(`Importado: ${p.titulo}`);
+    } catch (e) { alert(`«${f.name}» no es un JSON válido: ${e.message}`); }
+  }
+  guardar(); render();
+}
+function borrarPaquete(id) { if (!confirm('¿Quitar este tema importado? El progreso se conserva.')) return; delete E.importados[id]; delete PAQ[id]; guardar(); cargarPaquetes().then(render); }
+function nuevoPerfil() {
+  const nombre = $('#nNombre').value.trim(); const id = textoNormal($('#nId').value || nombre).replace(/ /g, '-'); const av = $('#nAv').value.trim() || '🐼';
+  if (!nombre || !id) return toast('Pon nombre e id'); if (E.perfiles.some(p => p.id === id)) return toast('Ese id ya existe');
+  E.perfiles.push({ id, nombre, avatar: av }); guardar(); render();
+}
+function exportar() {
+  const b = new Blob([JSON.stringify(E, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `mision-saber-progreso-${hoy()}.json`; a.click();
+}
+async function restaurar(f) {
+  if (!f) return; try { const d = JSON.parse(await f.text()); if (!d.perfiles) throw new Error('no parece una copia de Misión Saber');
+    if (!confirm('Esto sustituye todo el progreso actual. ¿Seguir?')) return; E = d; guardar(); await cargarPaquetes(); render(); toast('Progreso restaurado');
+  } catch (e) { alert('No se pudo restaurar: ' + e.message); }
+}
+
+function noEncontrado() { return `<div class="card">No he encontrado esa página. <a href="#/">Volver al inicio</a></div>`; }
+
+/* ---------- router ---------- */
+let rutaAnterior = '';
+function render() {
+  const h = location.hash.slice(2) || ''; const [ruta, ...args] = h.split('/').map(decodeURIComponent);
+  if (h !== rutaAnterior) { if (!h.startsWith('nivel/')) NIVEL_TAB = 'resumen'; else if (rutaAnterior.split('/')[2] !== h.split('/')[2]) NIVEL_TAB = 'resumen'; if (!h.startsWith('padres')) PADRES_OK = false; pararPomo(); rutaAnterior = h; window.scrollTo(0, 0); }
+  const f = { '': V.inicio, tema: V.tema, nivel: V.nivel, repaso: V.repaso, jefe: V.jefe, retos: V.retos, mision: V.mision, estudiar: V.estudiar, perfil: V.perfil, padres: V.padres }[ruta];
+  $('#app').innerHTML = f ? f(...args) : noEncontrado();
+  pintarStats();
+}
+window.addEventListener('hashchange', render);
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input,textarea')) return;
+  if (e.code === 'Space' && $('#flip')) { e.preventDefault(); $('#flip').classList.toggle('girada'); }
+  if ($('#flip') && $('#flip').classList.contains('girada')) { if (e.key === '1') contestarTarjeta(false); if (e.key === '2') contestarTarjeta(true); }
+});
+
+(async () => {
+  $('#app').innerHTML = '<p class="muted">Cargando temas…</p>';
+  await cargarPaquetes(); render();
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => { });
+})();
+</script>
+</body>
+</html>

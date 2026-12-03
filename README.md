@@ -1,0 +1,53 @@
+# Misión Saber 🧭
+
+PWA de estudio gamificada para Darío (y pronto Hugo). HTML/CSS/JS sin frameworks ni compilación.
+Funciona sin conexión una vez instalada y guarda el progreso en el navegador de cada portátil.
+
+## Qué hay dentro
+
+| Archivo | Para qué |
+| --- | --- |
+| `index.html` | Toda la app (pantallas, juego, panel de padres) |
+| `manifest.json`, `sw.js`, `icons/` | Instalación como app y modo sin conexión |
+| `paquetes/indice.json` | Lista de temas que carga la app |
+| `paquetes/*.json` | Un archivo por tema (formato en `FORMATO.md`) |
+
+## Publicarla en GitHub Pages
+
+1. Crea el repositorio `mision-saber` y sube todo el contenido de esta carpeta.
+2. Settings → Pages → Deploy from a branch → `main` / raíz.
+3. Abre `https://<tu-usuario>.github.io/mision-saber/` en el Chromebook y en el Linux Mint
+   y pulsa «Instalar» en la barra de direcciones de Chrome.
+
+Todas las rutas son relativas (`./`), así que no hace falta tocar nada para que funcione dentro de `/mision-saber/`.
+
+## Añadir un tema nuevo
+
+1. En el chat de Claude, sube las capturas del tema y pide «genera el paquete de tema» (habilidad *paquete-tema-mision-saber*).
+2. Guarda el JSON en `paquetes/` y añade su nombre a `paquetes/indice.json`.
+3. Haz commit: al abrir la app (con conexión) el tema aparece en los dos portátiles.
+
+También puedes importarlo sin GitHub desde **Panel de padres → Importar** (solo en ese portátil).
+
+## Cómo funciona el juego
+
+- **Mapa por tema:** cada nivel es una isla. Se supera con un 70 % en el desafío (1★ ≥70 %, 2★ ≥85 %, 3★ = 100 %) y desbloquea la siguiente.
+- **Jefe final:** 12 preguntas de todo el tema, con prioridad para las más falladas. Se vence con un 80 %.
+- **Tarjetas con repaso espaciado (Leitner):** si la sabe, vuelve en 1, 2, 4, 8 y 16 días; si no, vuelve hoy.
+- **Retos para pensar:** respuesta abierta → respuesta modelo → autoevaluación.
+- **Misión de investigación:** pasos, fuentes, detector de bulos, notas y producto final.
+- **XP, rangos, racha y 9 insignias.** Un día cuenta para la racha a partir de 20 XP.
+- **Plan de estudio:** si pones fecha de examen en el panel de padres, la app reparte los niveles pendientes por días.
+- **Sesión de estudio:** temporizador de 20 o 15 minutos con 5 de descanso y pautas de estudio.
+
+## Panel de padres
+
+Entrada al pie de la pantalla de inicio. PIN inicial **1234** (cámbialo).
+Ves notas por nivel, preguntas más falladas, respuestas a retos y notas de misiones; pones fechas de examen,
+importas temas, añades jugadores y haces copia de seguridad del progreso.
+
+## Próximos pasos posibles
+
+- Sincronizar el progreso entre portátiles con Firebase Realtime Database.
+- Perfil de Hugo con paquetes de 2.º (`"alumno": "hugo"`).
+- Botón «generar tema» con la API gratuita de Gemini desde el HP ProDesk.
