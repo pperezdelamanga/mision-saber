@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#4f46e5">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
+<script src="firebase-config.js"></script>
 <style>
 :root{
   --bg:#f5f3ff; --card:#ffffff; --ink:#1e1b4b; --muted:#6b6b8a; --line:#e4e1f5;
@@ -170,6 +171,8 @@ body.peque .card h3{font-size:21px}
    Datos en localStorage · Paquetes de tema en paquetes/*.json
    ========================================================= */
 const CLAVE = 'mision-saber:v1';
+// identificador de este dispositivo (no se sincroniza)
+const DEV = (() => { try { let d = localStorage.getItem('mision-saber:dev'); if (!d) { d = 'd' + Math.random().toString(36).slice(2, 10); localStorage.setItem('mision-saber:dev', d); } return d; } catch (e) { return 'd0'; } })();
 const RANGOS = [
   [0, 'Aprendiz', '🌱'], [200, 'Explorador', '🧭'], [600, 'Investigador', '🔎'],
   [1200, 'Científico', '🧪'], [2500, 'Sabio', '🦉'], [5000, 'Leyenda', '🏆']
@@ -188,8 +191,8 @@ const INSIGNIAS = [
 ];
 const XP = { leer: 10, tarjetaBien: 5, tarjetaMal: 2, pregunta: 10, nivel: 50, estrella: 20, jefe: 150, reto: [30, 15, 5], mision: 120, pomodoro: 25, papel: 40 };
 const PERFILES_INICIALES = [
-  { id: 'dario', nombre: 'Darío', avatar: '🦊', curso: '5.º Primaria', peque: false },
-  { id: 'hugo', nombre: 'Hugo', avatar: '🐼', curso: '2.º Primaria', peque: true }
+  { id: 'dario', nombre: 'Darío', avatar: '🦊', curso: '5.º Primaria', peque: false, aula: 'https://aulavirtual3.educa.madrid.org/cp.legazpi.arroyomolinos/course/view.php?id=233' },
+  { id: 'hugo', nombre: 'Hugo', avatar: '🐼', curso: '2.º Primaria', peque: true, aula: 'https://aulavirtual3.educa.madrid.org/cp.legazpi.arroyomolinos/course/view.php?id=219' }
 ];
 const MIN_XP_DIA = 20;            // XP mínima para que un día cuente en la racha
 const INTERVALOS = [0, 1, 2, 4, 8, 16]; // días por caja (Leitner)
@@ -198,6 +201,11 @@ const INTERVALOS = [0, 1, 2, 4, 8, 16]; // días por caja (Leitner)
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const hoy = () => fechaISO(new Date());
+const urlSegura = u => /^https:\/\//i.test(u || '') ? u : null;
+// enlaces al aula virtual de los temas que se crearon antes de existir el campo «aula»
+const AV = 'https://aulavirtual3.educa.madrid.org/cp.legazpi.arroyomolinos/course/';
+const AULAS = { 'mat5-t3-porcentajes': AV + 'section.php?id=3527', 'cn5-t3-cuerpo': AV + 'section.php?id=3528', 'len2-t2': AV + 'view.php?id=219&section=4', 'mat2-t2': AV + 'view.php?id=219&section=19', 'cn2-t2-mundo': AV + 'view.php?id=219&section=34', 'eng2-u1-2': AV + 'view.php?id=219&section=25' };
+const aulaDe = x => urlSegura(x.aula || AULAS[x.id]);
 function fechaISO(d) { const z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; }
 function sumarDias(iso, n) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return fechaISO(d); }
 function difDias(a, b) { return Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5); }
@@ -255,22 +263,33 @@ function cargar() {
   for (const pf of PERFILES_INICIALES) {
     const ya = d.perfiles.find(p => p.id === pf.id);
     if (!ya) d.perfiles.push(Object.assign({}, pf));
-    else for (const k of ['curso', 'peque']) if (ya[k] === undefined) ya[k] = pf[k];
+    else for (const k of ['curso', 'peque', 'aula']) if (ya[k] === undefined) ya[k] = pf[k];
   }
   return d;
 }
-function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) { console.warn('No se pudo guardar', e); } pintarStats(); }
+function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) { console.warn('No se pudo guardar', e); } pintarStats(); nubeProgramar(); }
 function perfil() { return E.perfiles.find(p => p.id === E.activo) || E.perfiles[0]; }
 function P(id) {
   id = id || perfil().id;
   if (!E.progreso[id]) E.progreso[id] = { xp: 0, dias: {}, insignias: [], tarjetas: {}, niveles: {}, fallos: {}, retos: {}, misiones: {}, jefes: {}, leidos: {}, repasadas: 0, pomodoros: 0 };
   const p = E.progreso[id]; if (!p.papel) p.papel = {};
+  if (!p.xpDev) { p.xpDev = { [DEV]: p.xp || 0 }; p.diasDev = { [DEV]: Object.assign({}, p.dias || {}) }; }
+  if (!p.diasDev) p.diasDev = {};
   return p;
+}
+// XP y días = suma de lo ganado en cada dispositivo (se fusionan sin perder puntos)
+function recalcularXP(p) {
+  p.xp = Object.values(p.xpDev || {}).reduce((a, b) => a + (b || 0), 0);
+  const d = {}; for (const dev of Object.values(p.diasDev || {})) for (const [f, v] of Object.entries(dev || {})) d[f] = (d[f] || 0) + v;
+  p.dias = d;
 }
 // pid opcional: dar XP a otro jugador (lo usa el panel de padres al aprobar un reto de papel)
 function ganarXP(n, motivo, pid) {
   const p = P(pid); const activo = !pid || pid === perfil().id; const antes = rango(p.xp);
-  p.xp += n; p.dias[hoy()] = (p.dias[hoy()] || 0) + n;
+  p.xpDev[DEV] = (p.xpDev[DEV] || 0) + n;
+  if (!p.diasDev[DEV]) p.diasDev[DEV] = {};
+  p.diasDev[DEV][hoy()] = (p.diasDev[DEV][hoy()] || 0) + n;
+  recalcularXP(p);
   const r = racha(pid); if (r >= 3) darInsignia('racha-3', pid); if (r >= 7) darInsignia('racha-7', pid);
   guardar();
   if (!activo) return;
@@ -295,6 +314,129 @@ function racha(pid) {
   while ((d[f] || 0) >= MIN_XP_DIA) { n++; f = sumarDias(f, -1); }
   return n;
 }
+
+/* ---------- sincronización con Firebase (espacio de familia) ----------
+   Cada persona entra con SU cuenta de Google. La familia vive en familias/{fid}:
+     codigo                      secreto para unirse (lo crea el adulto)
+     miembros/{uid}              {codigo, email, rol}: las reglas solo dejan entrar con el código correcto
+     datos/config = {json, t}    ajustes compartidos
+     datos/progreso/{perfil} = {json, t}
+   usuarios/{uid}/familia guarda a qué familia pertenece cada cuenta.
+   Se guarda como texto JSON porque las claves internas llevan «/», que Firebase no admite.
+   Cada niño se escribe por separado, así dos portátiles a la vez no se pisan. */
+const NUBE = { usuario: null, estado: 'local', enviado: {}, timer: null, fid: null, subs: [] };
+// JSON con las claves ordenadas: así dos dispositivos generan exactamente el mismo texto y no se reenvían cambios en bucle
+function canon(v) { return JSON.stringify(v, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.keys(x).sort().reduce((o, kk) => (o[kk] = x[kk], o), {}) : x); }
+function configLocal() { return { perfiles: E.perfiles, pin: E.pin, importados: E.importados, examenes: E.examenes, vinculos: E.vinculos || {}, t: E.tConfig || 0 }; }
+function maxObj(a = {}, b = {}) { const r = Object.assign({}, a); for (const [k, v] of Object.entries(b)) r[k] = Math.max(r[k] || 0, v || 0); return r; }
+function porT(a = {}, b = {}) { const r = Object.assign({}, a); for (const [k, v] of Object.entries(b)) if (!r[k] || (v && (v.t || 0) > (r[k].t || 0))) r[k] = v; return r; }
+function fusionarProgreso(a, b) {
+  if (!a) return b; if (!b) return a;
+  const r = Object.assign({}, a, b);
+  r.xpDev = maxObj(a.xpDev, b.xpDev);
+  r.diasDev = {}; for (const d of new Set([...Object.keys(a.diasDev || {}), ...Object.keys(b.diasDev || {})])) r.diasDev[d] = maxObj((a.diasDev || {})[d], (b.diasDev || {})[d]);
+  r.insignias = [...new Set([...(a.insignias || []), ...(b.insignias || [])])].sort();
+  r.tarjetas = porT(a.tarjetas, b.tarjetas);
+  r.niveles = {}; for (const k of new Set([...Object.keys(a.niveles || {}), ...Object.keys(b.niveles || {})])) { const x = (a.niveles || {})[k] || {}, y = (b.niveles || {})[k] || {}; r.niveles[k] = { mejor: Math.max(x.mejor || 0, y.mejor || 0), estrellas: Math.max(x.estrellas || 0, y.estrellas || 0), superado: !!(x.superado || y.superado) }; }
+  r.fallos = maxObj(a.fallos, b.fallos); r.jefes = maxObj(a.jefes, b.jefes);
+  r.leidos = Object.assign({}, a.leidos, b.leidos);
+  r.retos = porT(a.retos, b.retos); r.papel = porT(a.papel, b.papel);
+  r.misiones = {}; for (const k of new Set([...Object.keys(a.misiones || {}), ...Object.keys(b.misiones || {})])) { const x = (a.misiones || {})[k], y = (b.misiones || {})[k]; if (!x || !y) { r.misiones[k] = x || y; continue; } const n = (y.t || 0) > (x.t || 0) ? y : x; r.misiones[k] = Object.assign({}, n, { pasos: (n.pasos || []).map((v, i) => !!(v || (x.pasos || [])[i] || (y.pasos || [])[i])), cumplida: !!(x.cumplida || y.cumplida) }); }
+  r.repasadas = Math.max(a.repasadas || 0, b.repasadas || 0); r.pomodoros = Math.max(a.pomodoros || 0, b.pomodoros || 0);
+  recalcularXP(r); return r;
+}
+// Ajustes: gana la versión más reciente, pero no se pierden jugadores ni temas importados que solo tenga la otra
+function fusionarConfig(remota) {
+  if (!remota) return;
+  const nueva = (remota.t || 0) > (E.tConfig || 0);
+  const gana = nueva ? remota : configLocal(), otra = nueva ? configLocal() : remota;
+  const perfiles = (gana.perfiles || []).slice(); for (const p of (otra.perfiles || [])) if (!perfiles.some(q => q.id === p.id)) perfiles.push(p);
+  E.perfiles = perfiles;
+  E.importados = Object.assign({}, otra.importados, gana.importados);
+  E.examenes = Object.assign({}, otra.examenes, gana.examenes);
+  E.vinculos = Object.assign({}, otra.vinculos, gana.vinculos);
+  if (gana.pin) E.pin = gana.pin;
+  if (nueva) E.tConfig = remota.t;
+}
+function nubeProgramar() { if (!NUBE.fid || !window.FB) return; clearTimeout(NUBE.timer); NUBE.timer = setTimeout(nubeEnviar, 700); }
+async function nubeEnviar() {
+  if (!NUBE.fid || !window.FB) return;
+  const base = 'familias/' + NUBE.fid + '/datos';
+  try {
+    const c = canon(configLocal()); if (NUBE.enviado.config !== c) { await FB.escribir(base + '/config', { json: c, t: Date.now() }); NUBE.enviado.config = c; }
+    for (const [pid, pr] of Object.entries(E.progreso)) { const j = canon(pr); if (NUBE.enviado[pid] !== j) { await FB.escribir(base + '/progreso/' + pid, { json: j, t: Date.now() }); NUBE.enviado[pid] = j; } }
+    NUBE.estado = 'ok';
+  } catch (e) { console.warn('Nube', e); NUBE.estado = 'error'; }
+  pintarStats();
+}
+// llega algo de la nube (al conectar o cuando otro dispositivo guarda)
+function nubeRecibir(tipo, pid, valor) {
+  let datos = null; try { datos = valor && valor.json ? JSON.parse(valor.json) : null; } catch (e) { return; }
+  if (!datos) { nubeProgramar(); return; }
+  if (tipo === 'config') { NUBE.enviado.config = valor.json; fusionarConfig(datos); for (const id in E.importados) PAQ[id] = E.importados[id]; }
+  else { NUBE.enviado[pid] = valor.json; E.progreso[pid] = fusionarProgreso(E.progreso[pid], datos); }
+  try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) { }
+  nubeProgramar(); // si al fusionar hay algo que la nube no tenía, se sube
+  refrescarSinMolestar();
+}
+function refrescarSinMolestar() {
+  const ocupado = document.activeElement && document.activeElement.matches('input,textarea') || (Q && Q.i < (Q.preguntas || []).length && location.hash.match(/nivel|jefe/)) || (TS && TS.i < TS.lista.length && $('#zonaTarjetas'));
+  if (ocupado) pintarStats(); else render();
+}
+window.nubeConectada = async (u) => {
+  NUBE.subs.forEach(f => f()); NUBE.subs = []; NUBE.fid = null; NUBE.enviado = {}; NUBE.codigo = null;
+  NUBE.usuario = u; NUBE.estado = u ? 'conectando' : 'local';
+  if (u) { try { const fid = await FB.leer('usuarios/' + u.uid + '/familia'); if (fid) conectarFamilia(fid); else NUBE.estado = 'sin-familia'; } catch (e) { console.warn(e); NUBE.estado = 'error'; } }
+  pintarStats(); refrescarSinMolestar();
+};
+function conectarFamilia(fid) {
+  NUBE.fid = fid; NUBE.estado = 'ok';
+  const base = 'familias/' + fid + '/datos';
+  NUBE.subs.push(FB.escuchar(base + '/config', v => { nubeRecibir('config', null, v); asignarPerfilDeCuenta(); }));
+  NUBE.subs.push(FB.escuchar(base + '/progreso', v => { v = v || {}; if (!Object.keys(v).length) nubeRecibir('progreso', null, null); for (const [pid, val] of Object.entries(v)) nubeRecibir('progreso', pid, val); }));
+  FB.leer('familias/' + fid + '/codigo').then(c => { NUBE.codigo = fid + '-' + c; if (location.hash.startsWith('#/padres')) render(); }).catch(() => { });
+}
+// si esta cuenta está vinculada a un niño, al abrir la app entra directamente como él
+function asignarPerfilDeCuenta() {
+  const pid = (E.vinculos || {})[NUBE.usuario && NUBE.usuario.uid];
+  if (pid && E.perfiles.some(p => p.id === pid) && !sessionStorage.getItem('ms-quien')) { E.activo = pid; try { sessionStorage.setItem('ms-quien', '1'); } catch (e) { } guardar(); refrescarSinMolestar(); }
+}
+const azar = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
+async function crearFamilia() {
+  const u = NUBE.usuario; if (!u) return;
+  const fid = azar(8), codigo = azar(6);
+  try {
+    await FB.escribir('familias/' + fid + '/codigo', codigo);
+    await FB.escribir('familias/' + fid + '/miembros/' + u.uid, { codigo, email: u.email || '', rol: 'adulto' });
+    await FB.escribir('usuarios/' + u.uid + '/familia', fid);
+    conectarFamilia(fid); toast('Familia creada ☁️'); render();
+  } catch (e) { alert('No se pudo crear la familia: ' + e.message); }
+}
+async function unirseFamilia(texto, perfilId) {
+  const u = NUBE.usuario; if (!u) return;
+  const m = String(texto || '').trim().toLowerCase().match(/^([a-z0-9]{8})-([a-z0-9]{6})$/);
+  if (!m) return toast('El código tiene este formato: xxxxxxxx-xxxxxx');
+  try {
+    await FB.escribir('familias/' + m[1] + '/miembros/' + u.uid, { codigo: m[2], email: u.email || '', rol: perfilId ? 'niño' : 'adulto' });
+    await FB.escribir('usuarios/' + u.uid + '/familia', m[1]);
+  } catch (e) { return alert('Código incorrecto o sin permiso. Revisa el código en el Panel de padres.'); }
+  if (perfilId) { E.vinculos = Object.assign({}, E.vinculos, { [u.uid]: perfilId }); E.activo = perfilId; E.tConfig = Date.now(); guardar(); }
+  conectarFamilia(m[1]); toast('¡Conectado con tu familia! ☁️'); render();
+}
+function vincularmeA(pid) { const u = NUBE.usuario; if (!u) return; E.vinculos = Object.assign({}, E.vinculos, { [u.uid]: pid }); E.activo = pid; E.tConfig = Date.now(); guardar(); toast('Cuenta vinculada'); render(); }
+// bloque para la pantalla de perfil (lo usan los niños desde su cuenta)
+function bloqueNubeNino() {
+  if (!window.FB) return '';
+  const u = NUBE.usuario, mio = u && (E.vinculos || {})[u.uid];
+  if (!u) return `<div class="card"><div class="row" style="justify-content:space-between"><span>☁️ Guarda tu progreso en la nube para verlo en todos los ordenadores de casa.</span><button class="btn" onclick="nubeEntrar()">Entrar con mi cuenta de Google</button></div></div>`;
+  if (!NUBE.fid) return `<div class="card"><p style="margin-top:0">☁️ Has entrado como <b>${esc(u.email || '')}</b>. Ahora únete a tu familia con el código que tiene mamá o papá (Panel de padres):</p>
+    <div class="row"><input type="text" id="codFam" placeholder="xxxxxxxx-xxxxxx" style="max-width:220px"><button class="btn" onclick="unirseFamilia($('#codFam').value, E.activo)">Unirme como ${esc(perfil().nombre)}</button></div></div>`;
+  return `<div class="card"><div class="row" style="justify-content:space-between"><span>☁️ Sincronizado con <b>${esc(u.email || '')}</b>${mio ? ` · cuenta de <b>${esc((E.perfiles.find(p => p.id === mio) || {}).nombre || mio)}</b>` : ''}</span>
+    ${mio === perfil().id ? '' : `<button class="btn sec" onclick="vincularmeA('${esc(perfil().id)}')">Esta cuenta es de ${esc(perfil().nombre)}</button>`}</div></div>`;
+}
+async function nubeEntrar() { if (!window.FB) return toast('La sincronización no está configurada'); try { await FB.entrar(); } catch (e) { alert('No se pudo iniciar sesión: ' + e.message); } }
+async function nubeSalir() { if (!window.FB || !confirm('¿Cerrar la sesión en este dispositivo? El progreso se queda guardado aquí y en la nube.')) return; await FB.salir(); }
+function nubeIcono() { return !window.FB ? '' : !NUBE.usuario || !NUBE.fid ? '<span class="pill" title="Sin sincronizar: el progreso solo está en este dispositivo">☁️✗</span>' : NUBE.estado === 'error' ? '<span class="pill" title="Error al sincronizar; se reintentará">☁️⚠</span>' : '<span class="pill" title="Sincronizado con la cuenta de la familia">☁️✓</span>'; }
 
 /* ---------- paquetes ---------- */
 let PAQ = {};
@@ -360,7 +502,7 @@ function estadoTarjeta(k) { return P().tarjetas[k] || { caja: 0, proxima: hoy() 
 function tarjetasPendientes(soloPaq) { const h = hoy(); return todasTarjetas(soloPaq).filter(x => estadoTarjeta(x.k).proxima <= h); }
 function responderTarjeta(k, sabia) {
   const s = estadoTarjeta(k); const caja = sabia ? Math.min(s.caja + 1, INTERVALOS.length - 1) : 0;
-  P().tarjetas[k] = { caja, proxima: sumarDias(hoy(), sabia ? INTERVALOS[caja] : 0) };
+  P().tarjetas[k] = { caja, proxima: sumarDias(hoy(), sabia ? INTERVALOS[caja] : 0), t: Date.now() };
   P().repasadas++; if (P().repasadas >= 50) darInsignia('tarjetas-50');
   ganarXP(sabia ? XP.tarjetaBien : XP.tarjetaMal);
 }
@@ -387,7 +529,7 @@ function planHoyBase(p) {
 /* ---------- cabecera ---------- */
 function pintarStats() {
   const p = P(); const r = rango(p.xp); const pend = tarjetasPendientes().length;
-  $('#stats').innerHTML = `
+  $('#stats').innerHTML = `${nubeIcono()}
     <span class="pill" title="Racha de días">🔥 ${racha()}</span>
     <span class="pill" title="Experiencia">${r.icono} ${p.xp} XP</span>
     <button class="pill pb" onclick="ir('#/repaso')" title="Tarjetas para hoy">🃏 ${pend}</button>
@@ -445,7 +587,7 @@ V.tema = (id) => {
   return `
   <button class="back" onclick="ir('#/')">← Mis temas</button>
   <h1>${esc(x.emoji || '📘')} ${esc(x.titulo)}</h1>
-  <div class="muted">${esc(x.asignatura)} · ${esc(x.curso || '')} · Tema ${esc(x.tema ?? '')}</div>
+  <div class="row" style="justify-content:space-between"><span class="muted">${esc(x.asignatura)} · ${esc(x.curso || '')} · Tema ${esc(x.tema ?? '')}</span>${aulaDe(x) ? `<a class="btn sec" style="text-decoration:none" href="${esc(aulaDe(x))}" target="_blank" rel="noopener">📚 Ver en el aula virtual</a>` : ''}</div>
   ${plan ? `<div class="aviso">📅 Examen ${plan.quedan === 0 ? 'hoy' : `en ${plan.quedan} día${plan.quedan > 1 ? 's' : ''}`}. ${esc(plan.texto)}</div>` : ''}
   <div class="mapa">${islas}<div class="camino"></div>
     <button class="isla jefe ${jefeOk ? '' : 'bloq'}" ${jefeOk ? `onclick="ir('#/jefe/${encodeURIComponent(x.id)}')"` : 'disabled'}>
@@ -624,7 +766,7 @@ function verPista(btn, pid, rid) {
   const r = PAQ[pid].retos.find(z => z.id === rid); const s = document.createElement('span');
   s.className = 'aviso'; s.style.margin = '0'; s.textContent = '💭 ' + r.pista; btn.replaceWith(s);
 }
-function guardarReto(k, t) { const s = P().retos[k] || {}; s.texto = t; P().retos[k] = s; try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) { } }
+function guardarReto(k, t) { const s = P().retos[k] || {}; s.texto = t; s.t = Date.now(); P().retos[k] = s; try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) { } nubeProgramar(); }
 function verSolucion(k, rid) {
   const s = P().retos[k] || {}; if (!(s.texto || '').trim()) return toast('Escribe primero tu respuesta ✍️');
   const x = PAQ[k.split('/')[0]]; const r = x.retos.find(z => z.id === rid);
@@ -632,7 +774,7 @@ function verSolucion(k, rid) {
     ${s.eval == null ? `<p><b>¿Cómo te ha salido?</b></p><div class="row"><button class="btn ok" onclick="evalReto('${esc(k)}',0)">🎯 Lo tenía</button><button class="btn gold" onclick="evalReto('${esc(k)}',1)">🤏 A medias</button><button class="btn sec" onclick="evalReto('${esc(k)}',2)">📚 Me faltaba</button></div>` : ''}`;
 }
 function evalReto(k, e) {
-  const s = P().retos[k] || {}; if (s.eval != null) return; s.eval = e; P().retos[k] = s;
+  const s = P().retos[k] || {}; if (s.eval != null) return; s.eval = e; s.t = Date.now(); P().retos[k] = s;
   ganarXP(XP.reto[e], 'Reto completado');
   const hechos = Object.values(P().retos).filter(r => r.eval != null).length; if (hechos >= 3) darInsignia('pensador');
   render();
@@ -657,9 +799,9 @@ V.mision = (pid) => {
   <div class="row">${(m.productos || []).map(p => `<button class="btn ${s.producto === p ? '' : 'sec'}" onclick="productoMision('${esc(pid)}',${esc(JSON.stringify(p))})">${esc(p)}</button>`).join('')}</div>
   <div style="margin-top:22px">${s.cumplida ? '<div class="aviso">🏆 ¡Misión cumplida! Enséñale tu trabajo a tu familia.</div>' : `<button class="btn gold" onclick="cumplirMision('${esc(pid)}')">🏆 ¡Misión cumplida!</button>`}</div>`;
 };
-function datosMision(pid) { if (!P().misiones[pid]) P().misiones[pid] = { pasos: [], notas: '', producto: '', cumplida: false }; return P().misiones[pid]; }
+function datosMision(pid) { if (!P().misiones[pid]) P().misiones[pid] = { pasos: [], notas: '', producto: '', cumplida: false }; P().misiones[pid].t = Date.now(); return P().misiones[pid]; }
 function pasoMision(pid, j, v) { datosMision(pid).pasos[j] = v; guardar(); }
-function notasMision(pid, t) { datosMision(pid).notas = t; try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) { } }
+function notasMision(pid, t) { datosMision(pid).notas = t; try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) { } nubeProgramar(); }
 function productoMision(pid, p) { datosMision(pid).producto = p; guardar(); render(); }
 function cumplirMision(pid) {
   const s = datosMision(pid); const m = PAQ[pid].mision;
@@ -721,17 +863,17 @@ function estadoPapel(x, pid) {
 }
 function retoPapelDelDia() {
   const libres = []; const st = P().papel;
-  for (const x of paquetesDelPerfil()) for (const r of retosPapel(x)) if (!st[x.id + '/' + r.id]) libres.push({ x, reto: r });
+  for (const x of paquetesDelPerfil()) for (const r of retosPapel(x)) if (!st[x.id + '/' + r.id] || st[x.id + '/' + r.id].estado === 'devuelto') libres.push({ x, reto: r });
   if (!libres.length) return null;
   const n = Math.floor(new Date(hoy() + 'T12:00:00') / 864e5);
   return libres[n % libres.length];
 }
 V.papel = (pid) => {
   const x = PAQ[pid]; if (!x) return noEncontrado(); const st = P().papel;
-  const tarjeta = r => { const k = x.id + '/' + r.id; const s = st[k] || {}; return `
+  const tarjeta = r => { const k = x.id + '/' + r.id; const s0 = st[k] || {}; const devuelto = s0.estado === 'devuelto'; const s = devuelto ? {} : s0; return `
     <div class="card" style="border-left:6px solid ${s.estado === 'aprobado' ? 'var(--ok)' : s.estado === 'pendiente' ? 'var(--gold)' : 'var(--line)'}">
       <div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(r.titulo)}</h3>
-        ${s.estado === 'aprobado' ? '<span class="tag ok">✓ Revisado</span>' : s.estado === 'pendiente' ? '<span class="tag gold">⏳ Esperando revisión</span>' : `<span class="tag">+${XP.papel} XP</span>`}</div>
+        ${s.estado === 'aprobado' ? '<span class="tag ok">✓ Revisado</span>' : s.estado === 'pendiente' ? '<span class="tag gold">⏳ Esperando revisión</span>' : devuelto ? '<span class="tag bad">↺ Repítelo</span>' : `<span class="tag">+${XP.papel} XP</span>`}</div>
       <p>${esc(r.enunciado)}</p>
       ${!s.estado ? `<div id="ph-${esc(r.id)}"><button class="btn gold" onclick="papelHecho('${esc(x.id)}','${esc(r.id)}')">✓ ¡Hecho!</button></div>` : ''}
       ${s.estado === 'pendiente' ? `<p class="muted" style="margin:0">Enséñaselo a mamá o papá para que lo revisen en el panel de padres.${s.nota ? `<br>Tu nota: «${esc(s.nota)}»` : ''}</p>` : ''}
@@ -757,15 +899,15 @@ function papelHecho(pid, rid) {
 }
 function papelEnviar(pid, rid) {
   const nota = ($('#pn-' + CSS.escape(rid)) || {}).value || '';
-  P().papel[pid + '/' + rid] = { estado: 'pendiente', fecha: hoy(), nota: nota.trim() }; guardar();
+  P().papel[pid + '/' + rid] = { estado: 'pendiente', fecha: hoy(), nota: nota.trim(), t: Date.now() }; guardar();
   toast('✏️ ¡Genial! Ahora enséñaselo a tu familia'); render();
 }
 function papelRevisar(perfilId, k, ok) {
   const st = P(perfilId).papel; if (!st[k]) return;
-  if (ok) { st[k].estado = 'aprobado'; st[k].revisado = hoy(); ganarXP(XP.papel, 'Reto sin pantalla', perfilId);
+  if (ok) { st[k].estado = 'aprobado'; st[k].revisado = hoy(); st[k].t = Date.now(); ganarXP(XP.papel, 'Reto sin pantalla', perfilId);
     if (Object.values(st).filter(v => v.estado === 'aprobado').length >= 3) darInsignia('manos', perfilId);
     toast('✓ Reto aprobado'); }
-  else { delete st[k]; toast('Devuelto para repetir'); }
+  else { st[k] = { estado: 'devuelto', t: Date.now() }; toast('Devuelto para repetir'); }
   guardar(); render();
 }
 function pendientesPapelHTML() {
@@ -830,6 +972,8 @@ V.perfil = () => {
   <div class="card"><div class="row"><span class="big" style="font-size:36px">${r.icono}</span><div><b style="font-size:20px">${r.nombre}</b><br><span class="muted">${p.xp} XP · racha de ${racha()} días · ${p.repasadas} tarjetas repasadas</span></div></div>
     <h3>Últimas 4 semanas</h3>
     <div style="display:grid;grid-template-columns:repeat(14,1fr);gap:4px">${dias.map(d => { const v = p.dias[d] || 0; return `<div title="${d}: ${v} XP" style="aspect-ratio:1;border-radius:5px;background:${v >= MIN_XP_DIA ? (v >= 100 ? 'var(--pri)' : '#a5b4fc') : v ? '#e0e7ff' : 'var(--line)'}"></div>`; }).join('')}</div></div>
+  ${bloqueNubeNino()}
+  ${urlSegura(perfil().aula) ? `<a class="btn sec" style="text-decoration:none" href="${esc(perfil().aula)}" target="_blank" rel="noopener">📚 Mi aula virtual</a>` : ''}
   <h2>Insignias</h2>
   <div class="insignias">${INSIGNIAS.map(([id, ic, n, d]) => `<div class="insignia ${p.insignias.includes(id) ? '' : 'no'}"><div class="i">${ic}</div><b>${n}</b><small>${d}</small></div>`).join('')}</div>
   ${E.perfiles.length > 1 ? `<h2>Cambiar de jugador</h2><div class="row">${E.perfiles.map(q => `<button class="btn ${q.id === E.activo ? '' : 'sec'}" onclick="elegirPerfil('${esc(q.id)}')">${esc(q.avatar)} ${esc(q.nombre)}</button>`).join('')}</div>` : ''}`;
@@ -857,6 +1001,13 @@ V.padres = () => {
     for (const [pid, m] of Object.entries(pr.misiones)) if (PAQ[pid] && (m.notas || m.cumplida)) items.push(`<li><b>Misión: ${esc(PAQ[pid].mision.titulo)}</b> ${m.cumplida ? '<span class="tag ok">Cumplida</span>' : ''} ${m.producto ? `<span class="tag">${esc(m.producto)}</span>` : ''}<br>${esc(m.notas || '')}</li>`);
     return items.length ? `<h3>${esc(pf.nombre)}</h3><ul>${items.join('')}</ul>` : ''; }).join('') || '<p class="muted">Todavía no hay respuestas.</p>';
   return `<button class="back" onclick="ir('#/')">← Inicio</button><h1>👪 Panel de padres</h1>
+  <h2>☁️ Sincronización</h2><div class="card">${!window.FB ? '<span class="muted">La sincronización no está configurada (falta firebase-config.js).</span>' : !NUBE.usuario ? `<div class="row" style="justify-content:space-between"><span>El progreso solo está en <b>este dispositivo</b>. Entra con tu cuenta de Google para crear el espacio de la familia.</span><button class="btn" onclick="nubeEntrar()">Entrar con Google</button></div>`
+  : !NUBE.fid ? `<p style="margin-top:0">Has entrado como <b>${esc(NUBE.usuario.email || '')}</b>, pero esta cuenta aún no pertenece a ninguna familia.</p>
+      <div class="row"><button class="btn" onclick="crearFamilia()">Crear la familia</button><span class="muted">o únete a una existente:</span><input type="text" id="codFamP" placeholder="xxxxxxxx-xxxxxx" style="max-width:200px"><button class="btn sec" onclick="unirseFamilia($('#codFamP').value)">Unirme</button></div>`
+  : `<div class="row" style="justify-content:space-between"><span>✓ Sincronizado con <b>${esc(NUBE.usuario.email || '')}</b>.</span><button class="btn sec" onclick="nubeSalir()">Cerrar sesión aquí</button></div>
+     <div class="aviso"><b>Código de la familia:</b> <code style="font-size:18px;user-select:all">${esc(NUBE.codigo || '…')}</code><br>
+     En el ordenador de cada niño: Mi perfil → <i>Entrar con mi cuenta de Google</i> → escribe este código. Solo hace falta una vez por cuenta.</div>
+     ${Object.keys(E.vinculos || {}).length ? `<p class="muted" style="margin-bottom:0">Cuentas vinculadas: ${Object.values(E.vinculos).map(pid => esc((E.perfiles.find(p => p.id === pid) || {}).nombre || pid)).join(', ')}</p>` : ''}`}</div>
   <h2>✏️ Retos sin pantalla por revisar</h2>${pendientesPapelHTML()}
   <h2>Progreso</h2><div class="card" style="overflow-x:auto"><table class="prog"><tr><th>Niño</th><th>Tema</th><th>Niveles (mejor nota)</th><th>Preguntas más falladas</th></tr>${filasProg}</table></div>
   <h2>Respuestas a retos y misiones</h2><div class="card">${retosTxt}</div>
@@ -864,35 +1015,35 @@ V.padres = () => {
   <div class="card"><table class="prog"><tr><th>Tema</th><th>Para</th><th>Fecha de examen</th><th></th></tr>
     ${paqs.map(x => `<tr><td>${esc(x.emoji || '')} <b>${esc(x.titulo)}</b><br><span class="muted">${esc(x.asignatura)} · ${E.importados[x.id] ? 'importado' : 'del servidor'}</span></td>
       <td>${esc(E.perfiles.find(p => p.id === x.alumno)?.nombre || x.alumno || 'todos')}</td>
-      <td><input type="date" value="${esc(examenDe(x) || '')}" onchange="E.examenes['${esc(x.id)}']=this.value||undefined;guardar();toast('Fecha guardada')"></td>
+      <td><input type="date" value="${esc(examenDe(x) || '')}" onchange="E.examenes['${esc(x.id)}']=this.value||undefined;E.tConfig=Date.now();guardar();toast('Fecha guardada')"></td>
       <td><div class="row" style="gap:6px"><button class="btn sec" title="Imprimir ficha, tarjetas o soluciones" onclick="ir('#/imprimir/${encodeURIComponent(x.id)}/ficha')">🖨️ Imprimir</button>${E.importados[x.id] ? `<button class="btn bad" onclick="borrarPaquete('${esc(x.id)}')">Quitar</button>` : ''}</div></td></tr>`).join('')}</table>
     <h3>Importar un paquete de tema (.json)</h3>
     <input type="file" accept=".json,application/json" multiple onchange="importarPaquetes(this.files)">
     <p class="muted" style="font-size:14px">Para que aparezca en todos los ordenadores, súbelo a la carpeta <code>paquetes/</code> del repositorio y añádelo a <code>indice.json</code>.</p></div>
   <h2>Jugadores</h2>
-  <div class="card">${E.perfiles.map(p => `<div class="row" style="margin:6px 0"><span class="perfil-av">${esc(p.avatar)}</span><b>${esc(p.nombre)}</b><span class="muted">${esc(p.curso || '')} · id: ${esc(p.id)}</span><label class="row" style="gap:6px;font-size:14px"><input type="checkbox" ${p.peque ? 'checked' : ''} onchange="E.perfiles.find(z=>z.id==='${esc(p.id)}').peque=this.checked;guardar();aplicarModo()">letra grande y voz</label>${p.id === E.activo ? '<span class="tag ok">activo</span>' : `<button class="btn sec" onclick="E.activo='${esc(p.id)}';guardar();render()">Activar</button>`}</div>`).join('')}
+  <div class="card">${E.perfiles.map(p => `<div class="row" style="margin:6px 0"><span class="perfil-av">${esc(p.avatar)}</span><b>${esc(p.nombre)}</b><span class="muted">${esc(p.curso || '')} · id: ${esc(p.id)}</span>${urlSegura(p.aula) ? `<a href="${esc(p.aula)}" target="_blank" rel="noopener">📚 Aula virtual</a>` : ''}<input type="text" placeholder="Enlace a su aula virtual (https://…)" value="${esc(p.aula || '')}" style="max-width:340px;font-size:14px;padding:6px 10px" onchange="if(this.value&&!urlSegura(this.value))return toast('Debe empezar por https://');E.perfiles.find(z=>z.id==='${esc(p.id)}').aula=this.value.trim();E.tConfig=Date.now();guardar();render()"><label class="row" style="gap:6px;font-size:14px"><input type="checkbox" ${p.peque ? 'checked' : ''} onchange="E.perfiles.find(z=>z.id==='${esc(p.id)}').peque=this.checked;E.tConfig=Date.now();guardar();aplicarModo()">letra grande y voz</label>${p.id === E.activo ? '<span class="tag ok">activo</span>' : `<button class="btn sec" onclick="E.activo='${esc(p.id)}';guardar();render()">Activar</button>`}</div>`).join('')}
     <h3>Añadir jugador</h3><div class="row"><input type="text" id="nNombre" placeholder="Nombre" style="flex:2"><input type="text" id="nId" placeholder="id (ej. lucia)" style="flex:1"><input type="text" id="nCurso" placeholder="Curso" style="flex:1"><input type="text" id="nAv" placeholder="🐯" style="width:70px"><button class="btn" onclick="nuevoPerfil()">Añadir</button></div>
     <label class="check"><input type="checkbox" id="nPeque"><span>Letra grande y lectura en voz alta (primeros cursos)</span></label>
     <p class="muted" style="font-size:14px">El id debe coincidir con el campo «alumno» de sus paquetes.</p></div>
   <h2>Copia de seguridad y ajustes</h2>
   <div class="card"><div class="row"><button class="btn sec" onclick="exportar()">⬇ Descargar progreso</button><label class="btn sec">⬆ Restaurar progreso<input type="file" accept=".json" hidden onchange="restaurar(this.files[0])"></label></div>
-    <h3>Cambiar PIN</h3><div class="row"><input type="password" id="nPin" placeholder="Nuevo PIN" style="max-width:200px"><button class="btn" onclick="const v=$('#nPin').value.trim();if(v.length<4)return toast('Mínimo 4 cifras');E.pin=v;guardar();toast('PIN cambiado')">Guardar</button></div></div>`;
+    <h3>Cambiar PIN</h3><div class="row"><input type="password" id="nPin" placeholder="Nuevo PIN" style="max-width:200px"><button class="btn" onclick="const v=$('#nPin').value.trim();if(v.length<4)return toast('Mínimo 4 cifras');E.pin=v;E.tConfig=Date.now();guardar();toast('PIN cambiado')">Guardar</button></div></div>`;
 };
 function entrarPadres() { if ($('#pin').value === E.pin) { PADRES_OK = true; render(); } else toast('PIN incorrecto'); }
 async function importarPaquetes(files) {
   for (const f of files) {
     try { const p = JSON.parse(await f.text()); const err = validar(p);
       if (err.length) { alert(`«${f.name}» tiene errores:\n\n- ` + err.slice(0, 12).join('\n- ')); continue; }
-      E.importados[p.id] = p; PAQ[p.id] = p; toast(`Importado: ${p.titulo}`);
+      E.importados[p.id] = p; PAQ[p.id] = p; toast(`Importado: ${p.titulo}`); E.tConfig = Date.now();
     } catch (e) { alert(`«${f.name}» no es un JSON válido: ${e.message}`); }
   }
   guardar(); render();
 }
-function borrarPaquete(id) { if (!confirm('¿Quitar este tema importado? El progreso se conserva.')) return; delete E.importados[id]; delete PAQ[id]; guardar(); cargarPaquetes().then(render); }
+function borrarPaquete(id) { if (!confirm('¿Quitar este tema importado? El progreso se conserva.')) return; delete E.importados[id]; delete PAQ[id]; E.tConfig = Date.now(); guardar(); cargarPaquetes().then(render); }
 function nuevoPerfil() {
   const nombre = $('#nNombre').value.trim(); const id = textoNormal($('#nId').value || nombre).replace(/ /g, '-'); const av = $('#nAv').value.trim() || '🐼';
   if (!nombre || !id) return toast('Pon nombre e id'); if (E.perfiles.some(p => p.id === id)) return toast('Ese id ya existe');
-  E.perfiles.push({ id, nombre, avatar: av, curso: $('#nCurso').value.trim(), peque: $('#nPeque').checked }); guardar(); render();
+  E.perfiles.push({ id, nombre, avatar: av, curso: $('#nCurso').value.trim(), peque: $('#nPeque').checked }); E.tConfig = Date.now(); guardar(); render();
 }
 function exportar() {
   const b = new Blob([JSON.stringify(E, null, 1)], { type: 'application/json' });
@@ -931,6 +1082,30 @@ document.addEventListener('keydown', e => {
   await cargarPaquetes(); render();
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => { });
 })();
+</script>
+<script type="module">
+/* Conexión con Firebase (solo si firebase-config.js tiene datos). Si no, la app funciona solo en este dispositivo. */
+const cfg = window.FIREBASE_CONFIG;
+if (cfg && cfg.apiKey && !/PEGA/.test(cfg.apiKey)) {
+  try {
+    const U = 'https://www.gstatic.com/firebasejs/10.12.2/';
+    const [{ initializeApp }, A, D] = await Promise.all([import(U + 'firebase-app.js'), import(U + 'firebase-auth.js'), import(U + 'firebase-database.js')]);
+    const app = initializeApp(cfg), auth = A.getAuth(app), db = D.getDatabase(app);
+    window.FB = {
+      entrar: async () => {
+        const pr = new A.GoogleAuthProvider(); pr.setCustomParameters({ prompt: 'select_account' });
+        try { await A.signInWithPopup(auth, pr); }
+        catch (e) { if (/popup/.test(e.code || '')) await A.signInWithRedirect(auth, pr); else throw e; }
+      },
+      salir: () => A.signOut(auth),
+      leer: async ruta => (await D.get(D.ref(db, ruta))).val(),
+      escribir: (ruta, valor) => D.set(D.ref(db, ruta), valor),
+      escuchar: (ruta, cb) => D.onValue(D.ref(db, ruta), sn => cb(sn.val()))
+    };
+    A.onAuthStateChanged(auth, u => window.nubeConectada(u ? { uid: u.uid, email: u.email } : null));
+    window.pintarStats && window.pintarStats();
+  } catch (e) { console.warn('Firebase no disponible', e); }
+}
 </script>
 </body>
 </html>

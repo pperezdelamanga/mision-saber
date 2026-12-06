@@ -2,7 +2,7 @@
 // La app se guarda para funcionar sin conexión. Los paquetes de temas se piden
 // primero a la red (para ver los temas nuevos) y, si no hay conexión, se usan los guardados.
 // Rutas relativas: funciona igual en la raíz o en /mision-saber/ de GitHub Pages.
-const VERSION = 'mision-saber-v1';
+const VERSION = 'mision-saber-v2';
 const BASICOS = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -16,7 +16,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  const esPaquete = url.pathname.includes('/paquetes/');
+  const esPaquete = url.pathname.includes('/paquetes/') || url.pathname.endsWith('firebase-config.js');
   if (esPaquete || e.request.mode === 'navigate') {
     // red primero
     e.respondWith(fetch(e.request).then(r => {

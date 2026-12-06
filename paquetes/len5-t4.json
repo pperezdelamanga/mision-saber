@@ -1,0 +1,716 @@
+{
+  "formato": 1,
+  "id": "len5-t4",
+  "alumno": "dario",
+  "curso": "5.º Primaria",
+  "asignatura": "Lengua",
+  "tema": 4,
+  "titulo": "Descripciones, adjetivos y puntuación",
+  "emoji": "✍️",
+  "aula": "https://aulavirtual3.educa.madrid.org/cp.legazpi.arroyomolinos/course/section.php?id=3526",
+  "niveles": [
+    {
+      "id": "descripcion",
+      "titulo": "La descripción",
+      "resumen": "**Describir** es explicar cómo es una persona, un animal, un objeto o un lugar, para que quien lo lea pueda imaginarlo.\n\n### Describir a una persona\n- **Rasgos físicos:** cómo es por fuera (estatura, pelo, ojos, ropa…).\n- **Carácter:** cómo es por dentro, su forma de ser (alegre, tímido, generoso…).\n\n### Trucos para una buena descripción\n1. Ve **de lo general a lo particular**: primero el aspecto general y luego los detalles.\n2. Sigue un **orden** (de arriba abajo, de fuera hacia dentro, de lejos a cerca).\n3. Usa muchos **adjetivos** y **comparaciones** («sus ojos son verdes como las aceitunas»).",
+      "esquema": {
+        "texto": "La descripción",
+        "hijos": [
+          {
+            "texto": "De personas",
+            "hijos": [
+              {
+                "texto": "Rasgos físicos"
+              },
+              {
+                "texto": "Carácter"
+              }
+            ]
+          },
+          {
+            "texto": "De lugares, objetos, animales"
+          },
+          {
+            "texto": "Trucos",
+            "hijos": [
+              {
+                "texto": "De lo general a lo particular"
+              },
+              {
+                "texto": "Seguir un orden"
+              },
+              {
+                "texto": "Adjetivos y comparaciones"
+              }
+            ]
+          }
+        ]
+      },
+      "tarjetas": [
+        {
+          "id": "de-t1",
+          "frente": "¿Qué es describir?",
+          "reverso": "Explicar cómo es alguien o algo para que otra persona pueda imaginarlo."
+        },
+        {
+          "id": "de-t2",
+          "frente": "¿Qué dos aspectos se describen de una persona?",
+          "reverso": "Los rasgos físicos y el carácter."
+        },
+        {
+          "id": "de-t3",
+          "frente": "¿En qué orden conviene describir?",
+          "reverso": "De lo general a lo particular, siguiendo un orden (de arriba abajo, de lejos a cerca…)."
+        },
+        {
+          "id": "de-t4",
+          "frente": "«Es generoso y algo despistado». ¿Rasgos físicos o carácter?",
+          "reverso": "Carácter."
+        },
+        {
+          "id": "de-t5",
+          "frente": "¿Qué palabras son las protagonistas de una descripción?",
+          "reverso": "Los adjetivos (y las comparaciones)."
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "de-q1",
+          "tipo": "test",
+          "enunciado": "«Tiene el pelo rizado y los ojos castaños». ¿Qué estamos describiendo?",
+          "opciones": [
+            "Rasgos físicos",
+            "Carácter",
+            "Un lugar"
+          ],
+          "correcta": 0,
+          "explicacion": "Cómo es por fuera: rasgos físicos."
+        },
+        {
+          "id": "de-q2",
+          "tipo": "test",
+          "enunciado": "¿Cuál de estas frases describe el carácter?",
+          "opciones": [
+            "Es muy alto",
+            "Siempre ayuda a sus amigos",
+            "Lleva gafas"
+          ],
+          "correcta": 1,
+          "explicacion": "Ayudar a los demás habla de su forma de ser."
+        },
+        {
+          "id": "de-q3",
+          "tipo": "test",
+          "enunciado": "«La luna brillaba como una moneda de plata». ¿Qué recurso se usa?",
+          "opciones": [
+            "Una comparación",
+            "Una pregunta",
+            "Un diálogo"
+          ],
+          "correcta": 0,
+          "explicacion": "Compara la luna con una moneda usando «como»."
+        },
+        {
+          "id": "de-q4",
+          "tipo": "ordenar",
+          "enunciado": "Ordena esta descripción de lo general a lo particular.",
+          "items": [
+            "Mi abuela es una mujer bajita y risueña.",
+            "Tiene el pelo blanco recogido en un moño.",
+            "En la nariz lleva unas gafas redondas de color rojo."
+          ],
+          "explicacion": "Primero la impresión general, luego detalles cada vez más concretos."
+        },
+        {
+          "id": "de-q5",
+          "tipo": "vf",
+          "enunciado": "En una buena descripción conviene saltar de un detalle a otro sin orden.",
+          "correcta": false,
+          "explicacion": "Hay que seguir un orden para que el lector lo imagine bien."
+        }
+      ]
+    },
+    {
+      "id": "adjetivos",
+      "titulo": "El adjetivo",
+      "resumen": "El **adjetivo** es la palabra que acompaña al **sustantivo** y dice cómo es o qué cualidades tiene: *perro* **juguetón**, *casa* **antigua**.\n\nEl adjetivo **concuerda** con el sustantivo en **género** (masculino o femenino) y **número** (singular o plural): *niño alto* → *niñas altas*.\n\n### Una o dos terminaciones\n- **Dos terminaciones:** cambian para el masculino y el femenino: alto / alta, trabajador / trabajadora.\n- **Una terminación:** son iguales en masculino y femenino: feliz, amable, ágil, veloz, paciente, verde.",
+      "esquema": {
+        "texto": "El adjetivo",
+        "hijos": [
+          {
+            "texto": "Dice cómo es el sustantivo"
+          },
+          {
+            "texto": "Concuerda",
+            "hijos": [
+              {
+                "texto": "Género"
+              },
+              {
+                "texto": "Número"
+              }
+            ]
+          },
+          {
+            "texto": "Terminaciones",
+            "hijos": [
+              {
+                "texto": "Dos: alto / alta"
+              },
+              {
+                "texto": "Una: feliz, ágil"
+              }
+            ]
+          }
+        ]
+      },
+      "tarjetas": [
+        {
+          "id": "ad-t1",
+          "frente": "¿Qué es un adjetivo?",
+          "reverso": "La palabra que acompaña al sustantivo y dice cómo es."
+        },
+        {
+          "id": "ad-t2",
+          "frente": "¿En qué concuerda el adjetivo con el sustantivo?",
+          "reverso": "En género y número."
+        },
+        {
+          "id": "ad-t3",
+          "frente": "Adjetivo de dos terminaciones",
+          "reverso": "Cambia en masculino y femenino: rápido / rápida."
+        },
+        {
+          "id": "ad-t4",
+          "frente": "Adjetivo de una terminación",
+          "reverso": "Igual en masculino y femenino: feliz, amable, ágil."
+        },
+        {
+          "id": "ad-t5",
+          "frente": "¿«Veraz» tiene una o dos terminaciones?",
+          "reverso": "Una: hombre veraz, mujer veraz."
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "ad-q1",
+          "tipo": "test",
+          "enunciado": "¿Cuál es el adjetivo en «Compré una bicicleta nueva»?",
+          "opciones": [
+            "Compré",
+            "bicicleta",
+            "nueva"
+          ],
+          "correcta": 2,
+          "explicacion": "«Nueva» dice cómo es la bicicleta."
+        },
+        {
+          "id": "ad-q2",
+          "tipo": "test",
+          "enunciado": "¿Cuál de estos adjetivos tiene una sola terminación?",
+          "opciones": [
+            "inquieto",
+            "paciente",
+            "salado"
+          ],
+          "correcta": 1,
+          "explicacion": "Paciente vale igual para masculino y femenino."
+        },
+        {
+          "id": "ad-q3",
+          "tipo": "test",
+          "enunciado": "¿Cuál de estos adjetivos tiene dos terminaciones?",
+          "opciones": [
+            "ágil",
+            "agresivo",
+            "normal"
+          ],
+          "correcta": 1,
+          "explicacion": "Agresivo / agresiva."
+        },
+        {
+          "id": "ad-q4",
+          "tipo": "respuesta",
+          "enunciado": "Cambia a femenino plural: «niño trabajador» → «niñas …»",
+          "respuestas": [
+            "trabajadoras"
+          ],
+          "explicacion": "Concuerda en género (femenino) y número (plural)."
+        },
+        {
+          "id": "ad-q5",
+          "tipo": "vf",
+          "enunciado": "En «las montañas nevada» hay un error de concordancia.",
+          "correcta": true,
+          "explicacion": "Debe ser «las montañas nevadas» (plural)."
+        },
+        {
+          "id": "ad-q6",
+          "tipo": "test",
+          "enunciado": "«Un gato … y una gata …». ¿Qué adjetivo sirve igual para los dos?",
+          "opciones": [
+            "veloz",
+            "gordo",
+            "travieso"
+          ],
+          "correcta": 0,
+          "explicacion": "Veloz es de una terminación."
+        }
+      ]
+    },
+    {
+      "id": "grados",
+      "titulo": "Grados del adjetivo",
+      "resumen": "El adjetivo puede expresar la cualidad con distinta intensidad:\n\n- **Positivo:** la cualidad sin más: *Leo es* **alto**.\n- **Comparativo:** compara dos cosas.\n    - de **superioridad**: **más** alto **que**\n    - de **igualdad**: **tan** alto **como**\n    - de **inferioridad**: **menos** alto **que**\n- **Superlativo:** la cualidad en grado máximo: **altísimo**, **muy** alto.\n\n### Formas especiales\nbueno → **mejor** / **óptimo** · malo → **peor** / **pésimo** · grande → **mayor** / **máximo** · pequeño → **menor** / **mínimo**",
+      "esquema": {
+        "texto": "Grados del adjetivo",
+        "hijos": [
+          {
+            "texto": "Positivo: alto"
+          },
+          {
+            "texto": "Comparativo",
+            "hijos": [
+              {
+                "texto": "Superioridad: más… que"
+              },
+              {
+                "texto": "Igualdad: tan… como"
+              },
+              {
+                "texto": "Inferioridad: menos… que"
+              }
+            ]
+          },
+          {
+            "texto": "Superlativo",
+            "hijos": [
+              {
+                "texto": "-ísimo / muy"
+              }
+            ]
+          },
+          {
+            "texto": "Especiales: mejor, peor…"
+          }
+        ]
+      },
+      "tarjetas": [
+        {
+          "id": "gr-t1",
+          "frente": "¿Cuáles son los grados del adjetivo?",
+          "reverso": "Positivo, comparativo y superlativo."
+        },
+        {
+          "id": "gr-t2",
+          "frente": "Comparativo de superioridad de «rápido»",
+          "reverso": "más rápido que"
+        },
+        {
+          "id": "gr-t3",
+          "frente": "Comparativo de igualdad de «listo»",
+          "reverso": "tan listo como"
+        },
+        {
+          "id": "gr-t4",
+          "frente": "Superlativo de «fácil»",
+          "reverso": "facilísimo / muy fácil"
+        },
+        {
+          "id": "gr-t5",
+          "frente": "Comparativo especial de «bueno» y «malo»",
+          "reverso": "mejor y peor"
+        },
+        {
+          "id": "gr-t6",
+          "frente": "Superlativo especial de «pequeño»",
+          "reverso": "mínimo"
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "gr-q1",
+          "tipo": "test",
+          "enunciado": "«Este examen es tan difícil como el anterior». ¿Qué grado es?",
+          "opciones": [
+            "Comparativo de igualdad",
+            "Superlativo",
+            "Positivo"
+          ],
+          "correcta": 0,
+          "explicacion": "tan… como = igualdad."
+        },
+        {
+          "id": "gr-q2",
+          "tipo": "test",
+          "enunciado": "«La película fue aburridísima». ¿Qué grado es?",
+          "opciones": [
+            "Comparativo de inferioridad",
+            "Superlativo",
+            "Positivo"
+          ],
+          "correcta": 1,
+          "explicacion": "-ísimo indica superlativo."
+        },
+        {
+          "id": "gr-q3",
+          "tipo": "respuesta",
+          "enunciado": "Escribe el superlativo de «interesante» terminado en -ísimo.",
+          "respuestas": [
+            "interesantisimo",
+            "interesantisima"
+          ],
+          "explicacion": "Interesantísimo."
+        },
+        {
+          "id": "gr-q4",
+          "tipo": "test",
+          "enunciado": "Completa: «Mi hermano es … que yo» (grande, en forma especial).",
+          "opciones": [
+            "mayor",
+            "máximo",
+            "más grandísimo"
+          ],
+          "correcta": 0,
+          "explicacion": "El comparativo especial de grande es mayor."
+        },
+        {
+          "id": "gr-q5",
+          "tipo": "test",
+          "enunciado": "«El zumo está menos frío que el agua». ¿Qué grado es?",
+          "opciones": [
+            "Comparativo de inferioridad",
+            "Comparativo de superioridad",
+            "Superlativo"
+          ],
+          "correcta": 0,
+          "explicacion": "menos… que = inferioridad."
+        },
+        {
+          "id": "gr-q6",
+          "tipo": "vf",
+          "enunciado": "«Muy alto» y «altísimo» son el mismo grado del adjetivo.",
+          "correcta": true,
+          "explicacion": "Los dos son superlativos."
+        }
+      ]
+    },
+    {
+      "id": "sinonimos",
+      "titulo": "Sinónimos y antónimos",
+      "resumen": "- **Sinónimos:** palabras con un significado igual o muy parecido: *cambio* → **modificación**; *veloz* → **rápido**; *atemorizar* → **asustar**.\n- **Antónimos:** palabras con significado **contrario**: *apagar* ↔ **encender**; *salir* ↔ **entrar**; *valiente* ↔ **cobarde**.\n\nUsar sinónimos evita **repetir** palabras y hace los textos (¡y las descripciones!) más ricos. El **diccionario** y el diccionario de sinónimos te ayudan a encontrarlos.\n\nAlgunos antónimos se forman con **prefijos**: feliz → **in**feliz, posible → **im**posible, ordenado → **des**ordenado.",
+      "esquema": {
+        "texto": "Sinónimos y antónimos",
+        "hijos": [
+          {
+            "texto": "Sinónimos: igual significado",
+            "hijos": [
+              {
+                "texto": "veloz = rápido"
+              }
+            ]
+          },
+          {
+            "texto": "Antónimos: significado contrario",
+            "hijos": [
+              {
+                "texto": "encender ↔ apagar"
+              },
+              {
+                "texto": "Con prefijos: in-, im-, des-"
+              }
+            ]
+          }
+        ]
+      },
+      "tarjetas": [
+        {
+          "id": "sa-t1",
+          "frente": "Sinónimo de «atemorizar»",
+          "reverso": "asustar (también espantar, amedrentar)"
+        },
+        {
+          "id": "sa-t2",
+          "frente": "Antónimo de «atemorizar»",
+          "reverso": "tranquilizar (también calmar)"
+        },
+        {
+          "id": "sa-t3",
+          "frente": "¿Para qué sirven los sinónimos al escribir?",
+          "reverso": "Para no repetir palabras y enriquecer el texto."
+        },
+        {
+          "id": "sa-t4",
+          "frente": "Antónimo de «ordenado» con prefijo",
+          "reverso": "desordenado"
+        },
+        {
+          "id": "sa-t5",
+          "frente": "Sinónimo de «barranco»",
+          "reverso": "precipicio (también despeñadero)"
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "sa-q1",
+          "tipo": "test",
+          "enunciado": "Sinónimo de «comenzar»:",
+          "opciones": [
+            "empezar",
+            "terminar",
+            "seguir"
+          ],
+          "correcta": 0,
+          "explicacion": "Comenzar = empezar."
+        },
+        {
+          "id": "sa-q2",
+          "tipo": "test",
+          "enunciado": "Antónimo de «generoso»:",
+          "opciones": [
+            "amable",
+            "tacaño",
+            "simpático"
+          ],
+          "correcta": 1,
+          "explicacion": "Lo contrario de generoso es tacaño."
+        },
+        {
+          "id": "sa-q3",
+          "tipo": "respuesta",
+          "enunciado": "Escribe el antónimo de «posible» con un prefijo.",
+          "respuestas": [
+            "imposible"
+          ],
+          "explicacion": "im- + posible."
+        },
+        {
+          "id": "sa-q4",
+          "tipo": "test",
+          "enunciado": "¿Qué pareja NO son sinónimos?",
+          "opciones": [
+            "alegre – contento",
+            "hablar – callar",
+            "bonito – precioso"
+          ],
+          "correcta": 1,
+          "explicacion": "Hablar y callar son antónimos."
+        },
+        {
+          "id": "sa-q5",
+          "tipo": "test",
+          "enunciado": "En «La bruja aviva el fuego», un sinónimo de «aviva» es…",
+          "opciones": [
+            "atiza",
+            "apaga",
+            "moja"
+          ],
+          "correcta": 0,
+          "explicacion": "Avivar = atizar el fuego; apagar sería el antónimo."
+        }
+      ]
+    },
+    {
+      "id": "puntuacion",
+      "titulo": "El punto y la coma",
+      "resumen": "### El punto\n- **Punto y seguido:** separa oraciones dentro del mismo párrafo.\n- **Punto y aparte:** termina un párrafo; seguimos en otra línea.\n- **Punto final:** cierra el texto.\n- Después de punto, siempre **mayúscula**.\n\n### La coma\nIndica una pausa breve. Se usa:\n- En las **enumeraciones**: *Compré pan, leche, huevos y fruta.* (¡No se pone coma antes de «y»!)\n- Para separar el **vocativo** (a quien hablamos): *Darío, ven un momento.*\n- Para separar una **explicación**: *Madrid, la capital de España, tiene clima continental.*",
+      "esquema": {
+        "texto": "Puntuación",
+        "hijos": [
+          {
+            "texto": "Punto",
+            "hijos": [
+              {
+                "texto": "Y seguido"
+              },
+              {
+                "texto": "Y aparte"
+              },
+              {
+                "texto": "Final"
+              },
+              {
+                "texto": "Después: mayúscula"
+              }
+            ]
+          },
+          {
+            "texto": "Coma",
+            "hijos": [
+              {
+                "texto": "Enumeraciones"
+              },
+              {
+                "texto": "Vocativo"
+              },
+              {
+                "texto": "Explicaciones"
+              }
+            ]
+          }
+        ]
+      },
+      "tarjetas": [
+        {
+          "id": "pu-t1",
+          "frente": "Tipos de punto",
+          "reverso": "Punto y seguido, punto y aparte y punto final."
+        },
+        {
+          "id": "pu-t2",
+          "frente": "¿Qué se escribe después de un punto?",
+          "reverso": "Mayúscula."
+        },
+        {
+          "id": "pu-t3",
+          "frente": "Tres usos de la coma",
+          "reverso": "Enumeraciones, vocativo y explicaciones."
+        },
+        {
+          "id": "pu-t4",
+          "frente": "¿Se pone coma antes de «y» en una enumeración?",
+          "reverso": "No: «pan, leche y fruta»."
+        },
+        {
+          "id": "pu-t5",
+          "frente": "¿Qué es el vocativo?",
+          "reverso": "El nombre de la persona a quien hablamos; va separado por coma: «Hugo, ven»."
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "pu-q1",
+          "tipo": "test",
+          "enunciado": "¿Qué frase está bien puntuada?",
+          "opciones": [
+            "Hugo ven a cenar.",
+            "Hugo, ven a cenar.",
+            "Hugo ven, a cenar."
+          ],
+          "correcta": 1,
+          "explicacion": "El vocativo «Hugo» se separa con coma."
+        },
+        {
+          "id": "pu-q2",
+          "tipo": "test",
+          "enunciado": "¿Qué enumeración está bien escrita?",
+          "opciones": [
+            "Me gustan las peras, las uvas, y los kiwis.",
+            "Me gustan las peras, las uvas y los kiwis.",
+            "Me gustan las peras las uvas y los kiwis."
+          ],
+          "correcta": 1,
+          "explicacion": "Comas entre los elementos, pero no antes de «y»."
+        },
+        {
+          "id": "pu-q3",
+          "tipo": "test",
+          "enunciado": "Para empezar un párrafo nuevo usamos…",
+          "opciones": [
+            "punto y seguido",
+            "punto y aparte",
+            "coma"
+          ],
+          "correcta": 1,
+          "explicacion": "El punto y aparte cierra un párrafo."
+        },
+        {
+          "id": "pu-q4",
+          "tipo": "vf",
+          "enunciado": "En «Toledo, una ciudad muy antigua, está junto al Tajo», las comas encierran una explicación.",
+          "correcta": true,
+          "explicacion": "«Una ciudad muy antigua» explica qué es Toledo."
+        },
+        {
+          "id": "pu-q5",
+          "tipo": "test",
+          "enunciado": "«me levanté tarde. perdí el autobús». ¿Qué falla?",
+          "opciones": [
+            "Faltan mayúsculas después del punto y al principio",
+            "Sobran los puntos",
+            "Falta una coma"
+          ],
+          "correcta": 0,
+          "explicacion": "Debe ser: «Me levanté tarde. Perdí el autobús»."
+        }
+      ]
+    }
+  ],
+  "retos": [
+    {
+      "id": "l4-r1",
+      "titulo": "Retrato misterioso",
+      "enunciado": "Describe a un personaje famoso de libro o película (rasgos físicos y carácter) sin decir su nombre, en 5 o 6 líneas. Usa al menos un comparativo y un superlativo. ¿Lo adivinará tu familia?",
+      "pista": "Empieza por lo general y termina con un detalle que lo delate.",
+      "solucion": "Respuesta libre. Comprobad que hay rasgos físicos, carácter, un comparativo (más/menos/tan… que/como) y un superlativo (-ísimo o muy)."
+    },
+    {
+      "id": "l4-r2",
+      "titulo": "La coma que cambia todo",
+      "enunciado": "Explica la diferencia entre «Vamos a comer, niños» y «Vamos a comer niños». ¿Por qué es tan importante la coma? Inventa tú otro ejemplo.",
+      "pista": "¿A quién se habla en la primera frase?",
+      "solucion": "En la primera, «niños» es un vocativo: les invitamos a comer. Sin coma, «niños» es lo que se come. Ejemplo propio libre."
+    },
+    {
+      "id": "l4-r3",
+      "titulo": "Adjetivos tramposos",
+      "enunciado": "Busca 5 adjetivos de una sola terminación que puedan describir a una persona. Luego escribe una frase con cada uno, una vez para un hombre y otra para una mujer.",
+      "pista": "Muchos acaban en -e, -l o -z.",
+      "solucion": "Ejemplos: amable, valiente, ágil, feliz, inteligente, capaz, paciente."
+    }
+  ],
+  "mision": {
+    "titulo": "Taller de palabras nuevas",
+    "pregunta": "¿Cómo nacen y cómo mueren las palabras? ¿Qué palabras usan tus abuelos que tú no usas, y cuáles usas tú que ellos no conocen?",
+    "por_que": "Las lenguas cambian con el tiempo: aparecen palabras nuevas y otras se quedan antiguas. ¡Investígalo con tu propia familia!",
+    "pasos": [
+      "Pregunta a un abuelo o abuela (o a alguien mayor) 5 palabras que usaban de pequeños y hoy casi no se oyen.",
+      "Apunta 5 palabras que usas tú y que ellos no conocían a tu edad (por ejemplo, de tecnología o videojuegos).",
+      "Busca en el diccionario de la RAE si aparecen y qué significan.",
+      "Escribe un sinónimo actual para cada palabra antigua.",
+      "Escribe una descripción breve de tu abuelo o abuela con al menos 6 adjetivos.",
+      "Prepara tu producto final."
+    ],
+    "fuentes": [
+      {
+        "nombre": "Diccionario de la lengua española (RAE)",
+        "url": "https://dle.rae.es"
+      },
+      {
+        "nombre": "Entrevista a tus abuelos o a alguien mayor"
+      },
+      {
+        "nombre": "Tu libro de Lengua y los enlaces del aula virtual"
+      }
+    ],
+    "bulos": [
+      "Una palabra que sale en redes no siempre está en el diccionario.",
+      "Comprueba las definiciones en un diccionario de verdad, no en un meme."
+    ],
+    "productos": [
+      "Diccionario «abuelos y nietos»",
+      "Entrevista grabada en audio",
+      "Póster de palabras que nacen y mueren"
+    ]
+  },
+  "papel": [
+    {
+      "id": "p-retrato",
+      "titulo": "Retrato con lupa",
+      "enunciado": "Elige a alguien de tu familia. Dibuja su retrato y debajo escribe su descripción en un párrafo: primero rasgos físicos y luego carácter. Subraya en rojo los adjetivos (mínimo 8) y en azul las comparaciones.",
+      "solucion": "Revisad: orden de lo general a lo particular, rasgos físicos y carácter, 8 adjetivos bien concordados y alguna comparación."
+    },
+    {
+      "id": "p-puntua",
+      "titulo": "Detective de la puntuación",
+      "enunciado": "Copia este texto en tu cuaderno poniendo los puntos, las comas y las mayúsculas que faltan: «el sábado fuimos al mercado compramos tomates pimientos cebollas y ajos mi madre una gran cocinera preparó un pisto riquísimo darío ponte el delantal dijo»",
+      "solucion": "El sábado fuimos al mercado. Compramos tomates, pimientos, cebollas y ajos. Mi madre, una gran cocinera, preparó un pisto riquísimo. «Darío, ponte el delantal», dijo."
+    },
+    {
+      "id": "p-grados",
+      "titulo": "Escalera de adjetivos",
+      "enunciado": "Dibuja 3 escaleras. En cada una, escribe un adjetivo en todos sus grados, de abajo arriba: positivo, comparativo de inferioridad, de igualdad, de superioridad y superlativo. Usa «rápido», «bueno» y uno que elijas tú.",
+      "solucion": "Ej.: rápido → menos rápido que → tan rápido como → más rápido que → rapidísimo. Bueno → … → mejor que → buenísimo / óptimo."
+    }
+  ]
+}

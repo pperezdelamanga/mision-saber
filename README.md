@@ -1,7 +1,7 @@
 # Misión Saber 🧭
 
 PWA de estudio gamificada para Darío (5.º) y Hugo (2.º). HTML/CSS/JS sin frameworks ni compilación.
-Funciona sin conexión una vez instalada y guarda el progreso en el navegador de cada portátil.
+Funciona sin conexión una vez instalada y sincroniza el progreso entre dispositivos con Firebase.
 
 ## Qué hay dentro
 
@@ -9,6 +9,7 @@ Funciona sin conexión una vez instalada y guarda el progreso en el navegador de
 | --- | --- |
 | `index.html` | Toda la app (pantallas, juego, panel de padres) |
 | `manifest.json`, `sw.js`, `icons/` | Instalación como app y modo sin conexión |
+| `firebase-config.js` | Conexión con Firebase para sincronizar |
 | `paquetes/indice.json` | Lista de temas que carga la app |
 | `paquetes/*.json` | Un archivo por tema (formato en `FORMATO.md`) |
 
@@ -49,6 +50,35 @@ Al abrir la app sale «¿Quién va a jugar?». Cada niño tiene su progreso, su 
 Los paquetes con `"alumno": "hugo"` solo le aparecen a Hugo. El perfil de Hugo usa **letra grande y lectura en voz alta**:
 las preguntas se leen solas y todas tienen botón 🔊 (se puede cambiar en el Panel de padres).
 
+## Aula virtual (EducaMadrid)
+
+Cada tema tiene un botón «📚 Ver en el aula virtual» que abre su apartado (campo `aula` del paquete) y cada jugador
+tiene el enlace a su clase en «Mi perfil». Los enlaces de cada niño se pueden cambiar en el Panel de padres → Jugadores.
+La app no lee el aula sola (EducaMadrid no lo permite desde otra web y habría que guardar contraseñas):
+para actualizar los temas, pide a Claude «revisa el aula de Darío/Hugo» con la sesión iniciada en el navegador de Claude.
+
+## Sincronización entre dispositivos (Firebase)
+
+Proyecto Firebase **mision-saber** (Realtime Database en europe-west1, acceso con Google). Cada persona entra con
+**su propia cuenta de Google**:
+
+1. Mamá o papá: Panel de padres → **Entrar con Google** → **Crear la familia**. Aparece el **código de la familia**.
+2. Cada niño, en su ordenador y con su cuenta: Mi perfil → **Entrar con mi cuenta de Google** → escribe el código.
+   Su cuenta queda vinculada a su perfil y la próxima vez entra directamente como él.
+
+El progreso de los dos se comparte entre todos los dispositivos (☁️✓ en la cabecera). Sin sesión, cada dispositivo
+guarda su progreso por separado (☁️✗) y al entrar se suma a la nube sin perder nada. Los puntos se cuentan por
+dispositivo, así que dos personas jugando a la vez (o un adulto aprobando retos) no se pisan.
+
+Datos: `familias/{fid}/codigo`, `familias/{fid}/miembros/{uid}`, `familias/{fid}/datos/config` y
+`familias/{fid}/datos/progreso/{niño}`; `usuarios/{uid}/familia` apunta a la familia. Reglas publicadas:
+
+```json
+{"rules": {"usuarios": {"$uid": {".read": "auth != null && auth.uid === $uid", ".write": "auth != null && auth.uid === $uid"}}, "familias": {"$fid": {".read": "auth != null && data.child('miembros').child(auth.uid).exists()", "codigo": {".write": "auth != null && !data.exists() && newData.isString() && newData.val().length >= 6"}, "miembros": {"$uid": {".write": "auth != null && auth.uid === $uid && newData.child('codigo').val() === root.child('familias').child($fid).child('codigo').val()"}}, "datos": {".write": "auth != null && root.child('familias').child($fid).child('miembros').child(auth.uid).exists()"}}}}}
+```
+
+Dominio autorizado en Authentication: `pperezdelamanga.github.io`.
+
 ## Panel de padres
 
 Entrada al pie de la pantalla de inicio. PIN inicial **1234** (cámbialo).
@@ -57,5 +87,4 @@ importas temas, añades jugadores y haces copia de seguridad del progreso.
 
 ## Próximos pasos posibles
 
-- Sincronizar el progreso entre portátiles con Firebase Realtime Database.
 - Botón «generar tema» con la API gratuita de Gemini desde el HP ProDesk.
