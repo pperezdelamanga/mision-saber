@@ -1,0 +1,223 @@
+{
+  "formato": 1,
+  "id": "eng5-u2-tech",
+  "alumno": "dario",
+  "curso": "5.º Primaria",
+  "asignatura": "English",
+  "tema": 2,
+  "titulo": "All about technology",
+  "emoji": "💻",
+  "idioma": "en-GB",
+  "aula": "https://aulavirtual3.educa.madrid.org/cp.legazpi.arroyomolinos/course/section.php?id=3530",
+  "niveles": [
+    {
+      "id": "vocabulary",
+      "titulo": "Technology words",
+      "resumen": "### Technology 💻\n- **headphones** – auriculares 🎧\n- **e-reader** – libro electrónico 📖\n- **printer** – impresora 🖨️\n- **speaker** – altavoz 🔊\n- **games console** – videoconsola 🎮\n- **camera** – cámara 📷\n- **laptop** – portátil 💻\n- **screen** – pantalla 🖥️\n- **smart watch** – reloj inteligente ⌚\n- **mobile phone** – teléfono móvil 📱\n\n### Describe it\n- *You wear them on your head.* → **headphones**\n- *You usually wear it on your arm.* → **smart watch**\n- *You can read books on it.* → **e-reader**",
+      "esquema": {
+        "texto": "Technology",
+        "hijos": [
+          { "texto": "You wear it", "hijos": [ { "texto": "headphones" }, { "texto": "smart watch" } ] },
+          { "texto": "You look at it", "hijos": [ { "texto": "screen, laptop" }, { "texto": "e-reader, mobile phone" } ] },
+          { "texto": "Pictures and sound", "hijos": [ { "texto": "camera, printer" }, { "texto": "speaker" } ] },
+          { "texto": "You play with it", "hijos": [ { "texto": "games console" } ] }
+        ]
+      },
+      "tarjetas": [
+        { "id": "vo-t1", "frente": "🎧 What are they?", "reverso": "They're headphones." },
+        { "id": "vo-t2", "frente": "You can read books on it. What is it?", "reverso": "It's an e-reader." },
+        { "id": "vo-t3", "frente": "🖨️ What is it?", "reverso": "It's a printer." },
+        { "id": "vo-t4", "frente": "🔊 What is it?", "reverso": "It's a speaker." },
+        { "id": "vo-t5", "frente": "You usually wear it on your arm. What is it?", "reverso": "It's a smart watch." },
+        { "id": "vo-t6", "frente": "🎮 What is it?", "reverso": "It's a games console." },
+        { "id": "vo-t7", "frente": "It's small. You use it to call and message friends.", "reverso": "It's a mobile phone." },
+        { "id": "vo-t8", "frente": "«Pantalla» in English", "reverso": "screen" }
+      ],
+      "preguntas": [
+        { "id": "vo-q1", "tipo": "test", "enunciado": "You wear them on your head to listen to music.", "opciones": ["headphones", "speakers", "screens"], "correcta": 0, "explicacion": "Headphones = auriculares." },
+        { "id": "vo-q2", "tipo": "test", "enunciado": "You can read books on it.", "opciones": ["a printer", "an e-reader", "a camera"], "correcta": 1, "explicacion": "An e-reader is for reading books." },
+        { "id": "vo-q3", "tipo": "test", "enunciado": "You use it to print photos and posters.", "opciones": ["a printer", "a laptop", "a games console"], "correcta": 0, "explicacion": "A printer prints on paper." },
+        { "id": "vo-q4", "tipo": "respuesta", "enunciado": "🔊 Write the word: s p _ _ k e r", "respuestas": ["speaker"], "explicacion": "Speaker = altavoz." },
+        { "id": "vo-q5", "tipo": "test", "enunciado": "«Videoconsola» in English is…", "opciones": ["games console", "game screen", "play watch"], "correcta": 0, "explicacion": "Games console." },
+        { "id": "vo-q6", "tipo": "vf", "enunciado": "A smart watch is something you wear on your arm.", "correcta": true, "explicacion": "Yes! You usually wear it on your arm (wrist)." }
+      ]
+    },
+    {
+      "id": "how-often",
+      "titulo": "How often…?",
+      "resumen": "### Adverbs of frequency\n- **always** – every day (siempre)\n- **usually** – nearly every day (normalmente)\n- **often** – three or four times a week (a menudo)\n- **sometimes** – once or twice a month (a veces)\n- **never** – zero times (nunca)\n\n### Questions and answers\n- **How often do you** use a laptop? → I **always** use a laptop.\n- **How often does he / she** use a camera? → She **sometimes uses** a camera.\n\nThe adverb goes **before the verb**: *I often play…*, *He never uses…*\nWith **he / she**, the verb takes **-s**: *she uses*, *he plays*.",
+      "esquema": {
+        "texto": "How often?",
+        "hijos": [
+          { "texto": "always: every day" },
+          { "texto": "usually: nearly every day" },
+          { "texto": "often: 3–4 times a week" },
+          { "texto": "sometimes: 1–2 times a month" },
+          { "texto": "never: zero times" }
+        ]
+      },
+      "tarjetas": [
+        { "id": "ho-t1", "frente": "always = …", "reverso": "every day" },
+        { "id": "ho-t2", "frente": "usually = …", "reverso": "nearly every day" },
+        { "id": "ho-t3", "frente": "often = …", "reverso": "three or four times a week" },
+        { "id": "ho-t4", "frente": "sometimes = …", "reverso": "once or twice a month" },
+        { "id": "ho-t5", "frente": "Where does the adverb go? «I ___ play ___»", "reverso": "Before the verb: I often play." },
+        { "id": "ho-t6", "frente": "How often does she use a camera? (sometimes)", "reverso": "She sometimes uses a camera." }
+      ],
+      "preguntas": [
+        { "id": "ho-q1", "tipo": "ordenar", "enunciado": "Order from most to least often.", "items": ["always", "usually", "often", "sometimes", "never"], "explicacion": "always > usually > often > sometimes > never." },
+        { "id": "ho-q2", "tipo": "test", "enunciado": "I use my laptop three or four times a week. I ___ use my laptop.", "opciones": ["often", "always", "never"], "correcta": 0, "explicacion": "Three or four times a week = often." },
+        { "id": "ho-q3", "tipo": "test", "enunciado": "Which sentence is correct?", "opciones": ["He never uses a games console.", "He uses never a games console.", "He never use a games console."], "correcta": 0, "explicacion": "Adverb before the verb, and the verb takes -s with he." },
+        { "id": "ho-q4", "tipo": "test", "enunciado": "___ often do you use headphones?", "opciones": ["How", "What", "Where"], "correcta": 0, "explicacion": "How often…? = ¿Con qué frecuencia…?" },
+        { "id": "ho-q5", "tipo": "respuesta", "enunciado": "Complete: How often ___ she use a mobile phone?", "respuestas": ["does"], "explicacion": "With he / she we use «does»." },
+        { "id": "ho-q6", "tipo": "test", "enunciado": "Once or twice a month = …", "opciones": ["sometimes", "usually", "always"], "correcta": 0, "explicacion": "Sometimes = once or twice a month." }
+      ]
+    },
+    {
+      "id": "actions",
+      "titulo": "Technology actions",
+      "resumen": "### What do we do with technology?\n- **turn on** – encender ⏻ · **turn off** – apagar\n- **take a photo** – hacer una foto 📷\n- **upload a photo** – subir una foto ⬆️\n- **print photos** – imprimir fotos 🖨️\n- **post an advertisement** – publicar un anuncio\n- **write a comment** – escribir un comentario 💬\n\n### A mini story\nLucy loses her dog. Her friend Tom **takes a photo** of a picture of the dog. He **turns on** his laptop, **uploads the photo** and **posts an advertisement**. Somebody **writes a comment**: «I can see a dog in the park!». Tom **turns off** his laptop and they run to the park. They find the dog!\n\n**Story value:** we can use technology to help people in our community.",
+      "esquema": {
+        "texto": "Technology actions",
+        "hijos": [
+          { "texto": "turn on / turn off" },
+          { "texto": "take / upload a photo" },
+          { "texto": "print photos" },
+          { "texto": "post an advertisement" },
+          { "texto": "write a comment" }
+        ]
+      },
+      "tarjetas": [
+        { "id": "ac-t1", "frente": "«Encender» el portátil", "reverso": "turn on the laptop" },
+        { "id": "ac-t2", "frente": "«Apagar» el portátil", "reverso": "turn off the laptop" },
+        { "id": "ac-t3", "frente": "«Subir una foto»", "reverso": "upload a photo" },
+        { "id": "ac-t4", "frente": "«Publicar un anuncio»", "reverso": "post an advertisement" },
+        { "id": "ac-t5", "frente": "«Escribir un comentario»", "reverso": "write a comment" },
+        { "id": "ac-t6", "frente": "How can technology help in a community?", "reverso": "For example, we can post an advertisement to find a lost pet." }
+      ],
+      "preguntas": [
+        { "id": "ac-q1", "tipo": "ordenar", "enunciado": "Put Tom's actions in order.", "items": ["He takes a photo.", "He turns on his laptop.", "He uploads the photo.", "He posts an advertisement.", "He turns off his laptop."], "explicacion": "First the photo, then the laptop on, upload, post, and finally off." },
+        { "id": "ac-q2", "tipo": "test", "enunciado": "You want to put a photo on a website. You ___ it.", "opciones": ["upload", "print", "turn off"], "correcta": 0, "explicacion": "Upload = subir a internet." },
+        { "id": "ac-q3", "tipo": "test", "enunciado": "Before you use your laptop, you ___ it.", "opciones": ["turn on", "turn off", "post"], "correcta": 0, "explicacion": "Turn on = encender." },
+        { "id": "ac-q4", "tipo": "test", "enunciado": "You want a photo on paper. You ___ it.", "opciones": ["print", "upload", "comment"], "correcta": 0, "explicacion": "Print = imprimir." },
+        { "id": "ac-q5", "tipo": "vf", "enunciado": "«Write a comment» means «leer un comentario».", "correcta": false, "explicacion": "Write = escribir. Read = leer." }
+      ]
+    },
+    {
+      "id": "now-usually",
+      "titulo": "Usually or now?",
+      "resumen": "### Present simple: habits and routines\nWe use it with **always, usually, often, sometimes, never, every day, on Saturdays…**\n- I **often help** Grandad.\n- It **always rains** on Saturdays.\n- He **usually walks** to the shops.\n\n### Present continuous: happening now\n**am / is / are + verb-ing.** We use it with **now, today, at the moment**.\n- I**'m helping** Grandad **now**.\n- It**'s raining now**.\n- He **isn't walking** today.\n\nRemember: I am helping = **I'm** helping · You are helping = **You're** helping.",
+      "esquema": {
+        "texto": "Present tenses",
+        "hijos": [
+          { "texto": "Present simple: habits", "hijos": [ { "texto": "always, usually, every day" }, { "texto": "He usually walks." } ] },
+          { "texto": "Present continuous: now", "hijos": [ { "texto": "am / is / are + -ing" }, { "texto": "He isn't walking today." } ] }
+        ]
+      },
+      "tarjetas": [
+        { "id": "nu-t1", "frente": "When do we use the present simple?", "reverso": "For habits and routines: I usually walk to school." },
+        { "id": "nu-t2", "frente": "When do we use the present continuous?", "reverso": "For things happening now: I'm walking to school now." },
+        { "id": "nu-t3", "frente": "How do you make the present continuous?", "reverso": "am / is / are + verb-ing." },
+        { "id": "nu-t4", "frente": "I am helping = …", "reverso": "I'm helping" },
+        { "id": "nu-t5", "frente": "Rain → It ___ now.", "reverso": "It's raining now." }
+      ],
+      "preguntas": [
+        { "id": "nu-q1", "tipo": "test", "enunciado": "It always ___ on Saturdays.", "opciones": ["rains", "is raining", "rain"], "correcta": 0, "explicacion": "«always» = habit → present simple, with -s for «it»." },
+        { "id": "nu-q2", "tipo": "test", "enunciado": "Look! It ___ now.", "opciones": ["rains", "is raining", "rain"], "correcta": 1, "explicacion": "«now» → present continuous." },
+        { "id": "nu-q3", "tipo": "test", "enunciado": "My friend usually ___ to school.", "opciones": ["walks", "is walking", "walk"], "correcta": 0, "explicacion": "«usually» → present simple: walks." },
+        { "id": "nu-q4", "tipo": "respuesta", "enunciado": "Complete with the verb «help»: I'm ___ my grandad today.", "respuestas": ["helping"], "explicacion": "Present continuous: am + helping." },
+        { "id": "nu-q5", "tipo": "test", "enunciado": "Which sentence is correct?", "opciones": ["He isn't walking today.", "He doesn't walking today.", "He not walk today."], "correcta": 0, "explicacion": "Negative of the present continuous: isn't + -ing." },
+        { "id": "nu-q6", "tipo": "test", "enunciado": "What do you usually do at the weekend?", "opciones": ["I usually meet my friends.", "I'm meeting my friends now.", "I meet usually my friends."], "correcta": 0, "explicacion": "A habit: present simple, and the adverb before the verb." }
+      ]
+    },
+    {
+      "id": "advice",
+      "titulo": "Advice and technology rules",
+      "resumen": "### Giving advice\n- **You should** + verb: *You should talk to somebody.* · *You should use headphones.*\n- **You shouldn't** + verb: *You shouldn't message people you don't know.*\n- **What should I do?** = ¿Qué debería hacer?\n\n### Technology phrases\n- **search the internet** – buscar en internet\n- **chat online** – chatear\n- **make video calls** – hacer videollamadas\n- **open emails** – abrir correos\n- **upload photos** – subir fotos\n- **shop online** – comprar por internet\n- **share personal information** – compartir información personal\n\n### Be safe online 🛡️\nAsk an adult first. Never chat with people you don't know. Never share personal information. Never write bad comments. Turn off screens before bedtime.",
+      "esquema": {
+        "texto": "Advice",
+        "hijos": [
+          { "texto": "You should…", "hijos": [ { "texto": "talk to somebody" }, { "texto": "use headphones" } ] },
+          { "texto": "You shouldn't…", "hijos": [ { "texto": "chat with strangers" }, { "texto": "share personal information" } ] },
+          { "texto": "Technology phrases", "hijos": [ { "texto": "search, chat online" }, { "texto": "video calls, emails" } ] }
+        ]
+      },
+      "tarjetas": [
+        { "id": "ad-t1", "frente": "My brother's music is too loud. (advice)", "reverso": "He should use headphones." },
+        { "id": "ad-t2", "frente": "Someone I don't know is messaging me.", "reverso": "You shouldn't message people you don't know. You should tell an adult." },
+        { "id": "ad-t3", "frente": "«Chatear» in English", "reverso": "chat online" },
+        { "id": "ad-t4", "frente": "«Hacer videollamadas» in English", "reverso": "make video calls" },
+        { "id": "ad-t5", "frente": "«Compartir información personal» in English", "reverso": "share personal information" },
+        { "id": "ad-t6", "frente": "I always play games and forget my homework. (advice)", "reverso": "You should do your homework first. / You shouldn't play before your homework." }
+      ],
+      "preguntas": [
+        { "id": "ad-q1", "tipo": "test", "enunciado": "I've got an email from someone I don't know.", "opciones": ["You shouldn't open it.", "You should open it.", "You should answer it."], "correcta": 0, "explicacion": "Never open emails from people you don't know." },
+        { "id": "ad-q2", "tipo": "test", "enunciado": "My friend always plays games on her laptop and never talks to me.", "opciones": ["She should turn off her laptop.", "She should play more.", "She shouldn't talk to me."], "correcta": 0, "explicacion": "Good advice: turn off the laptop and talk." },
+        { "id": "ad-q3", "tipo": "respuesta", "enunciado": "Complete: You ___ share personal information online. (negative)", "respuestas": ["shouldn't", "should not"], "explicacion": "Shouldn't = no deberías." },
+        { "id": "ad-q4", "tipo": "test", "enunciado": "«Buscar en internet» is…", "opciones": ["search the internet", "shop online", "open emails"], "correcta": 0, "explicacion": "Search the internet." },
+        { "id": "ad-q5", "tipo": "vf", "enunciado": "It's a good idea to chat online with people you don't know.", "correcta": false, "explicacion": "No! You should never chat online with people you don't know." },
+        { "id": "ad-q6", "tipo": "test", "enunciado": "Somebody wrote a bad comment about me. What should I do?", "opciones": ["You should talk to somebody.", "You should write a bad comment too.", "You shouldn't tell anybody."], "correcta": 0, "explicacion": "Talk to an adult or a friend you trust." }
+      ]
+    },
+    {
+      "id": "sounds-writing",
+      "titulo": "Sounds and writing",
+      "resumen": "### Pronunciation: two «oo» sounds\n- Short sound, like in **foot** /ʊ/: **should, good, put, foot, book, look**\n- Long sound, like in **shoe** /uː/: **school, you, do, shoe, food, two**\n\n### Writing a blog post\nA blog post about your **digital day** answers:\n1. What technology do you use every day?\n2. How often do you use it?\n3. When do you use it?\n4. What do you use it for?\n\nUse **and** to join ideas: *I usually call my friends **and** meet them at the bus stop.*",
+      "esquema": {
+        "texto": "Sounds and writing",
+        "hijos": [
+          { "texto": "Short /ʊ/: foot", "hijos": [ { "texto": "should, good, put" } ] },
+          { "texto": "Long /uː/: shoe", "hijos": [ { "texto": "school, you, do" } ] },
+          { "texto": "Blog post", "hijos": [ { "texto": "What, how often, when, what for" }, { "texto": "Join ideas with «and»" } ] }
+        ]
+      },
+      "tarjetas": [
+        { "id": "so-t1", "frente": "«should»: short sound like foot or long like shoe?", "reverso": "Short, like foot." },
+        { "id": "so-t2", "frente": "«school»: short sound like foot or long like shoe?", "reverso": "Long, like shoe." },
+        { "id": "so-t3", "frente": "Four questions for a «digital day» blog post", "reverso": "What technology? How often? When? What for?" },
+        { "id": "so-t4", "frente": "Which word do we use to join two ideas?", "reverso": "and" }
+      ],
+      "preguntas": [
+        { "id": "so-q1", "tipo": "test", "enunciado": "Which word has the same sound as «foot»?", "opciones": ["good", "school", "you"], "correcta": 0, "explicacion": "good /ʊ/ like foot." },
+        { "id": "so-q2", "tipo": "test", "enunciado": "Which word has the same sound as «shoe»?", "opciones": ["put", "do", "should"], "correcta": 1, "explicacion": "do /uː/ like shoe." },
+        { "id": "so-q3", "tipo": "vf", "enunciado": "«put» and «foot» have the same sound.", "correcta": true, "explicacion": "Both have the short /ʊ/ sound." },
+        { "id": "so-q4", "tipo": "test", "enunciado": "Join the ideas: «At school we use tablets. We do research.»", "opciones": ["At school we use tablets and do research.", "At school we use tablets but do research.", "At school and we use tablets do research."], "correcta": 0, "explicacion": "«and» joins two ideas." },
+        { "id": "so-q5", "tipo": "ordenar", "enunciado": "Order the sentence.", "items": ["I", "always", "use", "my", "laptop", "to", "do", "homework."], "explicacion": "I always use my laptop to do homework." }
+      ]
+    }
+  ],
+  "retos": [
+    { "id": "e5-r1", "titulo": "Mystery objects", "enunciado": "Write clues in English for three technology objects without saying their names (like «You usually wear it on your arm»). Can your family guess them?", "pista": "Use: you wear it…, you use it to…, it's small / big…", "solucion": "Free answer. Example: «You can read books on it. It's light and it has a screen» → an e-reader." },
+    { "id": "e5-r2", "titulo": "My technology rules", "enunciado": "Write 5 technology rules for your house in English. Use «we always…» and «we never…». Which rule is the most important? Why?", "pista": "Think about screen time, bedtime, homework, safety online…", "solucion": "Free answer. Example: «We never use mobile phones at the dinner table. We always do our homework before we play on the games console.»" },
+    { "id": "e5-r3", "titulo": "Advice detective", "enunciado": "Read the problems and give advice with should / shouldn't: 1) I spend three hours on my phone after school. 2) My friend got bad comments online. 3) I want to upload a photo of my friends.", "pista": "Think about time, talking to adults and asking permission.", "solucion": "Examples: 1) You should turn off your phone after one hour. 2) She should talk to an adult. 3) You should ask your friends and your parents first." }
+  ],
+  "mision": {
+    "titulo": "Our family technology contract",
+    "pregunta": "How much technology does your family use, and what rules would make it healthier and safer?",
+    "por_que": "The book says families can make technology rules. Investigate your own family and propose a contract that everybody signs!",
+    "pasos": [
+      "Make a survey in English: «How often do you use a laptop / mobile phone / games console / headphones?» (always, usually, often, sometimes, never).",
+      "Ask everybody in your family and write their answers in a table.",
+      "Count: which technology is the most used? Who uses technology the most?",
+      "Read the technology rules in your book and choose the 5 most useful for your family.",
+      "Write your family technology contract in English with «We always…» and «We never…».",
+      "Present it to your family and ask everybody to sign it."
+    ],
+    "fuentes": [
+      { "nombre": "Your English book (Lesson 6: Our family technology rules)" },
+      { "nombre": "Your family survey" },
+      { "nombre": "Pantallas Amigas (consejos de seguridad en internet)", "url": "https://www.pantallasamigas.net" }
+    ],
+    "bulos": [
+      "Messages that say «send this to 10 friends or…» are always fake.",
+      "If somebody online asks for personal information, it isn't safe: tell an adult.",
+      "Prizes and «free» games that ask for passwords are tricks."
+    ],
+    "productos": ["Signed family technology contract", "Technology advice poster", "Survey results with a bar chart"]
+  },
+  "papel": [
+    { "id": "p-poster", "titulo": "Technology advice poster", "enunciado": "Make a poster on paper called «Our technology advice». Write at least 4 pieces of advice with «You should…» and «You shouldn't…» about: being safe online, screen time, helping older people and respecting others. Add drawings!", "solucion": "Check 4 pieces of advice with correct should / shouldn't + verb (without «to»): You should help…, You shouldn't chat…" },
+    { "id": "p-blog", "titulo": "My digital day blog post", "enunciado": "Write your «digital day» blog post in your notebook (6–8 sentences). Say what technology you use, how often, when and what for. Use always / usually / often / sometimes / never and join ideas with «and».", "solucion": "Check: adverbs before the verb, -s with he/she, at least two sentences joined with «and»." },
+    { "id": "p-foot-shoe", "titulo": "Foot or shoe?", "enunciado": "Draw a foot and a shoe on a page. Write these words under the correct picture: should, good, school, you, do, put, book, food, look, two. Then say them aloud to someone at home.", "solucion": "Foot /ʊ/: should, good, put, book, look. Shoe /uː/: school, you, do, food, two." }
+  ]
+}
