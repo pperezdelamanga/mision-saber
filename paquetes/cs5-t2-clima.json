@@ -1,795 +1,1202 @@
 {
-  "formato": 1,
-  "id": "cs5-t2-clima",
-  "alumno": "dario",
-  "curso": "5.º Primaria",
-  "asignatura": "Ciencias Sociales",
-  "tema": 2,
-  "titulo": "El tiempo y el clima",
-  "emoji": "🌦️",
-  "aula": "https://aulavirtual3.educa.madrid.org/cp.legazpi.arroyomolinos/course/section.php?id=3529",
-  "niveles": [
-    {
-      "id": "fenomenos",
-      "titulo": "Tiempo, clima y fenómenos atmosféricos",
-      "resumen": "El **tiempo atmosférico** es cómo está la atmósfera en un lugar y en un momento concreto («hoy llueve en Madrid»). El **clima** es el estudio del tiempo de una zona durante un **periodo largo, de 30 años o más**.\n\n### Los fenómenos atmosféricos\nSon los sucesos naturales que ocurren en la **atmósfera**:\n- **Precipitaciones:** se producen cuando el vapor de agua se condensa en las nubes. Pueden ser **lluvia, nieve o granizo**.\n- **Viento:** movimientos del aire en la atmósfera. Según su fuerza: **brisa, vendaval o huracán**.\n- **Nubes:** gotas de agua que se condensan en la atmósfera y se forman por la acción del viento.\n- **Otros fenómenos:** arcoíris, rayos, auroras polares…",
-      "esquema": {
-        "texto": "Tiempo y clima",
-        "hijos": [
-          {
-            "texto": "Tiempo: aquí y ahora"
-          },
-          {
-            "texto": "Clima: 30 años o más"
-          },
-          {
-            "texto": "Fenómenos atmosféricos",
-            "hijos": [
-              {
-                "texto": "Precipitaciones: lluvia, nieve, granizo"
-              },
-              {
-                "texto": "Viento: brisa, vendaval, huracán"
-              },
-              {
-                "texto": "Nubes"
-              },
-              {
-                "texto": "Arcoíris, rayos, auroras"
-              }
-            ]
-          }
-        ]
-      },
-      "tarjetas": [
-        {
-          "id": "fe-t1",
-          "frente": "¿Qué diferencia hay entre tiempo y clima?",
-          "reverso": "El tiempo es cómo está la atmósfera en un momento concreto; el clima es el tiempo de una zona durante 30 años o más."
-        },
-        {
-          "id": "fe-t2",
-          "frente": "¿Qué son los fenómenos atmosféricos?",
-          "reverso": "Los sucesos naturales que ocurren en la atmósfera: viento, lluvia, nubes…"
-        },
-        {
-          "id": "fe-t3",
-          "frente": "Tipos de precipitaciones",
-          "reverso": "Lluvia, nieve y granizo."
-        },
-        {
-          "id": "fe-t4",
-          "frente": "¿Cómo se producen las precipitaciones?",
-          "reverso": "Cuando el vapor de agua se condensa en las nubes."
-        },
-        {
-          "id": "fe-t5",
-          "frente": "Tipos de viento según su fuerza",
-          "reverso": "Brisa, vendaval y huracán (de menos a más fuerte)."
-        },
-        {
-          "id": "fe-t6",
-          "frente": "Nombra tres «otros fenómenos» atmosféricos.",
-          "reverso": "Arcoíris, rayos y auroras polares."
-        }
-      ],
-      "preguntas": [
-        {
-          "id": "fe-q1",
-          "tipo": "test",
-          "enunciado": "«Mañana lloverá en Arroyomolinos». ¿Hablamos de tiempo o de clima?",
-          "opciones": [
-            "De tiempo",
-            "De clima"
-          ],
-          "correcta": 0,
-          "explicacion": "Es un momento y lugar concretos: tiempo atmosférico."
-        },
-        {
-          "id": "fe-q2",
-          "tipo": "test",
-          "enunciado": "«En Galicia llueve mucho todos los años». ¿Tiempo o clima?",
-          "opciones": [
-            "Tiempo",
-            "Clima"
-          ],
-          "correcta": 1,
-          "explicacion": "Describe lo habitual durante muchos años: clima."
-        },
-        {
-          "id": "fe-q3",
-          "tipo": "respuesta",
-          "enunciado": "¿Durante cuántos años como mínimo se estudia el tiempo para conocer el clima?",
-          "respuestas": [
-            "30",
-            "treinta"
-          ],
-          "explicacion": "30 años o más."
-        },
-        {
-          "id": "fe-q4",
-          "tipo": "ordenar",
-          "enunciado": "Ordena los vientos de menos a más fuerte.",
-          "items": [
-            "Brisa",
-            "Vendaval",
-            "Huracán"
-          ],
-          "explicacion": "Brisa < vendaval < huracán."
-        },
-        {
-          "id": "fe-q5",
-          "tipo": "vf",
-          "enunciado": "El granizo es un tipo de precipitación.",
-          "correcta": true,
-          "explicacion": "Las precipitaciones pueden ser lluvia, nieve o granizo."
-        },
-        {
-          "id": "fe-q6",
-          "tipo": "test",
-          "enunciado": "Las nubes están formadas por…",
-          "opciones": [
-            "gotas de agua condensadas",
-            "humo",
-            "polvo del suelo"
-          ],
-          "correcta": 0,
-          "explicacion": "Son gotas de agua que se condensan en la atmósfera."
-        }
+ "formato": 1,
+ "id": "cs5-t2-clima",
+ "alumno": "dario",
+ "curso": "5.º Primaria",
+ "asignatura": "Ciencias Sociales",
+ "tema": 2,
+ "titulo": "El tiempo y el clima",
+ "emoji": "🌦️",
+ "aula": "https://aulavirtual3.educa.madrid.org/cp.legazpi.arroyomolinos/course/section.php?id=3529",
+ "niveles": [
+  {
+   "id": "fenomenos",
+   "titulo": "La atmósfera, el tiempo y el clima",
+   "resumen": "La **atmósfera** es la capa de gases que rodea la Tierra: **oxígeno, nitrógeno, dióxido de carbono**… Nos da oxígeno, nos protege de los rayos dañinos del Sol y mantiene una temperatura buena para la vida.\n\n### Las capas de la atmósfera (de abajo arriba)\n- **Troposfera** (hasta unos **12 km**): aquí está casi todo el aire que respiramos y aquí ocurren los **fenómenos atmosféricos**.\n- **Estratosfera** (hasta 50 km): tiene **ozono**, que absorbe los **rayos ultravioleta** del Sol.\n- **Mesosfera** (hasta 80 km), **termosfera** (hasta 500 km) y **exosfera**: el aire es irrespirable porque casi no hay oxígeno.\n\n### Los fenómenos atmosféricos (o meteorológicos)\n- **Precipitaciones:** el vapor de agua se condensa en las nubes y cae: **lluvia** (líquida), **nieve** o **granizo** (sólidos).\n- **Viento:** los cambios de temperatura mueven el aire. Según su fuerza: **brisa** (suave), **vendaval** (fuerte), **huracán** (muy fuerte).\n- **Nubes:** gotas de agua condensadas que el viento desplaza.\n- **Otros:** arcoíris, rayos, auroras polares.\n\n### Tiempo y clima\n- **Tiempo atmosférico:** el estado de la atmósfera **en un momento y lugar concretos**. Cambia a menudo, incluso en minutos.\n- **Clima:** las condiciones habituales de un lugar tras estudiar su tiempo **durante varias décadas (30 años o más)**.",
+   "esquema": {
+    "texto": "La atmósfera",
+    "hijos": [
+     {
+      "texto": "Capas",
+      "hijos": [
+       {
+        "texto": "Troposfera (0–12 km): fenómenos atmosféricos"
+       },
+       {
+        "texto": "Estratosfera (12–50 km): ozono"
+       },
+       {
+        "texto": "Mesosfera, termosfera, exosfera: sin oxígeno"
+       }
       ]
-    },
-    {
-      "id": "elementos",
-      "titulo": "Elementos del clima",
-      "resumen": "Los **elementos del clima** son las características de la atmósfera que describen el tiempo de un lugar a largo plazo. Cada uno se mide con un aparato:\n\n- **Temperatura:** cantidad de calor o frío del aire. Se mide con el **termómetro**, en **grados centígrados (°C)**.\n- **Humedad:** cantidad de vapor de agua en el aire. **Higrómetro**, en **porcentaje (%)**.\n- **Viento:** aire en movimiento. **Anemómetro**, en **metros por segundo (m/s)**. La dirección se indica con la **veleta**.\n- **Presión atmosférica:** el peso del aire sobre la superficie terrestre. **Barómetro**, en **milibares (mb)**.\n- **Precipitaciones:** caída de agua (lluvia, nieve o granizo). **Pluviómetro**, en **litros por metro cuadrado (L/m²)** o milímetros.",
-      "esquema": {
-        "texto": "Elementos del clima",
-        "hijos": [
-          {
-            "texto": "Temperatura",
-            "hijos": [
-              {
-                "texto": "Termómetro · °C"
-              }
-            ]
-          },
-          {
-            "texto": "Humedad",
-            "hijos": [
-              {
-                "texto": "Higrómetro · %"
-              }
-            ]
-          },
-          {
-            "texto": "Viento",
-            "hijos": [
-              {
-                "texto": "Anemómetro · m/s"
-              },
-              {
-                "texto": "Veleta: dirección"
-              }
-            ]
-          },
-          {
-            "texto": "Presión",
-            "hijos": [
-              {
-                "texto": "Barómetro · mb"
-              }
-            ]
-          },
-          {
-            "texto": "Precipitaciones",
-            "hijos": [
-              {
-                "texto": "Pluviómetro · L/m²"
-              }
-            ]
-          }
-        ]
-      },
-      "tarjetas": [
-        {
-          "id": "el-t1",
-          "frente": "¿Con qué se mide la temperatura y en qué unidad?",
-          "reverso": "Con el termómetro, en grados centígrados (°C)."
-        },
-        {
-          "id": "el-t2",
-          "frente": "¿Qué mide el higrómetro?",
-          "reverso": "La humedad (vapor de agua en el aire), en porcentaje (%)."
-        },
-        {
-          "id": "el-t3",
-          "frente": "¿Con qué se mide la velocidad del viento?",
-          "reverso": "Con el anemómetro, en metros por segundo (m/s)."
-        },
-        {
-          "id": "el-t4",
-          "frente": "¿Qué indica la veleta?",
-          "reverso": "La dirección del viento."
-        },
-        {
-          "id": "el-t5",
-          "frente": "¿Qué es la presión atmosférica y con qué se mide?",
-          "reverso": "El peso del aire sobre la superficie terrestre. Con el barómetro, en milibares (mb)."
-        },
-        {
-          "id": "el-t6",
-          "frente": "¿Con qué se miden las precipitaciones?",
-          "reverso": "Con el pluviómetro, en litros por metro cuadrado (L/m²) o milímetros."
-        }
-      ],
-      "preguntas": [
-        {
-          "id": "el-q1",
-          "tipo": "test",
-          "enunciado": "¿Qué aparato mide las precipitaciones?",
-          "opciones": [
-            "Barómetro",
-            "Pluviómetro",
-            "Higrómetro"
-          ],
-          "correcta": 1,
-          "explicacion": "El pluviómetro recoge el agua que cae."
-        },
-        {
-          "id": "el-q2",
-          "tipo": "test",
-          "enunciado": "La presión atmosférica se mide en…",
-          "opciones": [
-            "milibares",
-            "grados",
-            "porcentaje"
-          ],
-          "correcta": 0,
-          "explicacion": "Se mide en milibares (mb) con el barómetro."
-        },
-        {
-          "id": "el-q3",
-          "tipo": "respuesta",
-          "enunciado": "¿Cómo se llama el aparato que mide la humedad?",
-          "respuestas": [
-            "higrometro",
-            "el higrometro"
-          ],
-          "explicacion": "El higrómetro."
-        },
-        {
-          "id": "el-q4",
-          "tipo": "vf",
-          "enunciado": "La veleta mide la velocidad del viento.",
-          "correcta": false,
-          "explicacion": "La veleta indica la dirección; la velocidad la mide el anemómetro."
-        },
-        {
-          "id": "el-q5",
-          "tipo": "test",
-          "enunciado": "«Han caído 15 L/m²». ¿De qué elemento del clima hablamos?",
-          "opciones": [
-            "Temperatura",
-            "Precipitaciones",
-            "Presión"
-          ],
-          "correcta": 1,
-          "explicacion": "Los litros por metro cuadrado miden las precipitaciones."
-        },
-        {
-          "id": "el-q6",
-          "tipo": "test",
-          "enunciado": "La humedad es…",
-          "opciones": [
-            "el peso del aire",
-            "la cantidad de vapor de agua en el aire",
-            "el aire en movimiento"
-          ],
-          "correcta": 1,
-          "explicacion": "Humedad = vapor de agua en el aire."
-        }
+     },
+     {
+      "texto": "Fenómenos",
+      "hijos": [
+       {
+        "texto": "Precipitaciones: lluvia, nieve, granizo"
+       },
+       {
+        "texto": "Viento: brisa, vendaval, huracán"
+       },
+       {
+        "texto": "Nubes"
+       },
+       {
+        "texto": "Arcoíris, rayos, auroras"
+       }
       ]
-    },
-    {
-      "id": "factores",
-      "titulo": "Factores climáticos",
-      "resumen": "Los **factores climáticos** son características del lugar que hacen que el clima sea más cálido, más frío, más húmedo o más seco.\n\n- **Latitud:** la distancia al **ecuador**. Cerca del ecuador hace más calor; cerca de los polos, más frío.\n- **Altitud:** la altura sobre el nivel del mar. A **mayor altitud, menor temperatura**.\n- **Influencia del mar:** el mar **regula la temperatura**. En la costa las temperaturas son más suaves y hay más humedad, más precipitaciones y vientos más fuertes.\n- **Relieve:** el conjunto de formas del terreno (montañas, colinas, valles…). Las montañas frenan el viento y, al chocar con ellas, se producen **precipitaciones**.",
-      "esquema": {
-        "texto": "Factores climáticos",
-        "hijos": [
-          {
-            "texto": "Latitud",
-            "hijos": [
-              {
-                "texto": "Cerca del ecuador: calor"
-              },
-              {
-                "texto": "Cerca de los polos: frío"
-              }
-            ]
-          },
-          {
-            "texto": "Altitud",
-            "hijos": [
-              {
-                "texto": "Más alto: más frío"
-              }
-            ]
-          },
-          {
-            "texto": "Mar",
-            "hijos": [
-              {
-                "texto": "Suaviza la temperatura"
-              }
-            ]
-          },
-          {
-            "texto": "Relieve",
-            "hijos": [
-              {
-                "texto": "Montañas: más lluvia"
-              }
-            ]
-          }
-        ]
-      },
-      "tarjetas": [
-        {
-          "id": "fa-t1",
-          "frente": "¿Qué son los factores climáticos?",
-          "reverso": "Características del lugar que hacen el clima más cálido, frío, húmedo o seco."
-        },
-        {
-          "id": "fa-t2",
-          "frente": "¿Qué es la latitud?",
-          "reverso": "La distancia al ecuador."
-        },
-        {
-          "id": "fa-t3",
-          "frente": "¿Qué es la altitud?",
-          "reverso": "La altura sobre el nivel del mar."
-        },
-        {
-          "id": "fa-t4",
-          "frente": "¿Qué pasa con la temperatura al subir una montaña?",
-          "reverso": "Baja: a mayor altitud, menor temperatura."
-        },
-        {
-          "id": "fa-t5",
-          "frente": "¿Cómo influye el mar en el clima?",
-          "reverso": "Regula la temperatura: en la costa es más suave, con más humedad y precipitaciones."
-        },
-        {
-          "id": "fa-t6",
-          "frente": "¿Por qué llueve más en las montañas?",
-          "reverso": "Frenan el viento y, al chocar con ellas, se producen precipitaciones."
-        }
-      ],
-      "preguntas": [
-        {
-          "id": "fa-q1",
-          "tipo": "test",
-          "enunciado": "¿Dónde hará más calor, según la latitud?",
-          "opciones": [
-            "Cerca del ecuador",
-            "Cerca de los polos"
-          ],
-          "correcta": 0,
-          "explicacion": "Cerca del ecuador llegan más directos los rayos del Sol."
-        },
-        {
-          "id": "fa-q2",
-          "tipo": "test",
-          "enunciado": "Navacerrada (1860 m) y Madrid (650 m), el mismo día de invierno. ¿Dónde hará más frío?",
-          "opciones": [
-            "En Navacerrada",
-            "En Madrid",
-            "Igual"
-          ],
-          "correcta": 0,
-          "explicacion": "A mayor altitud, menor temperatura."
-        },
-        {
-          "id": "fa-q3",
-          "tipo": "vf",
-          "enunciado": "En la costa las temperaturas suelen ser más extremas que en el interior.",
-          "correcta": false,
-          "explicacion": "Al revés: el mar suaviza las temperaturas."
-        },
-        {
-          "id": "fa-q4",
-          "tipo": "test",
-          "enunciado": "¿Qué factor climático explica que llueva más en una ladera de montaña?",
-          "opciones": [
-            "El relieve",
-            "La latitud",
-            "La humedad"
-          ],
-          "correcta": 0,
-          "explicacion": "El relieve: las montañas frenan el viento y provocan precipitaciones. (La humedad es un elemento, no un factor)."
-        },
-        {
-          "id": "fa-q5",
-          "tipo": "test",
-          "enunciado": "¿Cuál de estos es un factor climático y no un elemento?",
-          "opciones": [
-            "Temperatura",
-            "Altitud",
-            "Precipitaciones"
-          ],
-          "correcta": 1,
-          "explicacion": "La altitud es una característica del lugar: factor. Temperatura y precipitaciones son elementos."
-        }
-      ]
-    },
-    {
-      "id": "zonas",
-      "titulo": "Las zonas climáticas",
-      "resumen": "La combinación de elementos y factores da lugar a tres grandes **zonas climáticas** en la Tierra:\n\n- **Zona cálida:** entre los dos trópicos (de Cáncer y de Capricornio), a ambos lados del ecuador. Temperaturas altas todo el año. Climas: ecuatorial, tropical y desértico.\n- **Zonas templadas:** entre los trópicos y los círculos polares. Temperaturas suaves, con cuatro estaciones. Climas: oceánico, mediterráneo y continental. **España está en la zona templada del norte.**\n- **Zonas frías:** en los círculos polares y en zonas de alta montaña. Temperaturas muy bajas todo el año. Climas: polar y de alta montaña.",
-      "esquema": {
-        "texto": "Zonas climáticas",
-        "hijos": [
-          {
-            "texto": "Cálida",
-            "hijos": [
-              {
-                "texto": "Entre los trópicos"
-              },
-              {
-                "texto": "Ecuatorial, tropical, desértico"
-              }
-            ]
-          },
-          {
-            "texto": "Templadas",
-            "hijos": [
-              {
-                "texto": "Trópicos a círculos polares"
-              },
-              {
-                "texto": "Oceánico, mediterráneo, continental"
-              }
-            ]
-          },
-          {
-            "texto": "Frías",
-            "hijos": [
-              {
-                "texto": "Círculos polares y alta montaña"
-              },
-              {
-                "texto": "Polar, alta montaña"
-              }
-            ]
-          }
-        ]
-      },
-      "tarjetas": [
-        {
-          "id": "zo-t1",
-          "frente": "¿Cuántas grandes zonas climáticas hay y cuáles son?",
-          "reverso": "Tres: cálida, templada y fría."
-        },
-        {
-          "id": "zo-t2",
-          "frente": "¿Dónde está la zona cálida?",
-          "reverso": "Entre los trópicos de Cáncer y de Capricornio."
-        },
-        {
-          "id": "zo-t3",
-          "frente": "Climas de la zona templada",
-          "reverso": "Oceánico, mediterráneo y continental."
-        },
-        {
-          "id": "zo-t4",
-          "frente": "Climas de la zona cálida",
-          "reverso": "Ecuatorial, tropical y desértico."
-        },
-        {
-          "id": "zo-t5",
-          "frente": "¿En qué zona climática está España?",
-          "reverso": "En la zona templada del norte."
-        },
-        {
-          "id": "zo-t6",
-          "frente": "¿Dónde están las zonas frías?",
-          "reverso": "En los círculos polares y en zonas de alta montaña."
-        }
-      ],
-      "preguntas": [
-        {
-          "id": "zo-q1",
-          "tipo": "test",
-          "enunciado": "¿Qué zona climática tiene cuatro estaciones bien marcadas?",
-          "opciones": [
-            "Cálida",
-            "Templada",
-            "Fría"
-          ],
-          "correcta": 1,
-          "explicacion": "Las zonas templadas tienen temperaturas suaves con cuatro estaciones."
-        },
-        {
-          "id": "zo-q2",
-          "tipo": "test",
-          "enunciado": "El clima desértico pertenece a la zona…",
-          "opciones": [
-            "cálida",
-            "templada",
-            "fría"
-          ],
-          "correcta": 0,
-          "explicacion": "Ecuatorial, tropical y desértico son climas de la zona cálida."
-        },
-        {
-          "id": "zo-q3",
-          "tipo": "vf",
-          "enunciado": "Puede haber clima frío cerca del ecuador si estamos en una montaña muy alta.",
-          "correcta": true,
-          "explicacion": "Las zonas de alta montaña son frías aunque estén en latitudes cálidas (la altitud manda)."
-        },
-        {
-          "id": "zo-q4",
-          "tipo": "ordenar",
-          "enunciado": "Ordena del ecuador al polo norte.",
-          "items": [
-            "Ecuador",
-            "Trópico de Cáncer",
-            "Círculo Polar Ártico",
-            "Polo norte"
-          ],
-          "explicacion": "Ecuador → trópico de Cáncer → círculo polar ártico → polo norte."
-        },
-        {
-          "id": "zo-q5",
-          "tipo": "test",
-          "enunciado": "¿Entre qué dos líneas está la zona cálida?",
-          "opciones": [
-            "Entre los trópicos",
-            "Entre los círculos polares",
-            "Entre el ecuador y el polo"
-          ],
-          "correcta": 0,
-          "explicacion": "Entre el trópico de Cáncer y el de Capricornio."
-        }
-      ]
-    },
-    {
-      "id": "espana",
-      "titulo": "Los climas de España",
-      "resumen": "En España hay cinco tipos de clima:\n\n- **Continental:** interior de la Península (Madrid, Castilla y León, Castilla-La Mancha, Aragón, parte de Extremadura). Temperaturas **extremas**: inviernos muy fríos y veranos muy calurosos. Lluvia en otoño y primavera, escasa en verano. Pinos y encinas.\n- **Oceánico:** norte (Galicia, Asturias, Cantabria, País Vasco, norte de Navarra), la **«España verde»**. Inviernos frescos y veranos suaves. Lluvia abundante todo el año. Bosques de hoja caduca: robles y castaños.\n- **Mediterráneo:** costa mediterránea, Andalucía y Baleares. Inviernos templados y veranos cálidos (más de 27 °C). Lluvias irregulares, a veces **torrenciales**. Encinas, alcornoques, pinos y matorral (tomillo, jara, romero).\n- **Subtropical:** Islas Canarias. Suave y cálido todo el año (20–25 °C), lluvias muy escasas. Drago y pino canario.\n- **De montaña:** Pirineos, Cordillera Cantábrica, Sistema Central, Sistema Ibérico y Sierra Nevada. Veranos frescos e inviernos muy fríos, mucha precipitación (nieve en invierno). Abetos, pinos y robles en las zonas más bajas.",
-      "esquema": {
-        "texto": "Climas de España",
-        "hijos": [
-          {
-            "texto": "Continental",
-            "hijos": [
-              {
-                "texto": "Interior: Madrid"
-              },
-              {
-                "texto": "Temperaturas extremas"
-              }
-            ]
-          },
-          {
-            "texto": "Oceánico",
-            "hijos": [
-              {
-                "texto": "Norte: España verde"
-              },
-              {
-                "texto": "Lluvia todo el año"
-              }
-            ]
-          },
-          {
-            "texto": "Mediterráneo",
-            "hijos": [
-              {
-                "texto": "Costa, Andalucía, Baleares"
-              },
-              {
-                "texto": "Lluvias torrenciales"
-              }
-            ]
-          },
-          {
-            "texto": "Subtropical",
-            "hijos": [
-              {
-                "texto": "Canarias: 20–25 °C"
-              }
-            ]
-          },
-          {
-            "texto": "Montaña",
-            "hijos": [
-              {
-                "texto": "Pirineos, Sierra Nevada…"
-              }
-            ]
-          }
-        ]
-      },
-      "tarjetas": [
-        {
-          "id": "es-t1",
-          "frente": "¿Qué clima tiene Madrid?",
-          "reverso": "Continental: inviernos muy fríos y veranos muy calurosos."
-        },
-        {
-          "id": "es-t2",
-          "frente": "¿Qué es la «España verde»?",
-          "reverso": "El norte peninsular, con clima oceánico y lluvia abundante todo el año."
-        },
-        {
-          "id": "es-t3",
-          "frente": "Clima de las Islas Canarias",
-          "reverso": "Subtropical: suave y cálido todo el año, con pocas lluvias. Drago y pino canario."
-        },
-        {
-          "id": "es-t4",
-          "frente": "Vegetación del clima oceánico",
-          "reverso": "Bosques de hoja caduca: robles y castaños."
-        },
-        {
-          "id": "es-t5",
-          "frente": "¿Dónde hay clima mediterráneo?",
-          "reverso": "En la costa mediterránea, Andalucía y Baleares."
-        },
-        {
-          "id": "es-t6",
-          "frente": "Nombra tres montañas con clima de montaña.",
-          "reverso": "Pirineos, Sistema Central, Sierra Nevada (también Cordillera Cantábrica y Sistema Ibérico)."
-        }
-      ],
-      "preguntas": [
-        {
-          "id": "es-q1",
-          "tipo": "test",
-          "enunciado": "Inviernos muy fríos y veranos muy calurosos en el interior de la Península. ¿Qué clima es?",
-          "opciones": [
-            "Continental",
-            "Oceánico",
-            "Subtropical"
-          ],
-          "correcta": 0,
-          "explicacion": "El continental tiene temperaturas extremas."
-        },
-        {
-          "id": "es-q2",
-          "tipo": "test",
-          "enunciado": "¿Qué clima tiene Galicia?",
-          "opciones": [
-            "Mediterráneo",
-            "Oceánico",
-            "Continental"
-          ],
-          "correcta": 1,
-          "explicacion": "Galicia forma parte de la España verde, con clima oceánico."
-        },
-        {
-          "id": "es-q3",
-          "tipo": "test",
-          "enunciado": "Lluvias torrenciales, veranos de más de 27 °C, romero y tomillo… ¿Qué clima?",
-          "opciones": [
-            "Mediterráneo",
-            "De montaña",
-            "Oceánico"
-          ],
-          "correcta": 0,
-          "explicacion": "Son rasgos del clima mediterráneo."
-        },
-        {
-          "id": "es-q4",
-          "tipo": "vf",
-          "enunciado": "El drago es un árbol típico de las Islas Canarias.",
-          "correcta": true,
-          "explicacion": "Es autóctono del clima subtropical canario."
-        },
-        {
-          "id": "es-q5",
-          "tipo": "test",
-          "enunciado": "¿Qué vegetación es propia del clima oceánico?",
-          "opciones": [
-            "Robles y castaños",
-            "Drago y pino canario",
-            "Jara y romero"
-          ],
-          "correcta": 0,
-          "explicacion": "Bosques de hoja caduca: robles y castaños."
-        },
-        {
-          "id": "es-q6",
-          "tipo": "respuesta",
-          "enunciado": "¿Cuántos tipos de clima hay en España según el tema?",
-          "respuestas": [
-            "5",
-            "cinco"
-          ],
-          "explicacion": "Continental, oceánico, mediterráneo, subtropical y de montaña."
-        }
-      ]
-    }
-  ],
-  "retos": [
-    {
-      "id": "cs-r1",
-      "titulo": "Detective del clima",
-      "enunciado": "Madrid y Valencia están casi a la misma latitud, pero Valencia tiene inviernos más suaves y Madrid veranos más extremos. Explica por qué usando los factores climáticos.",
-      "pista": "¿Cuál está junto al mar? ¿Cuál está más alto?",
-      "solucion": "Valencia está en la costa: el mar regula la temperatura. Madrid está en el interior y a más altitud (unos 650 m), por eso tiene temperaturas más extremas (clima continental)."
-    },
-    {
-      "id": "cs-r2",
-      "titulo": "Montaña en el ecuador",
-      "enunciado": "El Kilimanjaro está en África, muy cerca del ecuador, y tiene nieve en la cima. ¿Cómo es posible?",
-      "pista": "Hay dos factores en juego: uno dice «calor» y otro dice «frío».",
-      "solucion": "Por su latitud debería hacer calor, pero la altitud es enorme (casi 6000 m): a mayor altitud, menor temperatura, así que en la cima hay clima de alta montaña."
-    },
-    {
-      "id": "cs-r3",
-      "titulo": "Tiempo frente a clima",
-      "enunciado": "Tu primo dice: «Este fin de semana ha hecho calor en Burgos, así que Burgos tiene clima cálido». ¿Qué le explicarías?",
-      "pista": "¿Cuántos años hacen falta para hablar de clima?",
-      "solucion": "Un fin de semana es tiempo atmosférico, no clima. El clima se calcula con datos de 30 años o más; Burgos tiene clima continental, con inviernos fríos."
-    }
-  ],
-  "mision": {
-    "titulo": "Estación meteorológica casera",
-    "pregunta": "¿Cómo cambia el tiempo en casa durante una semana? ¿Coincide con lo que dicen las previsiones?",
-    "por_que": "Los meteorólogos miden los elementos del clima cada día. Con aparatos sencillos puedes hacer lo mismo y comprobar si las previsiones aciertan.",
-    "pasos": [
-      "Con un adulto, fabrica un pluviómetro con una botella de plástico cortada y una regla pegada.",
-      "Haz una veleta con una pajita, cartulina y un alfiler en un lápiz con goma, o usa una cinta atada en el balcón.",
-      "Durante 7 días, a la misma hora, apunta: temperatura (termómetro de casa o la web de AEMET), lluvia en el pluviómetro, dirección del viento y cómo está el cielo.",
-      "Cada noche, apunta también la previsión para el día siguiente.",
-      "Al final, compara tus datos con las previsiones: ¿cuántas acertaron?",
-      "Prepara tu producto final."
-    ],
-    "fuentes": [
-      {
-        "nombre": "AEMET (Agencia Estatal de Meteorología)",
-        "url": "https://www.aemet.es"
-      },
-      {
-        "nombre": "Las infografías del tema en el aula virtual"
-      },
-      {
-        "nombre": "Tu libro de Ciencias Sociales"
-      }
-    ],
-    "bulos": [
-      "«Va a ser el invierno más frío del siglo»: nadie puede predecir con seguridad un invierno entero.",
-      "Previsiones a más de una semana vista: son muy poco fiables.",
-      "Webs o vídeos que no dicen de dónde sacan los datos."
-    ],
-    "productos": [
-      "Diario meteorológico con gráficas",
-      "Parte del tiempo grabado en vídeo",
-      "Mural de tus aparatos y resultados"
+     },
+     {
+      "texto": "Tiempo (ahora) ≠ Clima (30 años o más)"
+     }
     ]
-  },
-  "papel": [
+   },
+   "tarjetas": [
     {
-      "id": "p-mapa-climas",
-      "titulo": "Mapa de climas de España",
-      "enunciado": "Calca o dibuja un mapa de España (con Baleares y Canarias). Colorea cada clima de un color con su leyenda: continental, oceánico, mediterráneo, subtropical y de montaña. Marca dónde vives con una estrella.",
-      "solucion": "Continental en el interior (Madrid), oceánico en el norte, mediterráneo en la costa este, Andalucía y Baleares, subtropical en Canarias y montaña en Pirineos, Cordillera Cantábrica, Sistemas Central e Ibérico y Sierra Nevada. Arroyomolinos: continental."
+     "id": "fe-t1",
+     "frente": "¿Qué es la atmósfera?",
+     "reverso": "La capa de gases que rodea la Tierra (oxígeno, nitrógeno, dióxido de carbono…)."
     },
     {
-      "id": "p-aparatos",
-      "titulo": "Fichas de aparatos",
-      "enunciado": "Haz 5 fichas de cartulina, una por elemento del clima: dibujo del aparato, qué mide y en qué unidad. Después juega con alguien a «¿qué aparato soy?».",
-      "solucion": "Termómetro (°C), higrómetro (%), anemómetro (m/s) y veleta (dirección), barómetro (mb), pluviómetro (L/m²)."
+     "id": "fe-t2",
+     "frente": "¿Para qué sirve la atmósfera? (3 cosas)",
+     "reverso": "Aporta oxígeno, protege de los rayos dañinos del Sol y mantiene una temperatura adecuada para la vida."
     },
     {
-      "id": "p-parte",
-      "titulo": "Presentador del tiempo",
-      "enunciado": "Prepara en papel el parte del tiempo de mañana para España con al menos 4 símbolos (sol, lluvia, nieve, viento…) y preséntalo a tu familia como si fueras el hombre o la mujer del tiempo. Usa las palabras «precipitaciones», «temperatura» y «viento».",
-      "solucion": "Comprobad que usa bien el vocabulario del tema y que distingue el tiempo (mañana) del clima (lo habitual)."
+     "id": "fe-t3",
+     "frente": "Capas de la atmósfera de abajo arriba",
+     "reverso": "Troposfera, estratosfera, mesosfera, termosfera y exosfera."
+    },
+    {
+     "id": "fe-t4",
+     "frente": "¿En qué capa ocurren los fenómenos atmosféricos?",
+     "reverso": "En la troposfera (hasta unos 12 km)."
+    },
+    {
+     "id": "fe-t5",
+     "frente": "¿Qué tiene de especial la estratosfera?",
+     "reverso": "Tiene ozono, que absorbe los rayos ultravioleta del Sol."
+    },
+    {
+     "id": "fe-t6",
+     "frente": "Tipos de precipitaciones",
+     "reverso": "Lluvia (líquida), nieve y granizo (sólidos)."
+    },
+    {
+     "id": "fe-t7",
+     "frente": "Tipos de viento de menos a más fuerte",
+     "reverso": "Brisa, vendaval y huracán."
+    },
+    {
+     "id": "fe-t8",
+     "frente": "Tiempo atmosférico vs. clima",
+     "reverso": "Tiempo: un momento y lugar concretos. Clima: lo habitual en un lugar tras décadas de estudio (30 años o más)."
     }
+   ],
+   "preguntas": [
+    {
+     "tipo": "test",
+     "enunciado": "¿En qué capa de la atmósfera se producen la lluvia, el viento y las nubes?",
+     "opciones": [
+      "Troposfera",
+      "Estratosfera",
+      "Mesosfera",
+      "Exosfera"
+     ],
+     "correcta": 0,
+     "explicacion": "Los fenómenos atmosféricos ocurren en la troposfera, la capa más baja.",
+     "id": "fe-q1"
+    },
+    {
+     "tipo": "test",
+     "enunciado": "¿Qué gas de la estratosfera nos protege de los rayos ultravioleta?",
+     "opciones": [
+      "Ozono",
+      "Nitrógeno",
+      "Oxígeno",
+      "Vapor de agua"
+     ],
+     "correcta": 0,
+     "explicacion": "El ozono absorbe los rayos ultravioleta.",
+     "id": "fe-q2"
+    },
+    {
+     "tipo": "ordenar",
+     "enunciado": "Ordena las capas de la atmósfera de abajo arriba.",
+     "items": [
+      "Troposfera",
+      "Estratosfera",
+      "Mesosfera",
+      "Termosfera",
+      "Exosfera"
+     ],
+     "explicacion": "Tropo, estrato, meso, termo, exo.",
+     "id": "fe-q3"
+    },
+    {
+     "tipo": "vf",
+     "enunciado": "En la mesosfera podríamos respirar sin problema.",
+     "correcta": false,
+     "explicacion": "En la mesosfera, termosfera y exosfera el aire es irrespirable: casi no hay oxígeno.",
+     "id": "fe-q4"
+    },
+    {
+     "tipo": "test",
+     "enunciado": "El granizo es…",
+     "opciones": [
+      "Agua en estado sólido",
+      "Agua en estado líquido",
+      "Un tipo de viento",
+      "Una nube"
+     ],
+     "correcta": 0,
+     "explicacion": "La nieve y el granizo son precipitaciones de agua sólida.",
+     "id": "fe-q5"
+    },
+    {
+     "tipo": "test",
+     "enunciado": "«No olvides el paraguas, esta tarde va a llover». ¿Tiempo o clima?",
+     "opciones": [
+      "Tiempo",
+      "Clima"
+     ],
+     "correcta": 0,
+     "explicacion": "Habla de una tarde concreta: tiempo atmosférico.",
+     "id": "fe-q6"
+    },
+    {
+     "tipo": "test",
+     "enunciado": "«Este ha sido el verano más caluroso de los últimos 30 años». ¿Tiempo o clima?",
+     "opciones": [
+      "Clima",
+      "Tiempo"
+     ],
+     "correcta": 0,
+     "explicacion": "Compara con un periodo largo de años: habla del clima.",
+     "id": "fe-q7"
+    },
+    {
+     "tipo": "respuesta",
+     "enunciado": "¿Cómo se llama un viento muy fuerte?",
+     "respuestas": [
+      "huracan",
+      "un huracan",
+      "el huracan"
+     ],
+     "explicacion": "Brisa (suave) → vendaval (fuerte) → huracán (muy fuerte).",
+     "id": "fe-q8"
+    }
+   ]
+  },
+  {
+   "id": "elementos",
+   "titulo": "Elementos del clima",
+   "resumen": "Para conocer el clima se estudian sus **elementos** y sus **factores**. Los elementos son lo que se **mide**:\n\n- **Temperatura:** la energía térmica (calor o frío) del aire. Se mide con el **termómetro**, en **grados centígrados (°C)**.\n- **Humedad:** la cantidad de **vapor de agua** en la atmósfera. Depende de la temperatura: si hace más calor suele haber más humedad. Se mide con el **higrómetro**.\n- **Viento:** el aire en movimiento. Su velocidad se mide con el **anemómetro** (en **m/s**) y su dirección con la **veleta**.\n- **Presión atmosférica:** el **peso del aire** sobre un punto. **Baja** cuanto más subimos sobre el nivel del mar. **Altas presiones → tiempo soleado; bajas presiones → precipitaciones.** Se mide con el **barómetro**, en **milibares (mb)**.\n- **Precipitaciones:** el agua que cae (lluvia, nieve, granizo). Son más abundantes cerca del ecuador, del mar o en las montañas. Se miden con el **pluviómetro**, en **litros por metro cuadrado (L/m²)** o **milímetros (mm)**.",
+   "esquema": {
+    "texto": "Elementos del clima",
+    "hijos": [
+     {
+      "texto": "Temperatura → termómetro (°C)"
+     },
+     {
+      "texto": "Humedad → higrómetro"
+     },
+     {
+      "texto": "Viento → anemómetro (m/s) + veleta"
+     },
+     {
+      "texto": "Presión → barómetro (mb)",
+      "hijos": [
+       {
+        "texto": "Alta: sol"
+       },
+       {
+        "texto": "Baja: lluvia"
+       }
+      ]
+     },
+     {
+      "texto": "Precipitaciones → pluviómetro (L/m² o mm)"
+     }
+    ]
+   },
+   "tarjetas": [
+    {
+     "id": "el-t1",
+     "frente": "Termómetro",
+     "reverso": "Mide la temperatura, en grados centígrados (°C)."
+    },
+    {
+     "id": "el-t2",
+     "frente": "Higrómetro",
+     "reverso": "Mide la humedad (vapor de agua del aire)."
+    },
+    {
+     "id": "el-t3",
+     "frente": "Anemómetro",
+     "reverso": "Mide la velocidad del viento, en metros por segundo (m/s)."
+    },
+    {
+     "id": "el-t4",
+     "frente": "Veleta",
+     "reverso": "Indica la dirección del viento."
+    },
+    {
+     "id": "el-t5",
+     "frente": "Barómetro",
+     "reverso": "Mide la presión atmosférica, en milibares (mb)."
+    },
+    {
+     "id": "el-t6",
+     "frente": "Pluviómetro",
+     "reverso": "Mide las precipitaciones, en L/m² o mm."
+    },
+    {
+     "id": "el-t7",
+     "frente": "¿Qué es la presión atmosférica?",
+     "reverso": "El peso del aire sobre un punto. Disminuye al subir de altura."
+    },
+    {
+     "id": "el-t8",
+     "frente": "Altas y bajas presiones",
+     "reverso": "Altas: tiempo soleado. Bajas: precipitaciones."
+    }
+   ],
+   "preguntas": [
+    {
+     "tipo": "test",
+     "enunciado": "¿Qué aparato mide la presión atmosférica?",
+     "opciones": [
+      "Barómetro",
+      "Pluviómetro",
+      "Higrómetro",
+      "Anemómetro"
+     ],
+     "correcta": 0,
+     "explicacion": "Barómetro → presión, en milibares.",
+     "id": "el-q1"
+    },
+    {
+     "tipo": "test",
+     "enunciado": "¿En qué unidad se mide la precipitación?",
+     "opciones": [
+      "Litros por metro cuadrado",
+      "Milibares",
+      "Grados centígrados",
+      "Metros por segundo"
+     ],
+     "correcta": 0,
+     "explicacion": "L/m² o milímetros.",
+     "id": "el-q2"
+    },
+    {
+     "tipo": "respuesta",
+     "enunciado": "¿Qué aparato mide la humedad?",
+     "respuestas": [
+      "higrometro",
+      "el higrometro"
+     ],
+     "explicacion": "El higrómetro.",
+     "id": "el-q3"
+    },
+    {
+     "tipo": "test",
+     "enunciado": "Mañana habrá altas presiones. ¿Qué tiempo esperas?",
+     "opciones": [
+      "Soleado",
+      "Lluvioso",
+      "Nevadas seguro",
+      "Huracán"
+     ],
+     "correcta": 0,
+     "explicacion": "Las altas presiones se asocian con tiempo soleado.",
+     "id": "el-q4"
+    },
+    {
+     "tipo": "vf",
+     "enunciado": "Cuanto más subimos sobre el nivel del mar, mayor es la presión atmosférica.",
+     "correcta": false,
+     "explicacion": "Al revés: al subir hay menos aire encima, así que la presión baja.",
+     "id": "el-q5"
+    },
+    {
+     "tipo": "vf",
+     "enunciado": "Cuando hace más calor suele haber más humedad.",
+     "correcta": true,
+     "explicacion": "La humedad depende de la temperatura: normalmente a más temperatura, más humedad.",
+     "id": "el-q6"
+    },
+    {
+     "tipo": "test",
+     "enunciado": "El anemómetro mide la velocidad del viento. ¿Qué aparato indica su dirección?",
+     "opciones": [
+      "La veleta",
+      "El barómetro",
+      "El termómetro",
+      "El pluviómetro"
+     ],
+     "correcta": 0,
+     "explicacion": "La veleta señala hacia dónde sopla.",
+     "id": "el-q7"
+    },
+    {
+     "tipo": "test",
+     "enunciado": "¿Dónde suelen ser más abundantes las precipitaciones?",
+     "opciones": [
+      "Cerca del ecuador, del mar o en montañas",
+      "En los desiertos",
+      "Lejos del mar y en llanuras",
+      "En los polos"
+     ],
+     "correcta": 0,
+     "explicacion": "Así lo explica el libro.",
+     "id": "el-q8"
+    }
+   ]
+  },
+  {
+   "id": "factores",
+   "titulo": "Factores climáticos",
+   "resumen": "Los **factores climáticos** explican **por qué** cada lugar tiene su clima:\n\n- **Latitud:** la distancia de un lugar **al ecuador**. Cuanto **más cerca del ecuador, más cálido**; cuanto más cerca de los polos, más frío. En el ecuador los rayos del Sol llegan **perpendiculares** y calientan más; a los polos llegan **muy inclinados**.\n- **Altitud:** la altura sobre el **nivel del mar**. **A mayor altitud, menor temperatura**: baja **1 °C cada 150 m** aproximadamente. Por eso hace más frío en la montaña que en la llanura.\n- **Influencia del mar:** el agua se calienta y se enfría **más despacio** que la tierra. Por eso en la **costa** las temperaturas son **más suaves** todo el año, hay más **precipitaciones** y **humedad**, y vientos más fuertes.\n- **Relieve:** montañas, colinas, valles… Las montañas **frenan el viento** y las nubes; al chocar contra ellas se producen **precipitaciones**.",
+   "esquema": {
+    "texto": "Factores climáticos",
+    "hijos": [
+     {
+      "texto": "Latitud: + cerca del ecuador = + calor"
+     },
+     {
+      "texto": "Altitud: −1 °C cada 150 m"
+     },
+     {
+      "texto": "Mar: temperaturas suaves, + humedad y lluvia"
+     },
+     {
+      "texto": "Relieve: las montañas frenan nubes → lluvia"
+     }
+    ]
+   },
+   "tarjetas": [
+    {
+     "id": "fa-t1",
+     "frente": "¿Qué es la latitud?",
+     "reverso": "La distancia de un lugar al ecuador."
+    },
+    {
+     "id": "fa-t2",
+     "frente": "¿Por qué hace más calor en el ecuador?",
+     "reverso": "Porque los rayos del Sol llegan perpendiculares; a los polos llegan muy inclinados y calientan menos."
+    },
+    {
+     "id": "fa-t3",
+     "frente": "¿Qué es la altitud?",
+     "reverso": "La altura sobre el nivel del mar."
+    },
+    {
+     "id": "fa-t4",
+     "frente": "¿Cuánto baja la temperatura con la altitud?",
+     "reverso": "Alrededor de 1 °C cada 150 metros."
+    },
+    {
+     "id": "fa-t5",
+     "frente": "¿Por qué la costa tiene temperaturas suaves?",
+     "reverso": "Porque el mar se calienta y se enfría más despacio que la tierra y regula la temperatura."
+    },
+    {
+     "id": "fa-t6",
+     "frente": "¿Cómo influye el relieve?",
+     "reverso": "Las montañas frenan el viento y las nubes; al chocar contra ellas se producen precipitaciones."
+    }
+   ],
+   "preguntas": [
+    {
+     "tipo": "test",
+     "enunciado": "Un pueblo está a 1500 m más de altura que otro. ¿Cuántos grados más frío hará, más o menos?",
+     "opciones": [
+      "10 °C",
+      "1 °C",
+      "15 °C",
+      "150 °C"
+     ],
+     "correcta": 0,
+     "explicacion": "1 °C cada 150 m: 1500 ÷ 150 = 10 °C.",
+     "id": "fa-q1"
+    },
+    {
+     "tipo": "vf",
+     "enunciado": "En la costa las temperaturas suelen ser más extremas que en el interior.",
+     "correcta": false,
+     "explicacion": "Al revés: el mar suaviza las temperaturas.",
+     "id": "fa-q2"
+    },
+    {
+     "tipo": "test",
+     "enunciado": "¿Qué factor explica que Noruega sea más fría que Marruecos?",
+     "opciones": [
+      "La latitud",
+      "El relieve",
+      "La influencia del mar",
+      "La humedad"
+     ],
+     "correcta": 0,
+     "explicacion": "Noruega está mucho más lejos del ecuador.",
+     "id": "fa-q3"
+    },
+    {
+     "tipo": "respuesta",
+     "enunciado": "¿Cómo se llama la altura de un lugar sobre el nivel del mar?",
+     "respuestas": [
+      "altitud",
+      "la altitud"
+     ],
+     "explicacion": "La altitud.",
+     "id": "fa-q4"
+    },
+    {
+     "tipo": "test",
+     "enunciado": "Unas nubes chocan contra una cordillera. ¿Qué es probable que pase?",
+     "opciones": [
+      "Que llueva o nieve en la ladera",
+      "Que suba la temperatura",
+      "Que desaparezca el viento en todo el país",
+      "Nada"
+     ],
+     "correcta": 0,
+     "explicacion": "El relieve frena las nubes y provoca precipitaciones.",
+     "id": "fa-q5"
+    },
+    {
+     "tipo": "vf",
+     "enunciado": "La humedad es un factor climático.",
+     "correcta": false,
+     "explicacion": "La humedad es un elemento (se mide). Los factores son latitud, altitud, mar y relieve.",
+     "id": "fa-q6"
+    },
+    {
+     "tipo": "test",
+     "enunciado": "En la foto de Mallorca, la zona A está junto al mar y la B en lo alto de la montaña. ¿Dónde hará más frío en invierno?",
+     "opciones": [
+      "En B",
+      "En A",
+      "Igual en las dos"
+     ],
+     "correcta": 0,
+     "explicacion": "B tiene más altitud y está lejos del efecto suavizador del mar.",
+     "id": "fa-q7"
+    }
+   ]
+  },
+  {
+   "id": "zonas",
+   "titulo": "Las zonas climáticas de la Tierra",
+   "resumen": "Al combinar elementos y factores salen las **zonas climáticas**. Clima, agua, flora y fauna forman los **biomas**.\n\n- **Zona cálida:** entre el **trópico de Cáncer** y el **trópico de Capricornio**. Temperaturas **siempre por encima de 18–20 °C**. Climas: **ecuatorial, tropical y desértico**.\n- **Zona templada:** en los dos hemisferios, entre los **trópicos** y los **círculos polares**. Las temperaturas cambian con las **estaciones** porque los rayos llegan semiinclinados. Climas: **oceánico, mediterráneo, continental y desértico templado**. **España** está aquí (salvo **Canarias**, en la zona cálida).\n- **Zona fría:** entre los **círculos polares y los polos**, y también en la **alta montaña**. Los rayos llegan muy inclinados: frío todo el año. Climas: **polar y de alta montaña**.\n\n**¡Toma nota!** El **Protocolo de Kioto (1997)** busca reducir los gases de efecto invernadero, pero algunos países muy contaminantes lo han abandonado. Los que más emiten: **China (30 %)**, EE. UU. (13 %), UE y Reino Unido (9 %), India (7 %) y Rusia (5 %).",
+   "esquema": {
+    "texto": "Zonas climáticas",
+    "hijos": [
+     {
+      "texto": "Cálida (entre trópicos)",
+      "hijos": [
+       {
+        "texto": "Ecuatorial, tropical, desértico"
+       }
+      ]
+     },
+     {
+      "texto": "Templada (trópicos – círculos polares)",
+      "hijos": [
+       {
+        "texto": "Oceánico, mediterráneo, continental, desértico templado"
+       },
+       {
+        "texto": "España (Canarias: cálida)"
+       }
+      ]
+     },
+     {
+      "texto": "Fría (círculos polares – polos, alta montaña)",
+      "hijos": [
+       {
+        "texto": "Polar, alta montaña"
+       }
+      ]
+     }
+    ]
+   },
+   "tarjetas": [
+    {
+     "id": "zo-t1",
+     "frente": "Zona cálida: ¿dónde está?",
+     "reverso": "Entre el trópico de Cáncer y el de Capricornio."
+    },
+    {
+     "id": "zo-t2",
+     "frente": "Climas de la zona cálida",
+     "reverso": "Ecuatorial, tropical y desértico."
+    },
+    {
+     "id": "zo-t3",
+     "frente": "Zona templada: ¿dónde está?",
+     "reverso": "En los dos hemisferios, entre los trópicos y los círculos polares."
+    },
+    {
+     "id": "zo-t4",
+     "frente": "Climas de la zona templada",
+     "reverso": "Oceánico, mediterráneo, continental y desértico templado."
+    },
+    {
+     "id": "zo-t5",
+     "frente": "Zona fría: ¿dónde está?",
+     "reverso": "Entre los círculos polares y los polos, y en la alta montaña."
+    },
+    {
+     "id": "zo-t6",
+     "frente": "¿Qué es un bioma?",
+     "reverso": "El conjunto de clima, agua, flora y fauna de una zona."
+    },
+    {
+     "id": "zo-t7",
+     "frente": "Protocolo de Kioto",
+     "reverso": "Acuerdo de 1997 para reducir los gases de efecto invernadero."
+    }
+   ],
+   "preguntas": [
+    {
+     "tipo": "test",
+     "enunciado": "¿En qué zona climática está la mayor parte de España?",
+     "opciones": [
+      "Templada",
+      "Cálida",
+      "Fría"
+     ],
+     "correcta": 0,
+     "explicacion": "España está en la zona templada; Canarias, en la cálida.",
+     "id": "zo-q1"
+    },
+    {
+     "tipo": "test",
+     "enunciado": "¿Qué clima NO es de la zona cálida?",
+     "opciones": [
+      "Mediterráneo",
+      "Ecuatorial",
+      "Tropical",
+      "Desértico"
+     ],
+     "correcta": 0,
+     "explicacion": "El mediterráneo es de la zona templada.",
+     "id": "zo-q2"
+    },
+    {
+     "tipo": "vf",
+     "enunciado": "En la zona cálida las temperaturas son siempre superiores a 18–20 °C.",
+     "correcta": true,
+     "explicacion": "Así es durante todo el año.",
+     "id": "zo-q3"
+    },
+    {
+     "tipo": "vf",
+     "enunciado": "Puede haber clima frío cerca del ecuador si estamos en una montaña muy alta.",
+     "correcta": true,
+     "explicacion": "La alta montaña también es zona fría.",
+     "id": "zo-q4"
+    },
+    {
+     "tipo": "test",
+     "enunciado": "¿Por qué en la zona templada hay estaciones?",
+     "opciones": [
+      "Porque los rayos del Sol llegan semiinclinados y cambian a lo largo del año",
+      "Porque está junto al mar",
+      "Porque no hay viento",
+      "Porque hay ozono"
+     ],
+     "correcta": 0,
+     "explicacion": "La inclinación de los rayos cambia con las estaciones.",
+     "id": "zo-q5"
+    },
+    {
+     "tipo": "test",
+     "enunciado": "¿Qué país emite más gases contaminantes según el libro?",
+     "opciones": [
+      "China",
+      "India",
+      "Rusia",
+      "EE. UU."
+     ],
+     "correcta": 0,
+     "explicacion": "China, con un 30 % de las emisiones mundiales.",
+     "id": "zo-q6"
+    },
+    {
+     "tipo": "respuesta",
+     "enunciado": "¿En qué año se firmó el Protocolo de Kioto?",
+     "respuestas": [
+      "1997"
+     ],
+     "explicacion": "En 1997.",
+     "id": "zo-q7"
+    }
+   ]
+  },
+  {
+   "id": "espana",
+   "titulo": "Los climas de España",
+   "resumen": "España está en la **zona templada** pero, por su situación, la **latitud** y la **altitud**, tiene **gran variedad climática**:\n\n### **Continental** (interior)\n- 🌡️ Extremas: muy frías en invierno, muy cálidas en verano\n- 🌧️ Otoño y primavera; nieve en invierno; escasas en verano\n- 🌳 Pinos, encinas (hoja perenne)\n\n### **Oceánico** (norte)\n- 🌡️ Frescas en invierno, suaves en verano\n- 🌧️ Abundantes todo el año\n- 🌳 Robles, castaños (hoja caduca): «la España verde»\n\n### **Mediterráneo** (costa este, sur y Baleares)\n- 🌡️ Inviernos templados, veranos cálidos (más de 27 °C)\n- 🌧️ Irregulares, a veces **torrenciales** (inundaciones)\n- 🌳 Encinas, alcornoques, pinos; tomillo, jara, romero\n\n### **Subtropical** (Canarias)\n- 🌡️ Suaves todo el año (20–25 °C)\n- 🌧️ Muy escasas (más en las islas del norte)\n- 🌳 Drago, pino canario\n\n### **De montaña**\n- 🌡️ Frescas en verano, muy frías en invierno (bajo 0 °C)\n- 🌧️ Abundantes, nieve en invierno\n- 🌳 Escasa; abetos, pinos, robles más abajo\n\n**¡Toma nota!** España actúa para **reducir emisiones (mitigación)** y para **adaptarse** a los efectos del cambio climático.",
+   "esquema": {
+    "texto": "Climas de España",
+    "hijos": [
+     {
+      "texto": "Continental: interior, temperaturas extremas"
+     },
+     {
+      "texto": "Oceánico: norte, lluvia todo el año, España verde"
+     },
+     {
+      "texto": "Mediterráneo: costa, veranos >27 °C, lluvias torrenciales"
+     },
+     {
+      "texto": "Subtropical: Canarias, 20–25 °C, drago"
+     },
+     {
+      "texto": "De montaña: frío, nieve"
+     }
+    ]
+   },
+   "tarjetas": [
+    {
+     "id": "es-t1",
+     "frente": "Clima continental",
+     "reverso": "Interior. Temperaturas extremas; lluvias en otoño y primavera; pinos y encinas."
+    },
+    {
+     "id": "es-t2",
+     "frente": "Clima oceánico",
+     "reverso": "Norte. Lluvias todo el año, temperaturas suaves; robles y castaños (España verde)."
+    },
+    {
+     "id": "es-t3",
+     "frente": "Clima mediterráneo",
+     "reverso": "Costa este, sur y Baleares. Veranos de más de 27 °C, lluvias irregulares y torrenciales; encinas, alcornoques, tomillo, romero."
+    },
+    {
+     "id": "es-t4",
+     "frente": "Clima subtropical",
+     "reverso": "Canarias. 20–25 °C todo el año, muy poca lluvia; drago y pino canario."
+    },
+    {
+     "id": "es-t5",
+     "frente": "Clima de montaña",
+     "reverso": "Inviernos bajo 0 °C, nieve; vegetación escasa, abetos."
+    },
+    {
+     "id": "es-t6",
+     "frente": "¿Qué es la «España verde»?",
+     "reverso": "La zona de clima oceánico del norte, con bosques de hoja caduca."
+    },
+    {
+     "id": "es-t7",
+     "frente": "Mitigación y adaptación",
+     "reverso": "Mitigación: reducir emisiones. Adaptación: prepararse para los efectos del cambio climático."
+    }
+   ],
+   "preguntas": [
+    {
+     "tipo": "test",
+     "enunciado": "¿Qué clima de España registra más precipitaciones?",
+     "opciones": [
+      "Oceánico",
+      "Mediterráneo",
+      "Subtropical",
+      "Continental"
+     ],
+     "correcta": 0,
+     "explicacion": "El oceánico: abundantes durante todo el año.",
+     "id": "es-q1"
+    },
+    {
+     "tipo": "test",
+     "enunciado": "¿Dónde hay clima subtropical en España?",
+     "opciones": [
+      "Islas Canarias",
+      "Baleares",
+      "Galicia",
+      "Madrid"
+     ],
+     "correcta": 0,
+     "explicacion": "En Canarias.",
+     "id": "es-q2"
+    },
+    {
+     "tipo": "vf",
+     "enunciado": "El drago es un árbol típico de las Islas Canarias.",
+     "correcta": true,
+     "explicacion": "Es autóctono del clima subtropical canario.",
+     "id": "es-q3"
+    },
+    {
+     "tipo": "test",
+     "enunciado": "Lluvias irregulares y a veces torrenciales, que provocan inundaciones. ¿Qué clima es?",
+     "opciones": [
+      "Mediterráneo",
+      "Oceánico",
+      "De montaña",
+      "Subtropical"
+     ],
+     "correcta": 0,
+     "explicacion": "Es una característica del mediterráneo.",
+     "id": "es-q4"
+    },
+    {
+     "tipo": "test",
+     "enunciado": "Robles y castaños, de hoja caduca, son típicos del clima…",
+     "opciones": [
+      "Oceánico",
+      "Subtropical",
+      "Mediterráneo",
+      "Desértico"
+     ],
+     "correcta": 0,
+     "explicacion": "Forman los bosques de la España verde.",
+     "id": "es-q5"
+    },
+    {
+     "tipo": "vf",
+     "enunciado": "En el clima mediterráneo los inviernos son muy fríos y los veranos frescos.",
+     "correcta": false,
+     "explicacion": "Inviernos templados y veranos cálidos (más de 27 °C).",
+     "id": "es-q6"
+    },
+    {
+     "tipo": "respuesta",
+     "enunciado": "¿Cómo se llama actuar para reducir las emisiones de gases?",
+     "respuestas": [
+      "mitigacion",
+      "la mitigacion"
+     ],
+     "explicacion": "Mitigación; prepararse para los efectos es adaptación.",
+     "id": "es-q7"
+    }
+   ]
+  },
+  {
+   "id": "madrid",
+   "titulo": "El clima de la Comunidad de Madrid",
+   "resumen": "En la Comunidad de Madrid hay **dos variedades climáticas**:\n\n### Clima continental mediterráneo\nEn **la mayor parte** de la comunidad (también en Arroyomolinos).\n- **Temperaturas extremas:** muy frías en invierno y altas en verano.\n- **Precipitaciones** más abundantes en **otoño y primavera**; nieve en invierno; **escasas en verano**.\n- **Vegetación** variada pero escasa: **encinas, robles, hayas y alcornoques**.\n\n### Clima de montaña\nEn el **noroeste**, en el **Sistema Central** (Guadarrama, Somosierra).\n- Temperaturas **frescas en verano y muy frías en invierno**.\n- Precipitaciones **abundantes todo el año**, con **nevadas**; menos en verano.\n- **Vegetación:** robles, hayas, pinos, abetos, coníferas y prados (Hayedo de Montejo, pinares de Guadarrama).\n\n### Los climogramas\nUn **climograma** muestra en una sola gráfica las **temperaturas** (línea roja, °C) y las **precipitaciones** (barras azules, mm) de cada mes. Comparando los de la estación del **Retiro** de **1960** y **2010** se ve cómo ha cambiado el clima de Madrid: **50 años** de diferencia.",
+   "esquema": {
+    "texto": "Clima de Madrid",
+    "hijos": [
+     {
+      "texto": "Continental mediterráneo (casi toda)",
+      "hijos": [
+       {
+        "texto": "Temperaturas extremas"
+       },
+       {
+        "texto": "Lluvia en otoño y primavera"
+       },
+       {
+        "texto": "Encinas, robles, alcornoques"
+       }
+      ]
+     },
+     {
+      "texto": "De montaña (noroeste, Sistema Central)",
+      "hijos": [
+       {
+        "texto": "Frío, nevadas"
+       },
+       {
+        "texto": "Pinos, hayas, abetos, prados"
+       }
+      ]
+     },
+     {
+      "texto": "Climograma: línea = temperatura, barras = lluvia"
+     }
+    ]
+   },
+   "tarjetas": [
+    {
+     "id": "ma-t1",
+     "frente": "Climas de la Comunidad de Madrid",
+     "reverso": "Continental mediterráneo y de montaña."
+    },
+    {
+     "id": "ma-t2",
+     "frente": "¿Dónde está el clima de montaña en Madrid?",
+     "reverso": "En el noroeste, en el Sistema Central (Guadarrama)."
+    },
+    {
+     "id": "ma-t3",
+     "frente": "Vegetación del continental mediterráneo madrileño",
+     "reverso": "Encinas, robles, hayas y alcornoques."
+    },
+    {
+     "id": "ma-t4",
+     "frente": "Vegetación de la montaña madrileña",
+     "reverso": "Robles, hayas, pinos, abetos, coníferas y prados."
+    },
+    {
+     "id": "ma-t5",
+     "frente": "¿Qué es un climograma?",
+     "reverso": "Una gráfica con las temperaturas (línea) y las precipitaciones (barras) de cada mes."
+    },
+    {
+     "id": "ma-t6",
+     "frente": "¿Qué clima tiene Arroyomolinos?",
+     "reverso": "Continental mediterráneo."
+    }
+   ],
+   "preguntas": [
+    {
+     "tipo": "test",
+     "enunciado": "¿Qué clima ocupa la mayor parte de la Comunidad de Madrid?",
+     "opciones": [
+      "Continental mediterráneo",
+      "De montaña",
+      "Oceánico",
+      "Subtropical"
+     ],
+     "correcta": 0,
+     "explicacion": "El de montaña solo está en el noroeste.",
+     "id": "ma-q1"
+    },
+    {
+     "tipo": "test",
+     "enunciado": "En un climograma, ¿qué representan las barras azules?",
+     "opciones": [
+      "Las precipitaciones",
+      "Las temperaturas",
+      "El viento",
+      "La presión"
+     ],
+     "correcta": 0,
+     "explicacion": "Barras = precipitaciones (mm); línea = temperatura (°C).",
+     "id": "ma-q2"
+    },
+    {
+     "tipo": "test",
+     "enunciado": "«En invierno hay que retirar la nieve de los caminos para que pasen los coches». ¿Qué clima madrileño es?",
+     "opciones": [
+      "De montaña",
+      "Continental mediterráneo"
+     ],
+     "correcta": 0,
+     "explicacion": "Nevadas frecuentes: clima de montaña.",
+     "id": "ma-q3"
+    },
+    {
+     "tipo": "test",
+     "enunciado": "«En verano hace demasiado calor; menos mal que vamos unos días al pueblo de la montaña». ¿Qué clima hay en la ciudad?",
+     "opciones": [
+      "Continental mediterráneo",
+      "De montaña"
+     ],
+     "correcta": 0,
+     "explicacion": "Veranos con temperaturas altas: continental mediterráneo.",
+     "id": "ma-q4"
+    },
+    {
+     "tipo": "vf",
+     "enunciado": "En el clima continental mediterráneo de Madrid llueve mucho en verano.",
+     "correcta": false,
+     "explicacion": "Las precipitaciones son escasas en verano.",
+     "id": "ma-q5"
+    },
+    {
+     "tipo": "respuesta",
+     "enunciado": "¿Cuántos años hay de diferencia entre los climogramas del Retiro de 1960 y 2010?",
+     "respuestas": [
+      "50",
+      "cincuenta"
+     ],
+     "explicacion": "2010 − 1960 = 50 años.",
+     "id": "ma-q6"
+    },
+    {
+     "tipo": "test",
+     "enunciado": "Madrid tiene mucho sol y pocas lluvias en verano. ¿Qué energía renovable conviene más?",
+     "opciones": [
+      "Energía solar",
+      "Reutilizar el agua de lluvia",
+      "Ninguna"
+     ],
+     "correcta": 0,
+     "explicacion": "Con tanta luz solar y poca lluvia, los paneles solares rinden más.",
+     "id": "ma-q7"
+    }
+   ]
+  },
+  {
+   "id": "cambio",
+   "titulo": "El cambio climático",
+   "resumen": "El **cambio climático** es la variación global de los climas de la Tierra **debida a la acción de los seres humanos**. La Tierra siempre se ha calentado y enfriado, pero muy despacio (millones de años); ahora la actividad humana **acelera** esos cambios.\n\n### Efecto invernadero y calentamiento global\n- El **efecto invernadero** es **natural y bueno**: algunos gases (como el **dióxido de carbono**) retienen parte del calor del Sol. Sin él, la Tierra estaría a unos **−18 °C** de media.\n- El problema: fábricas, coches, casas, oficinas e incendios emiten **demasiados gases de efecto invernadero**, que retienen **más calor del necesario**.\n- Eso provoca el **calentamiento global**: el **aumento de la temperatura** del planeta.\n- Ejemplo: el **glaciar Grinnell** (EE. UU.) perdió el **40 %** de su superficie entre 1966 y 2005.\n\n### ¿Tiene solución?\nAún estamos a tiempo. **Gobiernos y grandes empresas** deben reducir emisiones: economía verde, gestión de residuos, transporte con energías limpias y absorber el exceso de CO₂.\n\n### ¿Qué puedes hacer tú?\n- La regla de las **3R: reducir, reutilizar y reciclar**.\n- Electrodomésticos que consuman lo justo y ajustar la potencia eléctrica.\n- Bombillas **LED**.\n- **Apagar** los aparatos y no dejar cargadores enchufados.\n- Aislar bien la casa para usar menos calefacción y aire acondicionado.\n\n**¡Toma nota!** El sector energético (petróleo, carbón y gas) es de los que más contaminan: **unas 90 empresas** causan casi **dos tercios** de las emisiones mundiales.",
+   "esquema": {
+    "texto": "Cambio climático",
+    "hijos": [
+     {
+      "texto": "Efecto invernadero: natural (sin él, −18 °C)"
+     },
+     {
+      "texto": "Exceso de gases → calentamiento global",
+      "hijos": [
+       {
+        "texto": "Fábricas, coches, casas, incendios"
+       },
+       {
+        "texto": "Glaciares que se derriten"
+       }
+      ]
+     },
+     {
+      "texto": "Soluciones",
+      "hijos": [
+       {
+        "texto": "Gobiernos y empresas: economía verde, energías limpias"
+       },
+       {
+        "texto": "Tú: 3R, LED, apagar aparatos, aislar la casa"
+       }
+      ]
+     }
+    ]
+   },
+   "tarjetas": [
+    {
+     "id": "cc-t1",
+     "frente": "¿Qué es el cambio climático?",
+     "reverso": "La variación global de los climas de la Tierra debida a la acción humana."
+    },
+    {
+     "id": "cc-t2",
+     "frente": "¿Qué es el efecto invernadero?",
+     "reverso": "Un proceso natural: algunos gases retienen parte del calor del Sol y mantienen la Tierra habitable."
+    },
+    {
+     "id": "cc-t3",
+     "frente": "Temperatura media de la Tierra sin efecto invernadero",
+     "reverso": "Unos −18 °C."
+    },
+    {
+     "id": "cc-t4",
+     "frente": "¿Qué es el calentamiento global?",
+     "reverso": "El aumento de la temperatura del planeta por el exceso de gases de efecto invernadero emitidos por los humanos."
+    },
+    {
+     "id": "cc-t5",
+     "frente": "Diferencia: efecto invernadero vs. calentamiento global",
+     "reverso": "El efecto invernadero es natural y necesario; el calentamiento global es su exceso provocado por los humanos."
+    },
+    {
+     "id": "cc-t6",
+     "frente": "La regla de las 3R",
+     "reverso": "Reducir, reutilizar y reciclar."
+    },
+    {
+     "id": "cc-t7",
+     "frente": "Glaciar Grinnell",
+     "reverso": "Perdió el 40 % de su superficie entre 1966 y 2005."
+    }
+   ],
+   "preguntas": [
+    {
+     "tipo": "vf",
+     "enunciado": "El efecto invernadero es siempre malo para la Tierra.",
+     "correcta": false,
+     "explicacion": "Es natural y necesario: sin él la Tierra estaría a −18 °C. El problema es su exceso.",
+     "id": "cc-q1"
+    },
+    {
+     "tipo": "test",
+     "enunciado": "¿Qué temperatura media tendría la Tierra sin efecto invernadero?",
+     "opciones": [
+      "−18 °C",
+      "0 °C",
+      "15 °C",
+      "−100 °C"
+     ],
+     "correcta": 0,
+     "explicacion": "Unos −18 °C.",
+     "id": "cc-q2"
+    },
+    {
+     "tipo": "test",
+     "enunciado": "¿Cuál es la causa del cambio climático actual?",
+     "opciones": [
+      "La acción de los seres humanos",
+      "Solo los ciclos naturales",
+      "Los volcanes",
+      "La Luna"
+     ],
+     "correcta": 0,
+     "explicacion": "La actividad humana está acelerando los cambios.",
+     "id": "cc-q3"
+    },
+    {
+     "tipo": "ordenar",
+     "enunciado": "Ordena cómo se produce el calentamiento global.",
+     "items": [
+      "Fábricas y coches emiten gases",
+      "Los gases se acumulan en la atmósfera",
+      "Retienen más calor del necesario",
+      "Sube la temperatura del planeta"
+     ],
+     "explicacion": "Emisiones → acumulación → más calor retenido → calentamiento.",
+     "id": "cc-q4"
+    },
+    {
+     "tipo": "test",
+     "enunciado": "¿Cuál de estas acciones NO ayuda a frenar el cambio climático?",
+     "opciones": [
+      "Dejar los cargadores enchufados",
+      "Usar bombillas LED",
+      "Reciclar",
+      "Aislar la casa"
+     ],
+     "correcta": 0,
+     "explicacion": "Los cargadores enchufados gastan energía sin necesidad.",
+     "id": "cc-q5"
+    },
+    {
+     "tipo": "respuesta",
+     "enunciado": "¿Qué porcentaje de superficie perdió el glaciar Grinnell entre 1966 y 2005?",
+     "respuestas": [
+      "40",
+      "40%",
+      "40 %",
+      "cuarenta"
+     ],
+     "explicacion": "El 40 %.",
+     "id": "cc-q6"
+    },
+    {
+     "tipo": "test",
+     "enunciado": "Las 3R significan…",
+     "opciones": [
+      "Reducir, reutilizar, reciclar",
+      "Recoger, regar, reparar",
+      "Reír, respirar, relajarse"
+     ],
+     "correcta": 0,
+     "explicacion": "Reducir, reutilizar y reciclar.",
+     "id": "cc-q7"
+    },
+    {
+     "tipo": "test",
+     "enunciado": "¿Quién tiene la mayor responsabilidad para parar el cambio climático, según el libro?",
+     "opciones": [
+      "Los gobiernos y las grandes empresas",
+      "Solo los niños",
+      "Nadie",
+      "Los científicos"
+     ],
+     "correcta": 0,
+     "explicacion": "Aunque las acciones individuales también suman.",
+     "id": "cc-q8"
+    }
+   ]
+  }
+ ],
+ "retos": [
+  {
+   "id": "cs-r1",
+   "titulo": "Detective del clima",
+   "enunciado": "Madrid y Valencia están casi a la misma latitud, pero Valencia tiene inviernos más suaves y Madrid veranos más extremos. Explica por qué usando los factores climáticos.",
+   "pista": "¿Cuál está junto al mar? ¿Cuál está más alto?",
+   "solucion": "Valencia está en la costa: el mar regula la temperatura. Madrid está en el interior y a más altitud (unos 650 m), por eso tiene temperaturas más extremas (clima continental)."
+  },
+  {
+   "id": "cs-r2",
+   "titulo": "Montaña en el ecuador",
+   "enunciado": "El Kilimanjaro está en África, muy cerca del ecuador, y tiene nieve en la cima. ¿Cómo es posible?",
+   "pista": "Hay dos factores en juego: uno dice «calor» y otro dice «frío».",
+   "solucion": "Por su latitud debería hacer calor, pero la altitud es enorme (casi 6000 m): a mayor altitud, menor temperatura, así que en la cima hay clima de alta montaña."
+  },
+  {
+   "id": "cs-r3",
+   "titulo": "Tiempo frente a clima",
+   "enunciado": "Tu primo dice: «Este fin de semana ha hecho calor en Burgos, así que Burgos tiene clima cálido». ¿Qué le explicarías?",
+   "pista": "¿Cuántos años hacen falta para hablar de clima?",
+   "solucion": "Un fin de semana es tiempo atmosférico, no clima. El clima se calcula con datos de 30 años o más; Burgos tiene clima continental, con inviernos fríos."
+  },
+  {
+   "id": "cs-r4",
+   "titulo": "Madrid en 2050",
+   "enunciado": "Compara los climogramas del Retiro de 1960 y 2010 (página 37). ¿Qué ha cambiado? Con esa tendencia, ¿cómo crees que será el climograma de Madrid en 2050? Describe la línea de temperatura y las barras de lluvia.",
+   "pista": "Mira la temperatura máxima de cada año y en qué meses llueve más.",
+   "solucion": "Respuesta abierta. Lo razonable: temperaturas algo más altas, sobre todo en verano, y lluvias más irregulares. Lo importante es que justifique con los datos de los dos climogramas."
+  },
+  {
+   "id": "cs-r5",
+   "titulo": "¿Agua de lluvia o sol?",
+   "enunciado": "Tienes que elegir para Madrid un sistema de energía o ahorro: reutilizar el agua de lluvia o paneles solares. ¿Cuál eliges y por qué? Usa lo que sabes del clima madrileño.",
+   "pista": "¿Qué abunda más en Madrid, la lluvia o el sol?",
+   "solucion": "Paneles solares: el clima continental mediterráneo tiene muchas horas de sol y lluvias escasas, sobre todo en verano."
+  }
+ ],
+ "mision": {
+  "titulo": "Estación meteorológica casera",
+  "pregunta": "¿Cómo cambia el tiempo en casa durante una semana? ¿Coincide con lo que dicen las previsiones?",
+  "por_que": "Los meteorólogos miden los elementos del clima cada día. Con aparatos sencillos puedes hacer lo mismo y comprobar si las previsiones aciertan.",
+  "pasos": [
+   "Con un adulto, fabrica un pluviómetro con una botella de plástico cortada y una regla pegada.",
+   "Haz una veleta con una pajita, cartulina y un alfiler en un lápiz con goma, o usa una cinta atada en el balcón.",
+   "Durante 7 días, a la misma hora, apunta: temperatura (termómetro de casa o la web de AEMET), lluvia en el pluviómetro, dirección del viento y cómo está el cielo.",
+   "Cada noche, apunta también la previsión para el día siguiente.",
+   "Al final, compara tus datos con las previsiones: ¿cuántas acertaron?",
+   "Prepara tu producto final."
+  ],
+  "fuentes": [
+   {
+    "nombre": "AEMET (Agencia Estatal de Meteorología)",
+    "url": "https://www.aemet.es"
+   },
+   {
+    "nombre": "Tu libro de Ciencias Sociales"
+   },
+   {
+    "nombre": "Las infografías del tema en el aula virtual"
+   }
+  ],
+  "bulos": [
+   "«Va a ser el invierno más frío del siglo»: nadie puede predecir con seguridad un invierno entero.",
+   "Previsiones a más de una semana vista: son muy poco fiables.",
+   "Webs o vídeos que no dicen de dónde sacan los datos."
+  ],
+  "productos": [
+   "Diario meteorológico con gráficas",
+   "Parte del tiempo grabado en vídeo",
+   "Mural de tus aparatos y resultados"
   ]
+ },
+ "papel": [
+  {
+   "id": "p-mapa-climas",
+   "titulo": "Mapa de climas de España",
+   "enunciado": "Calca o dibuja un mapa de España (con Baleares y Canarias). Colorea cada clima de un color con su leyenda: continental, oceánico, mediterráneo, subtropical y de montaña. Marca dónde vives con una estrella.",
+   "solucion": "Continental en el interior (Madrid), oceánico en el norte, mediterráneo en la costa este, Andalucía y Baleares, subtropical en Canarias y montaña en Pirineos, Cordillera Cantábrica, Sistemas Central e Ibérico y Sierra Nevada. Arroyomolinos: continental."
+  },
+  {
+   "id": "p-aparatos",
+   "titulo": "Fichas de aparatos",
+   "enunciado": "Haz 5 fichas de cartulina, una por elemento del clima: dibujo del aparato, qué mide y en qué unidad. Después juega con alguien a «¿qué aparato soy?».",
+   "solucion": "Termómetro (°C), higrómetro (%), anemómetro (m/s) y veleta (dirección), barómetro (mb), pluviómetro (L/m²)."
+  },
+  {
+   "id": "p-parte",
+   "titulo": "Presentador del tiempo",
+   "enunciado": "Prepara en papel el parte del tiempo de mañana para España con al menos 4 símbolos (sol, lluvia, nieve, viento…) y preséntalo a tu familia como si fueras el hombre o la mujer del tiempo. Usa las palabras «precipitaciones», «temperatura» y «viento».",
+   "solucion": "Comprobad que usa bien el vocabulario del tema y que distingue el tiempo (mañana) del clima (lo habitual)."
+  },
+  {
+   "id": "p-3r",
+   "titulo": "Detective de la energía en casa",
+   "enunciado": "Recorre la casa con una hoja y apunta: aparatos encendidos sin usar, cargadores enchufados, bombillas que no son LED y ventanas que dejan pasar el frío. Al final escribe 3 propuestas para la familia usando las 3R.",
+   "solucion": "Comprobad que las propuestas se relacionan con lo del libro: apagar aparatos, LED, desenchufar cargadores, aislar, reducir, reutilizar y reciclar."
+  },
+  {
+   "id": "p-capas",
+   "titulo": "Torre de la atmósfera",
+   "enunciado": "Dibuja en vertical las 5 capas de la atmósfera con su altura (12, 50, 80 y 500 km) y pon en cada una algo que se encuentre allí: nubes y aviones, el ozono, estrellas fugaces, auroras, satélites…",
+   "solucion": "Troposfera (0–12 km): nubes, aviones, fenómenos. Estratosfera (12–50): ozono. Mesosfera (50–80). Termosfera (80–500): auroras. Exosfera (+500): satélites."
+  }
+ ]
 }
